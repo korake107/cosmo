@@ -1,0 +1,142 @@
+\begin{thebibliography}{10}
+
+\bibitem{weinberg-cosmo}
+Steven Weinberg.
+\newblock {\em Cosmology}.
+\newblock Oxford University Press, Oxford, 2008.
+
+\bibitem{dodelson}
+Scott Dodelson and Fabian Schmidt.
+\newblock {\em Modern Cosmology}.
+\newblock Academic Press, 2nd edition, 2020.
+
+\bibitem{baumann}
+Daniel Baumann.
+\newblock {\em Cosmology}.
+\newblock Cambridge University Press, Cambridge, 2022.
+
+\bibitem{kolb-turner}
+Edward~W. Kolb and Michael~S. Turner.
+\newblock {\em The Early Universe}.
+\newblock Addison-Wesley, Redwood City, 1990.
+
+\bibitem{carroll}
+Sean~M. Carroll.
+\newblock {\em Spacetime and Geometry: An Introduction to General Relativity}.
+\newblock Addison-Wesley, San Francisco, 2004.
+
+\bibitem{planck2018}
+{Planck Collaboration}, N.~Aghanim, et~al.
+\newblock Planck 2018 results. {VI}. cosmological parameters.
+\newblock {\em Astron. Astrophys.}, 641:A6, 2020.
+\newblock \href {https://doi.org/10.1051/0004-6361/201833910} {\path{doi:10.1051/0004-6361/201833910}}.
+
+\bibitem{pdg}
+{Particle Data Group}, S.~Navas, et~al.
+\newblock Review of particle physics.
+\newblock {\em Phys. Rev. D}, 110:030001, 2024.
+\newblock \href {https://doi.org/10.1103/PhysRevD.110.030001} {\path{doi:10.1103/PhysRevD.110.030001}}.
+
+\bibitem{saikawa-shirai}
+Ken'ichi Saikawa and Satoshi Shirai.
+\newblock Primordial gravitational waves, precisely: the role of thermodynamics in the {S}tandard {M}odel.
+\newblock {\em JCAP}, 05:035, 2018.
+\newblock \href {https://arxiv.org/abs/1803.01038} {\path{arXiv:1803.01038}}.
+
+\bibitem{gondolo-gelmini}
+Paolo Gondolo and Graciela Gelmini.
+\newblock Cosmic abundances of stable particles: improved analysis.
+\newblock {\em Nucl. Phys. B}, 360:145--179, 1991.
+\newblock \href {https://doi.org/10.1016/0550-3213(91)90438-4} {\path{doi:10.1016/0550-3213(91)90438-4}}.
+
+\bibitem{clowe2006}
+Douglas Clowe, Maru{\v{s}}a Brada{\v{c}}, Anthony~H. Gonzalez, Maxim Markevitch, Scott~W. Randall, Christine Jones, and Dennis Zaritsky.
+\newblock A direct empirical proof of the existence of dark matter.
+\newblock {\em Astrophys. J. Lett.}, 648:L109--L113, 2006.
+\newblock \href {https://arxiv.org/abs/astro-ph/0608407} {\path{arXiv:astro-ph/0608407}}.
+
+\bibitem{griest-seckel}
+Kim Griest and David Seckel.
+\newblock Three exceptions in the calculation of relic abundances.
+\newblock {\em Phys. Rev. D}, 43:3191--3203, 1991.
+\newblock \href {https://doi.org/10.1103/PhysRevD.43.3191} {\path{doi:10.1103/PhysRevD.43.3191}}.
+
+\bibitem{bertone-hooper-silk}
+Gianfranco Bertone, Dan Hooper, and Joseph Silk.
+\newblock Particle dark matter: evidence, candidates and constraints.
+\newblock {\em Phys. Rept.}, 405:279--390, 2005.
+\newblock \href {https://arxiv.org/abs/hep-ph/0404175} {\path{arXiv:hep-ph/0404175}}.
+
+\bibitem{jungman}
+Gerard Jungman, Marc Kamionkowski, and Kim Griest.
+\newblock Supersymmetric dark matter.
+\newblock {\em Phys. Rept.}, 267:195--373, 1996.
+\newblock \href {https://arxiv.org/abs/hep-ph/9506380} {\path{arXiv:hep-ph/9506380}}.
+
+\bibitem{steigman2012}
+Gary Steigman, Basudeb Dasgupta, and John~F. Beacom.
+\newblock Precise relic {WIMP} abundance and its impact on searches for dark matter annihilation.
+\newblock {\em Phys. Rev. D}, 86:023506, 2012.
+\newblock \href {https://arxiv.org/abs/1204.3622} {\path{arXiv:1204.3622}}.
+
+\bibitem{silveira-zee}
+Vanda Silveira and A.~Zee.
+\newblock Scalar phantoms.
+\newblock {\em Phys. Lett. B}, 161:136--140, 1985.
+\newblock \href {https://doi.org/10.1016/0370-2693(85)90624-0} {\path{doi:10.1016/0370-2693(85)90624-0}}.
+
+\bibitem{mcdonald1994}
+John McDonald.
+\newblock Gauge singlet scalars as cold dark matter.
+\newblock {\em Phys. Rev. D}, 50:3637--3649, 1994.
+\newblock \href {https://arxiv.org/abs/hep-ph/0702143} {\path{arXiv:hep-ph/0702143}}, \href {https://doi.org/10.1103/PhysRevD.50.3637} {\path{doi:10.1103/PhysRevD.50.3637}}.
+
+\bibitem{burgess2001}
+C.~P. Burgess, Maxim Pospelov, and Tonnis ter Veldhuis.
+\newblock The minimal model of nonbaryonic dark matter: A singlet scalar.
+\newblock {\em Nucl. Phys. B}, 619:709--728, 2001.
+\newblock \href {https://arxiv.org/abs/hep-ph/0011335} {\path{arXiv:hep-ph/0011335}}, \href {https://doi.org/10.1016/S0550-3213(01)00513-2} {\path{doi:10.1016/S0550-3213(01)00513-2}}.
+
+\bibitem{cline2013}
+James~M. Cline, Kimmo Kainulainen, Pat Scott, and Christoph Weniger.
+\newblock Update on scalar singlet dark matter.
+\newblock {\em Phys. Rev. D}, 88:055025, 2013.
+\newblock \href {https://arxiv.org/abs/1306.4710} {\path{arXiv:1306.4710}}, \href {https://doi.org/10.1103/PhysRevD.88.055025} {\path{doi:10.1103/PhysRevD.88.055025}}.
+
+\bibitem{athron2017}
+{GAMBIT Collaboration}, Peter Athron, et~al.
+\newblock Status of the scalar singlet dark matter model.
+\newblock {\em Eur. Phys. J. C}, 77:568, 2017.
+\newblock \href {https://arxiv.org/abs/1705.07931} {\path{arXiv:1705.07931}}, \href {https://doi.org/10.1140/epjc/s10052-017-5113-1} {\path{doi:10.1140/epjc/s10052-017-5113-1}}.
+
+\bibitem{lhchxswg}
+{LHC Higgs Cross Section Working Group}, D.~de~Florian, et~al.
+\newblock Handbook of {LHC} {Higgs} cross sections: 4. deciphering the nature of the {Higgs} sector.
+\newblock CERN Yellow Reports: Monographs CERN-2017-002-M, CERN, 2016.
+\newblock \href {https://arxiv.org/abs/1610.07922} {\path{arXiv:1610.07922}}, \href {https://doi.org/10.23731/CYRM-2017-002} {\path{doi:10.23731/CYRM-2017-002}}.
+
+\bibitem{binder2017}
+Tobias Binder, Torsten Bringmann, Michael Gustafsson, and Andrzej Hryczuk.
+\newblock Early kinetic decoupling of dark matter: when the standard way of calculating the thermal relic density fails.
+\newblock {\em Phys. Rev. D}, 96:115010, 2017.
+\newblock \href {https://arxiv.org/abs/1706.07433} {\path{arXiv:1706.07433}}, \href {https://doi.org/10.1103/PhysRevD.96.115010} {\path{doi:10.1103/PhysRevD.96.115010}}.
+
+\bibitem{lz2024}
+{LZ Collaboration}, J.~Aalbers, et~al.
+\newblock Dark matter search results from 4.2 tonne-years of exposure of the {LUX-ZEPLIN} ({LZ}) experiment.
+\newblock {\em Phys. Rev. Lett.}, 135:011802, 2025.
+\newblock \href {https://arxiv.org/abs/2410.17036} {\path{arXiv:2410.17036}}.
+
+\bibitem{fermi2015}
+{Fermi-LAT Collaboration}, M.~Ackermann, et~al.
+\newblock Searching for dark matter annihilation from {Milky Way} dwarf spheroidal galaxies with six years of {Fermi} large area telescope data.
+\newblock {\em Phys. Rev. Lett.}, 115:231301, 2015.
+\newblock \href {https://arxiv.org/abs/1503.02641} {\path{arXiv:1503.02641}}, \href {https://doi.org/10.1103/PhysRevLett.115.231301} {\path{doi:10.1103/PhysRevLett.115.231301}}.
+
+\bibitem{atlas-inv2023}
+{ATLAS Collaboration}.
+\newblock Combination of searches for invisible decays of the {Higgs} boson using 139 fb$^{-1}$ of proton-proton collision data at $\sqrt{s}=13$ {TeV} collected with the {ATLAS} experiment.
+\newblock {\em Phys. Lett. B}, 842:137963, 2023.
+\newblock \href {https://arxiv.org/abs/2301.10731} {\path{arXiv:2301.10731}}, \href {https://doi.org/10.1016/j.physletb.2023.137963} {\path{doi:10.1016/j.physletb.2023.137963}}.
+
+\end{thebibliography}

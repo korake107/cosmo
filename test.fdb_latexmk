@@ -1,0 +1,14 @@
+# Fdb version 4
+["dvipdf"] 0 "test.dvi" "test.pdf" "test" 0 -1
+  "test.dvi" 0 -1 0 "latex"
+  (generated)
+  "test.pdf"
+  (rewritten before read)
+["latex"] 0 "/Users/kotakeryuto/Public/individual repository latex/cosmo/test.tex" "test.dvi" "test" 0 -1
+  "/Users/kotakeryuto/Public/individual repository latex/cosmo/test.tex" 0 -1 0 ""
+  "test.aux" 0 -1 0 "latex"
+  (generated)
+  "test.aux"
+  "test.dvi"
+  "test.log"
+  (rewritten before read)
