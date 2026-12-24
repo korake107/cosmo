@@ -1,0 +1,94 @@
+\chapter{規約と単位}\label{app:A}
+
+%================================================
+\section{計量と曲率の符号}\label{sec:appA:sign}
+%================================================
+計量の符号は $(-,+,+,+)$ で、ミンコフスキー計量は $\eta_{\mu\nu}=\mathrm{diag}(-1,1,1,1)$。クリストッフェル記号・リーマンテンソル・リッチテンソルは
+\begin{gather}
+\Gamma^\lambda{}_{\mu\nu}=\tfrac12 g^{\lambda\sigma}(\partial_\mu g_{\nu\sigma}+\partial_\nu g_{\mu\sigma}-\partial_\sigma g_{\mu\nu}),\label{eq:appA:christoffel}\\
+R^\rho{}_{\sigma\mu\nu}=\partial_\mu\Gamma^\rho{}_{\nu\sigma}-\partial_\nu\Gamma^\rho{}_{\mu\sigma}+\Gamma^\rho{}_{\mu\lambda}\Gamma^\lambda{}_{\nu\sigma}-\Gamma^\rho{}_{\nu\lambda}\Gamma^\lambda{}_{\mu\sigma},\label{eq:appA:riemann}\\
+R_{\mu\nu}=R^\rho{}_{\mu\rho\nu},\qquad R=g^{\mu\nu}R_{\mu\nu},\qquad G_{\mu\nu}=R_{\mu\nu}-\tfrac12 Rg_{\mu\nu}\label{eq:appA:ricci}
+\end{gather}
+で定義する。この規約では球面のスカラー曲率が正になる。アインシュタイン方程式は
+\begin{equation}
+G_{\mu\nu}+\Lambda g_{\mu\nu}=8\pi G\,T_{\mu\nu}=\frac{1}{\Mplr^2}T_{\mu\nu}.
+\label{eq:appA:einstein}
+\end{equation}
+
+4元速度 $u^\mu$ は $u_\mu u^\mu=-1$ と規格化する。粒子の4元運動量を $P^\mu=(E,\bm p)$ とすると $P_\mu P^\mu=-m^2$、静止系で測ったエネルギーは $E=-u_\mu P^\mu$。
+
+%================================================
+\section{自然単位系}\label{sec:appA:natural}
+%================================================
+$\hbar=c=k_{\mathrm B}=1$ とおくと、エネルギー・質量・温度・運動量は同じ次元、長さと時間はその逆数の次元になる。以下の換算を覚えておけば十分である。
+\begin{table}[H]
+\centering
+\caption{自然単位系の換算（数値は 4 桁に丸めた）}\label{tab:appA:conv}
+\begin{tabular}{ll}
+\toprule
+関係 & 数値 \\
+\midrule
+$\hbar c$ & $197.3\,\MeV\,\mathrm{fm}=1.973\times10^{-14}\,\GeV\,\mathrm{cm}$ \\
+$\hbar$ & $6.582\times10^{-25}\,\GeV\,\mathrm{s}$ \\
+$1\,\GeV^{-1}$（長さ） & $1.973\times10^{-14}\,\mathrm{cm}$ \\
+$1\,\GeV^{-1}$（時間） & $6.582\times10^{-25}\,\mathrm{s}$ \\
+$1\,\eV/k_{\mathrm B}$ & $1.160\times10^{4}\,\mathrm{K}$ \\
+$1\,\GeV/c^2$ & $1.783\times10^{-27}\,\mathrm{kg}$ \\
+$1\,\Mpc$ & $3.086\times10^{24}\,\mathrm{cm}=3.262\times10^{6}$ 光年 \\
+$1\,\mathrm{yr}$ & $3.156\times10^{7}\,\mathrm{s}$ \\
+$1\,\GeV^{-2}$（断面積） & $3.894\times10^{-28}\,\mathrm{cm^2}=0.3894\,\mathrm{mb}$ \\
+$1\,\GeV^{-2}$（$\sigma v$） & $1.167\times10^{-17}\,\mathrm{cm^3\,s^{-1}}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{note}
+例：温度 $T=1\,\MeV$ の宇宙で時刻 $t$ を秒で表すには、$t$（$\GeV^{-1}$ 単位の数）$\times 6.582\times10^{-25}\,\mathrm{s}$ とする。次元解析で迷ったら、「エネルギーの何乗か」（質量次元）だけを数えればよい。たとえば数密度 $n$ は質量次元 $3$、エネルギー密度 $\rho$ と圧力 $p$ は $4$、ハッブル定数 $H$ と反応率 $\Gamma$ は $1$、断面積 $\sigma$ は $-2$。
+\end{note}
+
+%================================================
+\section{プランク質量と換算プランク質量}\label{sec:appA:planck}
+%================================================
+自然単位系で $G$ は質量次元 $-2$ をもつ。そこで
+\begin{equation}
+\Mpl\equiv G^{-1/2}=1.221\times10^{19}\,\GeV,\qquad
+\Mplr\equiv(8\pi G)^{-1/2}=\frac{\Mpl}{\sqrt{8\pi}}=2.435\times10^{18}\,\GeV
+\label{eq:appA:mpl}
+\end{equation}
+と定める。文献によって「プランク質量」がどちらを指すかが違うので注意する。本書では、熱史の数式（第\ref{ch:ch02}章以降）で慣習的な $\Mpl$ を、場の理論的な議論では $\Mplr$ を使う。たとえばフリードマン方程式 \eqref{eq:ch01:friedmann1}（$k=0$）は
+\begin{equation}
+H^2=\frac{8\pi}{3}\frac{\rho}{\Mpl^2}=\frac{\rho}{3\Mplr^2}.
+\label{eq:appA:friedmann-mpl}
+\end{equation}
+
+%================================================
+\section{宇宙論パラメータ}\label{sec:appA:params}
+%================================================
+ハッブル定数を $H_0=100\,h\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ と書く。よく使う組み合わせは
+\begin{align}
+H_0^{-1}&=9.778\,h^{-1}\,\Gyr=3.086\times10^{17}\,h^{-1}\,\mathrm{s},\qquad
+\frac{c}{H_0}=2998\,h^{-1}\,\Mpc,\label{eq:appA:hubble}\\
+H_0&=2.133\times10^{-42}\,h\,\GeV,\label{eq:appA:H0GeV}\\
+\rho_{c}&=\frac{3H_0^2}{8\pi G}=1.878\times10^{-29}\,h^2\,\mathrm{g\,cm^{-3}}
+=1.054\times10^{-5}\,h^2\,\GeV\,\mathrm{cm^{-3}}=8.096\times10^{-47}\,h^2\,\GeV^4 .\label{eq:appA:rhoc}
+\end{align}
+本書で使う代表値（Planck 2018 \cite{planck2018} を丸めたもの）は表\ref{tab:appA:params}のとおり。
+\begin{table}[H]
+\centering
+\caption{本書で使う宇宙論パラメータの代表値}\label{tab:appA:params}
+\begin{tabular}{lll}
+\toprule
+量 & 記号 & 値 \\
+\midrule
+ハッブル定数 & $h$ & $0.674$ \\
+全物質 & $\Om_m h^2$ & $0.143$\quad（$\Om_m=0.315$） \\
+バリオン & $\Om_b h^2$ & $0.0224$ \\
+ダークマター & $\Om_c h^2$ & $0.120$ \\
+真空エネルギー & $\Om_\Lambda$ & $0.685$ \\
+光子 & $\Om_\gamma h^2$ & $2.47\times10^{-5}$\quad（$T_0=2.725\,\mathrm{K}$） \\
+放射（光子＋質量0の $\nu$ 3 種） & $\Om_r h^2$ & $4.15\times10^{-5}$ \\
+空間曲率 & $\Om_k$ & $|\Om_k|\lesssim 10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+$\Om_\gamma$ は第\ref{ch:ch02}章、ニュートリノの寄与を含む $\Om_r$ は第\ref{ch:ch03}章（$T_\nu/T_\gamma$）で導く。

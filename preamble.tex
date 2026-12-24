@@ -1,0 +1,107 @@
+%================================================
+% Packages
+%================================================
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{physics}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage[dvipdfmx]{hyperref}
+\usepackage{pxjahyper}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  bookmarksnumbered=true}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing,decorations.markings}
+\usepackage{tikz-feynhand}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\tcbuselibrary{theorems, skins, breakable}
+
+\geometry{margin=25mm}
+\setlength{\parskip}{0.3em}
+\setlength{\parindent}{1em}
+\raggedbottom
+\setlist{itemsep=0.15em, topsep=0.4em, parsep=0pt, partopsep=0pt}
+\numberwithin{equation}{chapter}
+
+%================================================
+% 定理系ボックス（共通スタイル）
+%================================================
+\tcbset{
+    myboxstyle/.style={
+        enhanced,
+        breakable,
+        colback=white,
+        coltitle=white,
+        fonttitle=\bfseries,
+        boxrule=0.8pt,
+        arc=1.5mm,
+        attach boxed title to top left={xshift=3mm, yshift=-2mm},
+        top=3mm,
+        before skip=3mm, after skip=3mm
+    }
+}
+% --- 定理 : レッド系 ---
+\newtcbtheorem[number within=chapter]{mythm}{定理}{
+    myboxstyle, colframe=red!75!black,
+    boxed title style={colback=red!50, colframe=red!75!black, boxrule=0.8pt, arc=1.5mm}
+}{thm}
+% --- 定義 : ブルー系 ---
+\newtcbtheorem[use counter from=mythm]{mydef}{定義}{
+    myboxstyle, colframe=blue!70!black,
+    boxed title style={colback=blue!60!gray!80, colframe=blue!70!black, boxrule=0.8pt, arc=1.5mm}
+}{def}
+% --- 仮定 : ティール系（このノートで何を仮定しているかを明示する） ---
+\newtcbtheorem[number within=chapter]{myassm}{仮定}{
+    myboxstyle, colframe=teal!70!black, colback=teal!3,
+    boxed title style={colback=teal!70!black, colframe=teal!70!black, boxrule=0.8pt, arc=1.5mm}
+}{asm}
+% --- 結果のまとめ : オレンジ系 ---
+\newtcbtheorem[use counter from=mythm]{myres}{結果}{
+    myboxstyle, colframe=orange!80!black,
+    boxed title style={colback=orange!80!black, colframe=orange!80!black, boxrule=0.8pt, arc=1.5mm}
+}{res}
+% --- 例 : グレー系 ---
+\newtcbtheorem[use counter from=mythm]{myex}{例}{
+    myboxstyle, colframe=gray!70!black,
+    boxed title style={colback=gray!70!black, colframe=gray!70!black, boxrule=0.8pt, arc=1.5mm}
+}{ex}
+
+% 各章冒頭の前提ボックス
+\newtcolorbox{prereq}{enhanced,colback=gray!5,colframe=gray!55,boxrule=0.5pt,arc=1mm,
+  left=2mm,right=2mm,top=1mm,bottom=1mm,fontupper=\small,
+  title={この章を読むための前提},fonttitle=\small\bfseries,coltitle=black,colbacktitle=gray!18,
+  before skip=2mm,after skip=3mm}
+% 記法・規約のボックス
+\newtcolorbox{conv}[1][記法と規約]{enhanced,breakable,colback=yellow!4,colframe=yellow!50!black,
+  boxrule=0.5pt,arc=1mm,title={#1},fonttitle=\bfseries,coltitle=black,colbacktitle=yellow!25,
+  before skip=3mm,after skip=3mm}
+% 計算過程などを書く注釈環境
+\newenvironment{note}{\vspace{1ex}\par\footnotesize\noindent\textbf{【注】}}{\par\vspace{1ex}}
+
+%================================================
+% マクロ
+%================================================
+\newcommand{\term}[2]{\textbf{#1}（#2）}
+\newcommand{\diff}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\Mpl}{M_{\mathrm{Pl}}}          % プランク質量 G^{-1/2}
+\newcommand{\Mplr}{\overline{M}_{\mathrm{Pl}}} % 換算プランク質量 (8\pi G)^{-1/2}
+\newcommand{\Mpc}{\mathrm{Mpc}}
+\newcommand{\Gyr}{\mathrm{Gyr}}
+\newcommand{\TeV}{\mathrm{TeV}}
+\newcommand{\GeV}{\mathrm{GeV}}
+\newcommand{\MeV}{\mathrm{MeV}}
+\newcommand{\keV}{\mathrm{keV}}
+\newcommand{\eV}{\mathrm{eV}}
+\newcommand{\Om}{\Omega}
+\newcommand{\Msun}{M_{\odot}}
+\newcommand{\gs}{g_{*}}
+\newcommand{\gss}{g_{*s}}
+% Feynman 図の共通設定（tikz-feynhand）
+\tikzfeynhandset{every vertex={dot}}

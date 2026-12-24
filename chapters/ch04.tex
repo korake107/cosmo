@@ -1,0 +1,410 @@
+\chapter{ビッグバン元素合成（BBN）}\label{ch:ch04}
+
+\begin{prereq}
+第\ref{ch:ch03}章（特に\S\ref{sec:ch03:s3}の $\Gamma/H$、\S\ref{sec:ch03:s4}のサハの式、\S\ref{sec:ch03:s6}の $T_\nu/T_\gamma$）。
+\end{prereq}
+
+宇宙が誕生して最初の数分間に、陽子と中性子から重水素（D）、ヘリウム3（${}^3\mathrm{He}$）、ヘリウム4（${}^4\mathrm{He}$）、リチウム7（${}^7\mathrm{Li}$）が合成された。これを\term{ビッグバン元素合成}{Big Bang nucleosynthesis, BBN}と呼ぶ。標準模型の物理だけを使い、自由なパラメータはバリオン・光子比 $\eta$ ただ1つで、軽元素の存在量を数桁にわたって予言する。この章では、予言の骨格を次の順で理解する。
+\begin{enumerate}
+  \item 弱い相互作用が $T\simeq0.7\,\MeV$ で凍結し、中性子・陽子比が約 $1/6$ に固定される（\S\ref{sec:ch04:s2}）。
+  \item 重水素は光子に壊され続けるので、元素合成は $T\simeq0.08\,\MeV$ まで始まらない（\S\ref{sec:ch04:s3}）。その間に中性子の一部が崩壊する。
+  \item 合成が始まると残った中性子のほぼすべてが ${}^4\mathrm{He}$ に入り、質量分率 $Y_p\simeq0.25$ が決まる（\S\ref{sec:ch04:s4}）。
+  \item D, ${}^3\mathrm{He}$, ${}^7\mathrm{Li}$ の微量な残りは核反応ネットワークで決まり、$\eta$ に敏感である（\S\ref{sec:ch04:s5}）。
+\end{enumerate}
+最後に観測と比べる（\S\ref{sec:ch04:s6}）。
+
+%================================================
+\section{元素合成の初期条件 ―― バリオン・光子比と中性子・陽子比}\label{sec:ch04:s1}
+%================================================
+
+\subsection{標準 BBN の仮定}
+\begin{myassm}{標準ビッグバン元素合成}{sbbn}
+\begin{enumerate}[label=(N\arabic*)]
+  \item \textbf{放射の中身は標準模型どおり}：$T\sim10\text{--}0.01\,\MeV$ の放射は $\gamma$, $e^\pm$, 3世代のニュートリノで、ニュートリノは\S\ref{sec:ch03:s6}のとおり脱結合する（$N_{\mathrm{eff}}=3.044$）。膨張率は \eqref{eq:ch02:HT} で決まる。
+  \item \textbf{バリオンは一様}：バリオンは空間的に一様に分布し、その量は1つのパラメータ $\eta$ で表される。
+  \item \textbf{レプトン非対称は無視できる}：電子ニュートリノの化学ポテンシャルは $|\mu_{\nu_e}|\ll T$（仮定\ref{asm:thermal}(T3)）。
+  \item \textbf{後からの擾乱がない}：元素合成の途中や後で、粒子の崩壊などによるエネルギーやエントロピーの注入はない。
+\end{enumerate}
+\end{myassm}
+\S\ref{sec:ch04:s6}では、観測と比べることで (N1)(N3)(N4) の破れ（新しい軽い粒子、レプトン非対称、崩壊する重い粒子）に制限をつける。
+
+\subsection{バリオン・光子比}
+バリオン（陽子・中性子）の数密度と光子の数密度の比
+\begin{equation}
+\eta\equiv\frac{n_b}{n_\gamma}
+\label{eq:ch04:eta-def}
+\end{equation}
+を\term{バリオン・光子比}{baryon-to-photon ratio}と呼ぶ。$e^\pm$ 対消滅の後はバリオン数と光子のエントロピーがともに保存するので、$\eta$ は一定である。現在の値で表すと
+\begin{equation}
+\eta=2.74\times10^{-8}\,\Om_bh^2=6.1\times10^{-10}\left(\frac{\Om_bh^2}{0.0224}\right)
+\label{eq:ch04:eta}
+\end{equation}
+で、$\eta_{10}\equiv10^{10}\eta\simeq6.1$ と書くことも多い。BBN の予言は $\eta$ の関数であり、観測と比べると $\Om_bh^2$ が決まる。
+\begin{note}
+$n_{b,0}=\rho_{b,0}/m_p=\Om_bh^2\times1.054\times10^{-5}\,\GeV\,\mathrm{cm^{-3}}/0.938\,\GeV=1.12\times10^{-5}\,\Om_bh^2\,\mathrm{cm^{-3}}$。$n_{\gamma,0}=411\,\mathrm{cm^{-3}}$ で割って $2.74\times10^{-8}\Om_bh^2$。\\
+\textbf{$e^\pm$ 対消滅の前}：保存するのは $n_b/s$ で、$s/n_\gamma$ は $T\gtrsim m_e$ で $\frac{2\pi^2}{45}\cdot10.75\big/\frac{2\zeta(3)}{\pi^2}=19.4$、現在 $7.04$（\eqref{eq:ch02:s0}）。よって $T\sim\MeV$ での $n_b/n_\gamma$ は現在の $\eta$ の $19.4/7.04=11/4$ 倍。以下の式では、この差は $O(1)$ の係数として無視するか、明示する。
+\end{note}
+
+$\eta\sim10^{-9}$ が小さいことは、BBN のすべての段階に効く。バリオンは膨張率にはまったく寄与しない（放射の $10^{-9}$ 倍の数で、$T\sim\MeV$ では質量を含めても $\rho_b/\rho_r\sim\eta\,m_p/T\sim10^{-6}$）。その一方で、光子がバリオンの $10^9$ 倍もあることが、原子核の合成を遅らせる（\S\ref{sec:ch04:s3}）。
+
+\subsection{高温での中性子・陽子比}
+$T\gg1\,\MeV$ では、中性子と陽子は弱い相互作用
+\begin{equation}
+n+\nu_e\leftrightarrow p+e^-,\qquad n+e^+\leftrightarrow p+\bar\nu_e,\qquad n\leftrightarrow p+e^-+\bar\nu_e
+\label{eq:ch04:weak}
+\end{equation}
+で互いに移り変わる（図\ref{fig:ch03:processes}(c) と同じ頂点）。これらの反応が化学平衡にあれば、\eqref{eq:ch03:chem} より $\mu_n+\mu_{\nu_e}=\mu_p+\mu_e$。(N3) と $\mu_e\simeq0$（電荷の中性から $\mu_e/T\sim\eta$）より $\mu_n=\mu_p$ で、非相対論的な数密度 \eqref{eq:ch02:NR} の比は
+\begin{equation}
+\left(\frac{n_n}{n_p}\right)_{\mathrm{eq}}=\left(\frac{m_n}{m_p}\right)^{3/2}\ee^{-Q/T}\simeq\ee^{-Q/T},\qquad
+Q\equiv m_n-m_p=1.293\,\MeV
+\label{eq:ch04:np-eq}
+\end{equation}
+となる。$T\gg Q$ では中性子と陽子は同数で、温度が下がるにつれて軽い陽子が多くなる。以下、中性子の割合を
+\begin{equation}
+X_n\equiv\frac{n_n}{n_n+n_p},\qquad X_n^{\mathrm{eq}}=\frac{1}{1+\ee^{Q/T}}
+\label{eq:ch04:Xn}
+\end{equation}
+で表す（原子核に入った中性子も $n_n$ に数える）。
+
+\paragraph{原子核はまだない。}$T\sim\MeV$ でも、原子核の結合エネルギー（D で $2.2\,\MeV$、${}^4\mathrm{He}$ で $28.3\,\MeV$）が $T$ より大きいので、熱平衡なら原子核ができていてもよさそうに見える。しかし\S\ref{sec:ch04:s3}で見るように、光子が多すぎるため、核子を原子核に束縛した状態は $T\gtrsim0.1\,\MeV$ では統計的に圧倒的に不利である。したがって $T\gtrsim0.1\,\MeV$ のバリオンは、自由な陽子と中性子だけと考えてよい。
+
+%================================================
+\section{弱い相互作用の凍結 ―― 中性子・陽子比が熱平衡値から外れるとき}\label{sec:ch04:s2}
+%================================================
+
+\subsection{反応率}
+\eqref{eq:ch04:weak} の反応はすべて、中性子のベータ崩壊と同じ4フェルミ相互作用
+\[
+\mathcal L=-\frac{G_F\cos\theta_C}{\sqrt2}\,\bar p\gamma^\mu(1-g_A\gamma^5)n\;\bar e\gamma_\mu(1-\gamma^5)\nu_e+\text{h.c.}
+\]
+（$g_A\simeq1.27$）で起こる。したがって反応率の全体の大きさは中性子の寿命 $\tau_n=878.4\,\mathrm s$ で決まり、残りは位相空間と分布関数の積分になる。$n\to p$ の全反応率は、$T\gg m_e$ で電子の質量とパウリ阻止を無視すると
+\begin{equation}
+\Gamma_{n\to p}(T)\simeq\frac{255}{\tau_n}\,\frac{12+6x+x^2}{x^5},\qquad x\equiv\frac QT
+\label{eq:ch04:Gamma-np}
+\end{equation}
+と近似できる \cite{baumann}。$T\gg Q$ では $\Gamma_{n\to p}\simeq0.96\,\mathrm s^{-1}(T/\MeV)^5$ で、\eqref{eq:ch03:Gamma-weak} の $G_F^2T^5$ の形をしている。逆反応の率は詳細つり合いから $\Gamma_{p\to n}=\ee^{-Q/T}\Gamma_{n\to p}$。
+\begin{note}
+\textbf{$\tau_n$ で規格化できる理由}：たとえば $n\nu_e\to pe^-$ の率は、核子を静止しているとみなして
+\[
+\Gamma=\frac{G_F^2\cos^2\theta_C(1+3g_A^2)}{2\pi^3}\int\diff E_\nu\,E_\nu^2\,E_ep_e\,f_\nu(E_\nu)[1-f_e(E_e)],\qquad E_e=E_\nu+Q.
+\]
+崩壊率も同じ係数で
+\[
+\tau_n^{-1}=\frac{G_F^2\cos^2\theta_C(1+3g_A^2)}{2\pi^3}\,m_e^5\lambda_0,\qquad
+\lambda_0=\int_1^{Q/m_e}\epsilon\left(\frac{Q}{m_e}-\epsilon\right)^2\sqrt{\epsilon^2-1}\,\diff\epsilon=1.636 .
+\]
+比をとると結合定数は消え、
+\[
+\Gamma=\frac{1}{\tau_n\lambda_0m_e^5}\int\diff E_\nu\,E_\nu^2\,E_ep_e\,f_\nu(E_\nu)[1-f_e(E_e)]
+\]
+と書ける。$m_e\to0$、$f_e$ のパウリ阻止を無視し、$f_\nu$ をボルツマン分布で近似して積分すると \eqref{eq:ch04:Gamma-np}（$n e^+\to p\bar\nu_e$ の寄与も含む）になる。図\ref{fig:ch04:Xn}の数値計算では、これらの近似をせずに積分した。
+\end{note}
+
+\subsection{凍結温度}
+$e^\pm$ 対消滅の前（$\gs=10.75$）の膨張率は $H\simeq(1.48\,\mathrm s)^{-1}(T/\MeV)^2$（\eqref{eq:ch02:HTnum}）。これを \eqref{eq:ch04:Gamma-np} と比べると、$\Gamma_{n\to p}=H$ となるのは
+\begin{equation}
+T_f\simeq0.7\,\MeV
+\label{eq:ch04:Tf}
+\end{equation}
+である。このとき $X_n^{\mathrm{eq}}(T_f)=1/(1+\ee^{1.29/0.7})\simeq0.14$。
+
+\begin{note}
+\eqref{eq:ch04:Gamma-np} で $T=0.8\,\MeV$ なら $x=1.62$, $\Gamma=0.29\times(12+9.7+2.6)/11.0=0.64\,\mathrm s^{-1}$、$H=0.43\,\mathrm s^{-1}$。$T=0.68\,\MeV$ で $\Gamma\simeq H\simeq0.31\,\mathrm s^{-1}$。\\
+\textbf{偶然の一致}：$T_f$ は $\Gamma\propto G_F^2T^5$ と $H\propto T^2/\Mpl$ の比で決まり（\eqref{eq:ch03:Tdec-nu} と同じ）、$Q$ は核子のクォーク質量差と電磁的な質量差で決まる。まったく別の物理で決まる2つが同じ $\MeV$ のスケールにあるので、$\ee^{-Q/T_f}$ は $0$ にも $1$ にもならず、中性子が適度に残る。
+\end{note}
+
+\subsection{ボルツマン方程式による計算}
+凍結は瞬間的ではないので、正確には $X_n$ のボルツマン方程式
+\begin{equation}
+\frac{\diff X_n}{\diff t}=-\Gamma_{n\to p}X_n+\Gamma_{p\to n}(1-X_n)
+\label{eq:ch04:boltz-Xn}
+\end{equation}
+を解く（\eqref{eq:ch03:boltz-n} で、核子の数 $(n_n+n_p)a^3$ が保存することを使った）。ここで $\Gamma_{n\to p}$ には自由中性子の崩壊 $n\to pe\bar\nu$ も含める。\S\ref{sec:ch03:s6}の $e^\pm$ 対消滅による $T_\gamma/T_\nu$ の変化も含めて数値的に解いた結果を図\ref{fig:ch04:Xn}に示す。
+\begin{itemize}
+  \item $T\gtrsim1.5\,\MeV$ では $X_n$ は平衡値 $X_n^{\mathrm{eq}}$ に追従する。
+  \item $T\sim1\text{--}0.5\,\MeV$ で平衡値から離れはじめ、$T\sim0.3\,\MeV$ 以降はほぼ一定の約 $0.16$ になる（\term{凍結}{freeze-out}）。凍結した値は、瞬間的な凍結を仮定した $X_n^{\mathrm{eq}}(T_f)\simeq0.14$ より少し大きい。
+  \item $t\gtrsim30\,\mathrm s$（$T\lesssim0.2\,\MeV$）では、中性子の崩壊でゆっくり減っていく。
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=11cm, height=7cm,
+  xmode=log, ymode=log, x dir=reverse,
+  xmin=0.03, xmax=10, ymin=0.02, ymax=0.6,
+  xlabel={$T_\gamma$ [MeV]}, ylabel={$X_n$},
+  axis lines=left, tick label style={font=\small},
+  ytick={0.03,0.05,0.1,0.2,0.3,0.5}, yticklabels={0.03,0.05,0.1,0.2,0.3,0.5},
+  ymajorgrids, grid style={gray!20}]
+  \addplot[blue!70!black, thick, smooth] coordinates {
+  (10,0.4677) (7.8,0.4587) (6.083,0.4471) (4.745,0.4325) (3.701,0.4141) (2.887,0.3914) (2.253,0.3640) (1.758,0.3326) (1.373,0.2988) (1.073,0.2654) (0.8396,0.2354) (0.6582,0.2109) (0.5175,0.1925) (0.4085,0.1796) (0.3244,0.1710) (0.2594,0.1651) (0.2091,0.1606) (0.1698,0.1566) (0.1387,0.1519) (0.1134,0.1456) (0.09221,0.1363) (0.07414,0.1227) (0.0661,0.1139) (0.05873,0.1035) (0.05204,0.0916) (0.04603,0.0783) (0.04067,0.0641) (0.03593,0.0496) (0.03173,0.0358)};
+  \addplot[red!70!black, thick, dashed, smooth] coordinates {
+  (10,0.4677) (7.8,0.4587) (6.083,0.4471) (4.745,0.4323) (3.701,0.4135) (2.887,0.3899) (2.253,0.3603) (1.758,0.324) (1.373,0.2806) (1.073,0.2306) (0.8396,0.1765) (0.7431,0.1493) (0.6582,0.123) (0.5833,0.09827) (0.5175,0.07594) (0.4595,0.05657) (0.4085,0.04051) (0.3637,0.0278) (0.3244,0.02)};
+  \draw[dashed,gray] (axis cs:0.7,0.02) -- (axis cs:0.7,0.6);
+  \draw[dashed,gray] (axis cs:0.078,0.02) -- (axis cs:0.078,0.6);
+  \node[gray,font=\scriptsize,anchor=south west] at (axis cs:0.68,0.4) {$T_f$};
+  \node[gray,font=\scriptsize,anchor=south west] at (axis cs:0.076,0.4) {$T_{\mathrm{nuc}}$};
+  \node[blue!70!black,font=\small,anchor=south] at (axis cs:0.25,0.17) {$X_n$};
+  \node[red!70!black,font=\small,anchor=west] at (axis cs:0.55,0.06) {$X_n^{\mathrm{eq}}$};
+  \node[font=\scriptsize,anchor=south] at (axis cs:0.045,0.12) {中性子崩壊};
+\end{axis}
+\end{tikzpicture}
+\caption{中性子の割合 $X_n$（実線）と化学平衡値 $X_n^{\mathrm{eq}}$（破線）。弱い反応率をボルン近似で数値積分し、中性子崩壊と $e^\pm$ 対消滅による加熱を含めて \eqref{eq:ch04:boltz-Xn} を解いた。$T_{\mathrm{nuc}}$ より後の実線は、元素合成が起こらなかった場合の自由中性子の減少を表す。}
+\label{fig:ch04:Xn}
+\end{figure}
+
+%================================================
+\section{重水素のボトルネック ―― 結合エネルギーが約 $2.2\,\MeV$ なのに、なぜ合成開始は約 $0.1\,\MeV$ まで待つのか}\label{sec:ch04:s3}
+%================================================
+
+\subsection{重水素のサハの式}
+原子核の合成は2体反応の積み重ねで進むので、最初の一歩は
+\begin{equation}
+n+p\leftrightarrow\mathrm D+\gamma,\qquad B_{\mathrm D}=m_n+m_p-m_{\mathrm D}=2.224\,\MeV
+\label{eq:ch04:npD}
+\end{equation}
+である。この反応は電磁相互作用で速く（$\Gamma\gg H$）、化学平衡にある。$\mu_\gamma=0$ なので $\mu_{\mathrm D}=\mu_n+\mu_p$ で、サハの式 \eqref{eq:ch03:saha} に非相対論的な $n^{(0)}$（\eqref{eq:ch02:NR}）を入れると
+\begin{equation}
+\frac{n_{\mathrm D}}{n_nn_p}=\frac{g_{\mathrm D}}{g_ng_p}\left(\frac{m_{\mathrm D}}{m_nm_p}\cdot\frac{2\pi}{T}\right)^{3/2}\ee^{B_{\mathrm D}/T}
+\simeq\frac34\left(\frac{4\pi}{m_NT}\right)^{3/2}\ee^{B_{\mathrm D}/T}
+\label{eq:ch04:saha-D}
+\end{equation}
+（$g_{\mathrm D}=3$, $g_n=g_p=2$, $m_{\mathrm D}\simeq2m_N$）。$n_p=(1-X_n)\eta n_\gamma$、$n_\gamma=2\zeta(3)T^3/\pi^2$ を使うと、中性子のうち重水素に入っている割合の目安として
+\begin{equation}
+\boxed{\;\frac{n_{\mathrm D}}{n_n}\simeq8.1\,(1-X_n)\,\eta\left(\frac{T}{m_N}\right)^{3/2}\ee^{B_{\mathrm D}/T}\;}
+\label{eq:ch04:Dn}
+\end{equation}
+を得る。
+\begin{note}
+\eqref{eq:ch04:saha-D} の両辺に $n_p$ を掛けて $\frac{n_{\mathrm D}}{n_n}=\frac34(1-X_n)\eta\frac{2\zeta(3)}{\pi^2}T^3\left(\frac{4\pi}{m_NT}\right)^{3/2}\ee^{B/T}$。係数は $\frac34\times\frac{2\zeta(3)}{\pi^2}\times(4\pi)^{3/2}=0.75\times0.2436\times44.5=8.1$。$e^\pm$ 対消滅のほぼ後なので $\eta$ は現在の値でよい。
+\end{note}
+
+\subsection{ボトルネックの物理}
+\eqref{eq:ch04:Dn} の因子 $\eta(T/m_N)^{3/2}\sim10^{-9}\times10^{-6}$ は非常に小さい。そのため、ボルツマン因子 $\ee^{B_{\mathrm D}/T}$ が $10^{15}$ 程度まで大きくならないと、重水素は有意な量にならない。$n_{\mathrm D}/n_n$ がどの程度になれば合成が進むかで少し変わるが、
+\begin{align}
+\frac{n_{\mathrm D}}{n_n}\sim10^{-2}&\quad\text{となるのは}\quad T\simeq0.078\,\MeV,\\
+\frac{n_{\mathrm D}}{n_n}\sim1&\quad\text{となるのは}\quad T\simeq0.066\,\MeV
+\end{align}
+である（$\eta=6.1\times10^{-10}$）。どちらも $B_{\mathrm D}=2.2\,\MeV$ よりはるかに低い。大まかには
+\begin{equation}
+T_{\mathrm{nuc}}\sim\frac{B_{\mathrm D}}{\ln\eta^{-1}+\frac32\ln(m_N/T)}\simeq\frac{2.2\,\MeV}{21+14}\simeq0.06\text{--}0.08\,\MeV .
+\label{eq:ch04:Tnuc}
+\end{equation}
+
+物理的な理由は次のとおりである。重水素を壊すには $E>B_{\mathrm D}$ の光子が1個あればよい。光子のプランク分布の高エネルギー側の裾にある、そのような光子の数はバリオン1個あたり
+\begin{equation}
+\frac{n_\gamma(E>B_{\mathrm D})}{n_b}\sim\eta^{-1}\left(\frac{B_{\mathrm D}}{T}\right)^2\ee^{-B_{\mathrm D}/T}
+\end{equation}
+で、$T$ が $B_{\mathrm D}$ より1桁小さくなっても、$\eta^{-1}\sim10^9$ のおかげで $1$ より大きい。重水素ができてもすぐに壊されてしまう、というのが\term{重水素のボトルネック}{deuterium bottleneck}である。再結合が $13.6\,\eV$ ではなく $0.3\,\eV$ 程度まで遅れるのも、まったく同じ理由である（\S\ref{sec:ch02:s6}）。
+
+\paragraph{${}^4\mathrm{He}$ が先にできないのはなぜか。}${}^4\mathrm{He}$ の結合エネルギーは $28.3\,\MeV$ と大きいので、化学平衡（原子核統計平衡）が成り立つなら $T\simeq0.3\,\MeV$ ですでに核子の大部分が ${}^4\mathrm{He}$ に入るはずである。しかし ${}^4\mathrm{He}$ を直接つくる4体反応 $2n+2p\to{}^4\mathrm{He}$ はまったく起こらず、${}^4\mathrm{He}$ への道はすべて D を経由する2体反応の連鎖である（\S\ref{sec:ch04:s5}）。したがって、D が溜まるまで ${}^4\mathrm{He}$ もできない。
+
+\subsection{合成が始まる時刻}
+重水素がある程度溜まると、D を ${}^3\mathrm{He}$, T（三重水素）, ${}^4\mathrm{He}$ に進める反応（$\mathrm D+\mathrm D$, $\mathrm D+p$ など）は電磁的・強い相互作用で $\Gamma\gg H$ なので、D は作られるそばから先へ進む。完全な核反応ネットワークの計算では、自由中性子が急速に原子核に取り込まれるのは
+\begin{equation}
+T_{\mathrm{nuc}}\simeq0.078\,\MeV,\qquad t_{\mathrm{nuc}}\simeq210\,\mathrm s
+\label{eq:ch04:tnuc}
+\end{equation}
+の付近である（時刻は図\ref{fig:ch04:Xn}と同じ計算による）。
+
+%================================================
+\section{中性子崩壊とヘリウム4の質量分率 ―― $Y_p\simeq 0.25$ の概算}\label{sec:ch04:s4}
+%================================================
+
+\subsection{中性子崩壊}
+凍結（$t\sim1\,\mathrm s$）から合成開始（$t_{\mathrm{nuc}}\sim200\,\mathrm s$）までの間、自由中性子は寿命 $\tau_n=878.4\,\mathrm s$ で崩壊する。凍結後の値を $X_n^{\mathrm{fo}}\simeq0.16$ として
+\begin{equation}
+X_n(t_{\mathrm{nuc}})\simeq X_n^{\mathrm{fo}}\,\ee^{-t_{\mathrm{nuc}}/\tau_n}\simeq0.16\times\ee^{-210/878}\simeq0.125 .
+\label{eq:ch04:Xn-nuc}
+\end{equation}
+図\ref{fig:ch04:Xn}の数値計算でも、$T=0.078\,\MeV$ で $X_n\simeq0.126$ である。中性子・陽子比でいえば、凍結時の約 $1/5$ から、合成開始時の約 $1/7$ に減る。
+
+\subsection{ヘリウム4の質量分率}
+${}^4\mathrm{He}$ は軽い原子核の中で飛び抜けて結合エネルギーが大きく（核子あたり $7.1\,\MeV$）、質量数 $5$ と $8$ に安定な原子核がないため、そこから先にはほとんど進まない。そこで、合成開始時に残っていた中性子は\textbf{すべて ${}^4\mathrm{He}$ に入る}と近似する。${}^4\mathrm{He}$ 1個には中性子2個が入るので、${}^4\mathrm{He}$ の数密度は $n_{\mathrm{He}}=X_nn_b/2$、バリオンの質量のうち ${}^4\mathrm{He}$ が占める割合（\term{ヘリウム質量分率}{helium mass fraction}）は
+\begin{equation}
+\boxed{\;Y_p\equiv\frac{\rho_{{}^4\mathrm{He}}}{\rho_b}\simeq\frac{4n_{\mathrm{He}}}{n_b}=2X_n(t_{\mathrm{nuc}})\simeq0.25\;}
+\label{eq:ch04:Yp}
+\end{equation}
+となる（$m_{\mathrm{He}}\simeq4m_N$ とした）。宇宙のバリオンの約4分の1がヘリウムになったことが、ほぼ弱い相互作用と中性子の寿命だけから説明される。
+
+\paragraph{$Y_p$ は何に敏感か。}\eqref{eq:ch04:Yp} の導出をたどると、$Y_p$ は次の量で変わる。
+\begin{itemize}
+  \item \textbf{膨張率}：$H$ が大きいと（たとえば相対論的な粒子が多いと）$T_f$ が上がって $X_n^{\mathrm{fo}}$ が増え、$t_{\mathrm{nuc}}$ が早まって崩壊も減る。どちらも $Y_p$ を増やす。\S\ref{sec:ch04:s6}でこれを $N_{\mathrm{eff}}$ の制限に使う。
+  \item \textbf{中性子の寿命}：$\tau_n$ が長いと弱い反応率が小さくなり（\eqref{eq:ch04:Gamma-np}）、$T_f$ が上がる。また崩壊も減る。
+  \item \textbf{$\eta$}：$\eta$ が大きいと \eqref{eq:ch04:Tnuc} の $T_{\mathrm{nuc}}$ が少し上がり、崩壊する時間が短くなる。ただし $\ln\eta$ を通じてなので依存性は弱い。
+\end{itemize}
+\begin{note}
+$t_{\mathrm{nuc}}$ への敏感さの例：$n_{\mathrm D}/n_n\sim1$ の基準で $T_{\mathrm{nuc}}=0.066\,\MeV$（$t\simeq300\,\mathrm s$）とすると、図\ref{fig:ch04:Xn}より $X_n\simeq0.114$、$Y_p\simeq0.23$。$Y_p$ を $1\,\%$ の精度で予言するには、この節の概算では足りず、核反応ネットワークの数値計算（\S\ref{sec:ch04:s5}）と、弱い反応率への輻射補正・核子の反跳・有限温度の補正が必要になる。
+\end{note}
+
+精密な計算の結果は、$\eta_{10}=6.1$ で
+\begin{equation}
+Y_p=0.2470,\qquad \frac{\partial Y_p}{\partial\ln\eta}\simeq0.01,\qquad \frac{\partial Y_p}{\partial N_{\mathrm{eff}}}\simeq0.013
+\label{eq:ch04:Yp-precise}
+\end{equation}
+である \cite{pdg}。
+
+%================================================
+\section{軽元素の核反応ネットワーク ―― D、${}^3\mathrm{He}$、${}^4\mathrm{He}$、${}^7\mathrm{Li}$}\label{sec:ch04:s5}
+%================================================
+
+\subsection{主な反応}
+合成が始まると、図\ref{fig:ch04:network}の2体反応の連鎖が進む。主な反応は次の12個である。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+段階 & 反応 & 役割 \\
+\midrule
+入口 & $p(n,\gamma)\mathrm D$ & ボトルネック \\
+D の燃焼 & $\mathrm D(p,\gamma){}^3\mathrm{He}$, \ $\mathrm D(\mathrm D,n){}^3\mathrm{He}$, \ $\mathrm D(\mathrm D,p)\mathrm T$ & D を減らす \\
+質量数 3 の相互変換 & ${}^3\mathrm{He}(n,p)\mathrm T$ & \\
+${}^4\mathrm{He}$ の生成 & $\mathrm T(\mathrm D,n){}^4\mathrm{He}$, \ ${}^3\mathrm{He}(\mathrm D,p){}^4\mathrm{He}$ & 中性子を ${}^4\mathrm{He}$ に固定 \\
+質量数 7 & ${}^3\mathrm{He}({}^4\mathrm{He},\gamma){}^7\mathrm{Be}$, \ $\mathrm T({}^4\mathrm{He},\gamma){}^7\mathrm{Li}$ & 微量の ${}^7\mathrm{Li}$ \\
+ & ${}^7\mathrm{Be}(n,p){}^7\mathrm{Li}$, \ ${}^7\mathrm{Li}(p,{}^4\mathrm{He}){}^4\mathrm{He}$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+（$A(b,c)B$ は $A+b\to B+c$ を表す。）${}^7\mathrm{Be}$ は後に電子捕獲で ${}^7\mathrm{Li}$ になるので、観測される ${}^7\mathrm{Li}$ は両者の和である。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  nuc/.style={circle,draw,thick,minimum size=9mm,inner sep=0pt,font=\small},
+  r/.style={-{Stealth[length=2mm]},thick},
+  lab/.style={font=\scriptsize,midway,fill=white,inner sep=1pt}]
+  \node[nuc] (n) at (0,1.2) {$n$};
+  \node[nuc] (p) at (0,-1.2) {$p$};
+  \node[nuc,fill=blue!10] (D) at (2.2,0) {D};
+  \node[nuc] (T) at (4.6,1.4) {T};
+  \node[nuc] (He3) at (4.6,-1.4) {${}^3$He};
+  \node[nuc,fill=orange!25] (He4) at (7.2,0) {${}^4$He};
+  \node[nuc] (Li7) at (9.8,1.4) {${}^7$Li};
+  \node[nuc] (Be7) at (9.8,-1.4) {${}^7$Be};
+  \draw[r] (n) -- (D); \draw[r] (p) -- (D);
+  \node[font=\scriptsize] at (1.3,0.95) {$(n,\gamma)$};
+  \draw[r] (D) -- node[lab] {$(\mathrm D,p)$} (T);
+  \draw[r] (D) -- node[lab] {$(p,\gamma),(\mathrm D,n)$} (He3);
+  \draw[r] (He3) -- node[lab] {$(n,p)$} (T);
+  \draw[r] (T) -- node[lab] {$(\mathrm D,n)$} (He4);
+  \draw[r] (He3) -- node[lab] {$(\mathrm D,p)$} (He4);
+  \draw[r] (T) -- node[lab,above] {$({}^4\mathrm{He},\gamma)$} (Li7);
+  \draw[r] (He3) -- node[lab,below] {$({}^4\mathrm{He},\gamma)$} (Be7);
+  \draw[r] (Be7) -- node[lab,right] {$(n,p)$} (Li7);
+  \draw[r] (Li7) to[bend right=25] node[lab] {$(p,{}^4\mathrm{He})$} (He4);
+\end{tikzpicture}
+\caption{軽元素の主な核反応ネットワーク。矢印のラベル $(b,c)$ は、矢印の元の原子核に $b$ が当たって $c$ が出る反応を表す。${}^4\mathrm{He}$ から先は質量数 $5$, $8$ の安定な原子核がないため、ほとんど進まない。}
+\label{fig:ch04:network}
+\end{figure}
+
+\subsection{質量数 5 と 8 の壁、クーロン障壁}
+\begin{itemize}
+  \item ${}^4\mathrm{He}+n$, ${}^4\mathrm{He}+p$ でできる質量数 $5$ の原子核や、${}^4\mathrm{He}+{}^4\mathrm{He}$ でできる ${}^8\mathrm{Be}$ は不安定ですぐ壊れる。星の中のように高密度なら3体反応 $3\,{}^4\mathrm{He}\to{}^{12}\mathrm C$ で壁を越えられるが、BBN の密度（$n_b\sim10^{18}\,\mathrm{cm^{-3}}$ 程度で、水の $10^{-5}$ 倍）と短い時間では無理である。
+  \item 電荷をもつ原子核どうしの反応はクーロン障壁で抑制される。温度が下がるにつれて障壁を越えられる割合が急減するので、$T\lesssim0.03\,\MeV$（$t\gtrsim20$ 分）で反応は事実上止まる。
+\end{itemize}
+このため、BBN でできるのは $A\le7$ の軽元素だけで、炭素より重い元素はすべて後の恒星の中でつくられる。
+
+\subsection{残存量と $\eta$ 依存性}
+\paragraph{D と ${}^3\mathrm{He}$。}D と ${}^3\mathrm{He}$ は ${}^4\mathrm{He}$ への途中にある原子核で、燃え残った分が残る。燃焼反応の率は核子の密度、すなわち $\eta$ に比例するので、$\eta$ が大きいほど燃え尽きて少なくなる。特に D は
+\begin{equation}
+\frac{\mathrm D}{\mathrm H}\propto\eta^{-1.6}
+\label{eq:ch04:DH-eta}
+\end{equation}
+と $\eta$ に敏感で、「バリオン密度計」として最も優れている。
+
+\paragraph{${}^7\mathrm{Li}$。}$\eta_{10}\lesssim3$ では主に $\mathrm T({}^4\mathrm{He},\gamma){}^7\mathrm{Li}$ でつくられ、${}^7\mathrm{Li}(p,{}^4\mathrm{He})$ で壊されるので $\eta$ とともに減る。$\eta_{10}\gtrsim3$ では ${}^7\mathrm{Be}$ 経由の生成が勝って $\eta$ とともに増える（$\propto\eta^{2}$ 程度）。標準値 $\eta_{10}\simeq6$ は後者の領域にある。
+
+図\ref{fig:ch04:abund}に、$\eta$ の関数としての予言を示す。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=11cm, height=7.5cm,
+  xmode=log, ymode=log,
+  xmin=3, xmax=10, ymin=2e-11, ymax=2e-4,
+  xlabel={$\eta_{10}=10^{10}\eta$}, ylabel={原子数の比（対 H）},
+  xtick={3,4,5,6,7,8,10}, xticklabels={3,4,5,6,7,8,10},
+  axis lines=left, tick label style={font=\small},
+  domain=3:10, samples=40]
+  % CMB の eta
+  \fill[gray!20] (axis cs:6.04,2e-11) rectangle (axis cs:6.18,2e-4);
+  % D/H
+  \addplot[blue!70!black, thick] {2.5e-5*(x/6.1)^(-1.6)};
+  \fill[blue!25,opacity=0.6] (axis cs:3,2.52e-5) rectangle (axis cs:10,2.57e-5);
+  % He3/H
+  \addplot[green!40!black, thick] {1.0e-5*(x/6.1)^(-0.6)};
+  % Li7/H
+  \addplot[red!70!black, thick] {4.7e-10*(x/6.1)^(2)};
+  \fill[red!25,opacity=0.6] (axis cs:3,1.3e-10) rectangle (axis cs:10,1.9e-10);
+  \node[blue!70!black,font=\small,anchor=south west] at (axis cs:3.1,6e-5) {D/H};
+  \node[green!40!black,font=\small,anchor=south west] at (axis cs:3.1,1.5e-5) {${}^3$He/H};
+  \node[red!70!black,font=\small,anchor=south west] at (axis cs:3.1,3e-10) {${}^7$Li/H};
+  \node[red!70!black,font=\scriptsize,anchor=north west] at (axis cs:6.5,1.2e-10) {Li の観測（金属欠乏星）};
+  \node[font=\scriptsize,anchor=south,rotate=90] at (axis cs:6.0,1e-7) {CMB の $\eta$};
+\end{axis}
+\end{tikzpicture}
+\caption{標準 BBN の予言（実線）の $\eta$ 依存性。曲線は $\eta_{10}=6.1$ のまわりのべき乗の近似式（D/H $\propto\eta^{-1.6}$, ${}^3$He/H $\propto\eta^{-0.6}$, ${}^7$Li/H $\propto\eta^{2}$）で描いた模式図で、$\eta_{10}\lesssim4$ の ${}^7$Li は正確ではない。横帯は観測値（D/H は幅が細すぎるので帯をやや太く描いた）、縦帯は CMB から決めた $\eta$。}
+\label{fig:ch04:abund}
+\end{figure}
+
+%================================================
+\section{観測との比較 ―― 重水素によるバリオン密度の決定、膨張率への制限、リチウム問題}\label{sec:ch04:s6}
+%================================================
+
+\subsection{始原的な存在量の観測}
+現在の宇宙の元素は、恒星の中での核反応で BBN の後に変化している。そこで、恒星による汚染が少ない場所で測り、汚染に比例する量（酸素などの重元素の量）が $0$ の極限に外挿する。
+\begin{itemize}
+  \item \textbf{${}^4\mathrm{He}$}：重元素の少ない矮小銀河の電離ガス（HII 領域）の再結合線から。$Y_p=0.245\pm0.003$。
+  \item \textbf{D}：遠方のクェーサーの光が、手前の重元素の少ないガス雲を通るときにできる吸収線から。D の吸収線は水素（ライマン系列）の吸収線から同位体シフト $\Delta v=82\,\mathrm{km/s}$ だけずれて見える。$\mathrm D/\mathrm H=(2.547\pm0.025)\times10^{-5}$。D は恒星の中で壊されるだけで、つくられることはないので、測られた値は始原的な値の下限でもある。
+  \item \textbf{${}^7\mathrm{Li}$}：銀河系のハローにある金属欠乏星の大気の吸収線から。金属量によらず一定の値（スパイト・プラトー）$\mathrm{Li}/\mathrm H=(1.6\pm0.3)\times10^{-10}$ を示す。
+  \item \textbf{${}^3\mathrm{He}$}：恒星でつくられたり壊されたりするので、始原的な値の決定は難しい。
+\end{itemize}
+（数値は \cite{pdg} による。）
+
+\subsection{重水素によるバリオン密度の決定}
+D/H の観測値を \eqref{eq:ch04:DH-eta} の精密な予言と比べると、
+\begin{equation}
+\eta_{10}=6.1\pm0.1,\qquad \Om_bh^2=0.0222\pm0.0005\ (\text{BBN})
+\label{eq:ch04:Obh2}
+\end{equation}
+を得る。これは、まったく別の物理（$z\simeq1100$ の CMB の音響振動のピークの高さの比）から決めた $\Om_bh^2=0.0224\pm0.0001$ と見事に一致する。宇宙誕生から3分後と38万年後の2つの時期のバリオン密度が一致することは、標準的な熱史全体の強力な検証である。
+
+さらに重要なのは、この値が臨界密度のわずか $5\,\%$ である（$\Om_b\simeq0.049$）ことである。銀河や銀河団の力学から測られる全物質密度 $\Om_m\simeq0.31$ はこれより6倍も大きいので、物質の大部分はバリオンではありえない。これがダークマターが「非バリオン的」でなければならない最も直接的な根拠である（\S\ref{sec:ch05:s2}）。
+
+\subsection{膨張率への制限}
+$Y_p$ は主に膨張率で決まる（\S\ref{sec:ch04:s4}）。BBN の時期に標準模型にない相対論的な粒子（ステライルニュートリノ、軽いスカラー粒子など）があれば $\gs$ が増え、$H\propto\gs^{1/2}$ が大きくなって $Y_p$ が増える。その寄与を、ニュートリノ何世代分にあたるかで表した $N_{\mathrm{eff}}$ を使うと、\eqref{eq:ch04:Yp-precise} より $\Delta Y_p\simeq0.013\,\Delta N_{\mathrm{eff}}$。観測される $Y_p$ と D/H を合わせると
+\begin{equation}
+N_{\mathrm{eff}}=2.9\pm0.2\ (\text{BBN})
+\label{eq:ch04:Neff}
+\end{equation}
+程度となり、標準模型の $3.044$ と一致する。BBN の時期に熱平衡にあった軽い粒子は、ニュートリノ1世代分より十分少ない寄与しか許されない。
+\begin{note}
+\textbf{感度の見積もり}：$\gs=10.75+\frac78\cdot2\,\Delta N_{\mathrm{eff}}$ なので、$\Delta N_{\mathrm{eff}}=1$ で $\gs$ は $16\,\%$ 増え、$H$ は $8\,\%$ 増える。$T_f\propto(H/G_F^2)^{1/3}$ はおよそ $2.6\,\%$ 上がり、$X_n^{\mathrm{eq}}(T_f)$ の対数微分 $\partial\ln X_n/\partial\ln T=(Q/T_f)(1-X_n)\simeq1.6$ を掛けて $X_n$ は約 $4\,\%$ 増える。$Y_p=0.25$ の $4\,\%$ は $0.010$ で、\eqref{eq:ch04:Yp-precise} の係数 $0.013$ とほぼ合う（残りは $t_{\mathrm{nuc}}$ が早まって中性子崩壊が減る分）。\\
+同じ理由で、$\nu_e$ の化学ポテンシャル（仮定\ref{asm:sbbn}(N3) の破れ）も $X_n^{\mathrm{eq}}=1/(1+\ee^{Q/T+\mu_{\nu_e}/T})$ を通じて $Y_p$ を大きく変えるので、$|\mu_{\nu_e}/T|\lesssim0.03$ 程度に制限される。
+\end{note}
+
+\subsection{リチウム問題}
+D/H（または CMB）で決めた $\eta$ を使うと、標準 BBN は $\mathrm{Li}/\mathrm H=(4.7\pm0.7)\times10^{-10}$ を予言する。これは観測されるスパイト・プラトーの値 $1.6\times10^{-10}$ の約3倍で、誤差を大きく超えている。これを\term{リチウム問題}{lithium problem}と呼ぶ。考えられている説明は次のとおり。
+\begin{itemize}
+  \item \textbf{天体物理}：金属欠乏星の表面のリチウムが、星の内部への拡散や対流で数十 \% 以上壊されている。
+  \item \textbf{原子核物理}：${}^7\mathrm{Be}$ を壊す反応の断面積が過小評価されている。ただし実験による検証が進み、この可能性はほぼ否定されている。
+  \item \textbf{新しい物理}：BBN の後に崩壊する重い粒子が ${}^7\mathrm{Be}$ を壊すなど（仮定\ref{asm:sbbn}(N4) の破れ）。ただし D/H を変えずに Li だけを減らすのは難しい。
+\end{itemize}
+現在のところ、天体物理的な説明が最も有力とされているが、決着はついていない。
+
+\paragraph{BBN による新しい物理への制限。}(N4) の破れ、すなわち BBN の時期やその後に崩壊する長寿命の粒子は、崩壊で出たハドロンや光子が軽元素を壊したり作ったりするため、寿命と存在量に強い制限を受ける。たとえば寿命 $\tau\gtrsim1\,\mathrm s$ でハドロンに崩壊する粒子は厳しく制限される。ダークマター模型を考えるとき、その仲間の不安定な粒子がこの制限を満たすかどうかは重要な検討項目になる。
+
+%================================================
+\section*{この章のまとめ}
+%================================================
+\begin{itemize}
+  \item 標準 BBN は標準模型の物理だけで決まり、自由なパラメータはバリオン・光子比 $\eta=n_b/n_\gamma\simeq6.1\times10^{-10}$ だけ。
+  \item 弱い相互作用 $n\nu_e\leftrightarrow pe^-$ などは $T_f\simeq0.7\,\MeV$ で凍結し、中性子の割合は $X_n\simeq0.16$ に固定される。
+  \item 重水素は $\eta^{-1}\sim10^9$ 倍の光子に壊され続け、合成は $T_{\mathrm{nuc}}\simeq0.08\,\MeV$（$t\simeq3.5$ 分）まで始まらない（サハの式 \eqref{eq:ch04:Dn}）。その間の中性子崩壊で $X_n\simeq0.125$ に減る。
+  \item 残った中性子はほぼすべて ${}^4\mathrm{He}$ に入り、$Y_p\simeq2X_n\simeq0.25$。精密な値は $0.247$。
+  \item D/H $\propto\eta^{-1.6}$ からバリオン密度 $\Om_bh^2\simeq0.022$ が決まり、CMB と一致する。$\Om_b\ll\Om_m$ はダークマターが非バリオン的であることを示す。$Y_p$ は $N_{\mathrm{eff}}$ を制限する。${}^7\mathrm{Li}$ は予言が観測の約3倍で、未解決。
+\end{itemize}
+
+\section*{文献案内}
+BBN の物理の骨格は \cite{kolb-turner} 第4章、\cite{baumann} 第3章、\cite{weinberg-cosmo} 第3章を参照。弱い反応率の積分の扱いは \cite{weinberg-cosmo} \S3.1 が詳しい。最新の観測値と精密な予言は Particle Data Group のレビュー \cite{pdg} にまとめられている。

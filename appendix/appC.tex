@@ -1,0 +1,124 @@
+\chapter{熱平衡分布の積分公式}\label{app:C}
+
+第\ref{ch:ch02}章で使う、熱平衡分布の運動量積分をまとめる。分布関数は
+\begin{equation}
+f(\bm p)=\frac{1}{\ee^{(E-\mu)/T}\mp1},\qquad E=\sqrt{p^2+m^2}
+\label{eq:appC:f}
+\end{equation}
+（上の符号がボース粒子、下の符号がフェルミ粒子）で、内部自由度 $g$ の粒子種について
+\begin{equation}
+n=g\!\int\!\frac{\diff^3p}{(2\pi)^3}f,\qquad
+\rho=g\!\int\!\frac{\diff^3p}{(2\pi)^3}Ef,\qquad
+p=g\!\int\!\frac{\diff^3p}{(2\pi)^3}\frac{|\bm p|^2}{3E}f
+\label{eq:appC:nrp}
+\end{equation}
+を計算する（\S\ref{sec:ch02:s1}）。
+
+%================================================
+\section{ボース・アインシュタイン積分}\label{sec:appC:s1}
+%================================================
+$m=\mu=0$ の極限では、$x=p/T$ として次の積分が現れる：
+\begin{equation}
+\boxed{\;\int_0^\infty\frac{x^{n-1}}{\ee^x-1}\,\diff x=\Gamma(n)\,\zeta(n)\;}
+\qquad(n>1).
+\label{eq:appC:BE}
+\end{equation}
+\begin{note}
+$1/(\ee^x-1)=\sum_{k=1}^\infty\ee^{-kx}$ と展開して項別に積分すると、$\int_0^\infty x^{n-1}\ee^{-kx}\diff x=\Gamma(n)/k^n$ なので、和は $\Gamma(n)\sum_k k^{-n}=\Gamma(n)\zeta(n)$。
+\end{note}
+よく使う値は
+\begin{equation}
+n=3:\ 2\zeta(3)=2.404,\qquad
+n=4:\ 6\zeta(4)=\frac{\pi^4}{15}=6.494,\qquad
+n=2:\ \zeta(2)=\frac{\pi^2}{6}.
+\label{eq:appC:BEvalues}
+\end{equation}
+$\zeta(3)=1.2021$ は閉じた形をもたない。
+
+%================================================
+\section{フェルミ・ディラック積分}\label{sec:appC:s2}
+%================================================
+\begin{equation}
+\boxed{\;\int_0^\infty\frac{x^{n-1}}{\ee^x+1}\,\diff x=\left(1-2^{1-n}\right)\Gamma(n)\,\zeta(n)\;}
+\label{eq:appC:FD}
+\end{equation}
+\begin{note}
+$\dfrac{1}{\ee^x-1}-\dfrac{1}{\ee^x+1}=\dfrac{2}{\ee^{2x}-1}$。両辺に $x^{n-1}$ を掛けて積分し、右辺で $y=2x$ とおくと $2^{1-n}\Gamma(n)\zeta(n)$。よってフェルミ積分はボース積分 \eqref{eq:appC:BE} の $1-2^{1-n}$ 倍。
+\end{note}
+$n=3$ で $3/4$ 倍、$n=4$ で $7/8$ 倍、$n=2$ で $1/2$ 倍になる。数密度に $3/4$、エネルギー密度に $7/8$ が現れるのはこのためである。
+
+\paragraph{相対論的極限のまとめ。}$T\gg m$, $\mu=0$ で
+\begin{equation}
+n=\frac{\zeta(3)}{\pi^2}gT^3\times\begin{cases}1\\[0.3ex]\tfrac34\end{cases},\qquad
+\rho=\frac{\pi^2}{30}gT^4\times\begin{cases}1\\[0.3ex]\tfrac78\end{cases},\qquad
+p=\frac\rho3
+\label{eq:appC:rel}
+\end{equation}
+（上がボース粒子、下がフェルミ粒子）。
+\begin{note}
+$n=\frac{g}{2\pi^2}\int_0^\infty p^2f\,\diff p=\frac{gT^3}{2\pi^2}\Gamma(3)\zeta(3)=\frac{\zeta(3)}{\pi^2}gT^3$、
+$\rho=\frac{gT^4}{2\pi^2}\Gamma(4)\zeta(4)=\frac{gT^4}{2\pi^2}\frac{\pi^4}{15}=\frac{\pi^2}{30}gT^4$。$E=p$ のとき \eqref{eq:appC:nrp} の $p$ の被積分関数は $\rho$ の $1/3$。
+\end{note}
+
+\paragraph{化学ポテンシャルが小さいときの粒子・反粒子の差。}粒子が $\mu$、反粒子が $-\mu$ をもつとき（熱平衡で対生成・対消滅が速い場合）、$T\gg m$ で
+\begin{equation}
+n-\bar n=\frac{gT^3}{6\pi^2}\left[\pi^2\frac{\mu}{T}+\left(\frac{\mu}{T}\right)^3\right]\quad(\text{フェルミ粒子、厳密}),\qquad
+n-\bar n\simeq\frac{gT^3}{3}\frac{\mu}{T}\quad(\text{ボース粒子、}\mu\ll T).
+\label{eq:appC:asym}
+\end{equation}
+\begin{note}
+$\xi=\mu/T$ の1次では、$n-\bar n=2\xi\,\partial n/\partial\xi|_{\xi=0}$。$\partial f/\partial\xi=\ee^{x-\xi}/(\ee^{x-\xi}\mp1)^2$ なので
+$\partial n/\partial\xi|_0=\frac{gT^3}{2\pi^2}\int_0^\infty\frac{x^2\ee^x}{(\ee^x\mp1)^2}\diff x=\frac{gT^3}{2\pi^2}\cdot2\int_0^\infty\frac{x}{\ee^x\mp1}\diff x$（部分積分）。
+ボース粒子は $2\zeta(2)=\pi^2/3$、フェルミ粒子は $2\cdot\frac12\zeta(2)=\pi^2/6$ なので、$n-\bar n=gT^3\xi/3$ と $gT^3\xi/6$。フェルミ粒子で $\xi^3$ の項まで厳密に成り立つことは、多重対数の関係式 $\mathrm{Li}_3(-\ee^{\xi})-\mathrm{Li}_3(-\ee^{-\xi})=-\frac{\pi^2}{6}\xi-\frac{\xi^3}{6}$ から従う。
+\end{note}
+
+%================================================
+\section{非相対論的近似}\label{sec:appC:s3}
+%================================================
+$m\gg T$ かつ $m-\mu\gg T$ のとき、$\ee^{(E-\mu)/T}\gg1$ なのでボース・フェルミの違いは消え、分布はマクスウェル・ボルツマン分布 $f\simeq\ee^{-(E-\mu)/T}$ になる。さらに $E\simeq m+p^2/2m$ とすると、ガウス積分で
+\begin{equation}
+\boxed{\;
+n=g\left(\frac{mT}{2\pi}\right)^{3/2}\ee^{-(m-\mu)/T},\qquad
+\rho\simeq n\left(m+\frac32T\right),\qquad
+p=nT\;}
+\label{eq:appC:NR}
+\end{equation}
+を得る。
+\begin{note}
+$n=\frac{g}{2\pi^2}\ee^{-(m-\mu)/T}\int_0^\infty p^2\ee^{-p^2/2mT}\diff p$。$\int_0^\infty p^2\ee^{-p^2/2mT}\diff p=\frac{\sqrt\pi}{4}(2mT)^{3/2}=\sqrt{\frac\pi2}(mT)^{3/2}$ なので
+$n=\frac{g}{2\pi^2}\sqrt{\frac\pi2}(mT)^{3/2}\ee^{-(m-\mu)/T}=g\left(\frac{mT}{2\pi}\right)^{3/2}\ee^{-(m-\mu)/T}$。
+運動エネルギーの平均は $\langle p^2/2m\rangle=\frac32T$（等分配）。圧力は $p^2/3E\simeq p^2/3m$ の平均 $=\frac23\cdot\frac32T=T$ を $n$ に掛けて $p=nT$（理想気体の状態方程式）。
+\end{note}
+
+\paragraph{マクスウェル・ボルツマン分布での厳密な式。}$f=\ee^{-(E-\mu)/T}$ のまま積分すると、修正ベッセル関数 $K_\nu$ を使って
+\begin{equation}
+n=\frac{g}{2\pi^2}m^2T\,K_2\!\left(\frac mT\right)\ee^{\mu/T},\qquad
+p=nT
+\label{eq:appC:K2}
+\end{equation}
+と書ける（$p=nT$ は $m$ によらず成り立つ）。$K_2(x)\to2/x^2$（$x\to0$）で相対論的極限 $n=gT^3\ee^{\mu/T}/\pi^2$ に、$K_2(x)\simeq\sqrt{\pi/2x}\,\ee^{-x}(1+\frac{15}{8x})$（$x\to\infty$）で \eqref{eq:appC:NR} に一致する。第\ref{ch:ch06}章の熱平均 $\langle\sigma v\rangle$ ではこの形を使う。
+
+%================================================
+\section{圧力とエントロピーの関係式}\label{sec:appC:s4}
+%================================================
+理想気体の圧力は、大分配関数から
+\begin{equation}
+p=\mp gT\!\int\!\frac{\diff^3p}{(2\pi)^3}\ln\!\left(1\mp\ee^{-(E-\mu)/T}\right)
+\label{eq:appC:plog}
+\end{equation}
+とも書ける。部分積分するとこれは \eqref{eq:appC:nrp} の運動論的な式に一致する。
+\begin{note}
+$y=(E-\mu)/T$ とおくと $\frac{\diff}{\diff y}\ln(1\mp\ee^{-y})=\pm f$、$\frac{\diff y}{\diff p}=\frac{p}{ET}$。$p$ で部分積分すると（境界項は $0$）
+$\mp\frac{gT}{2\pi^2}\int p^2\ln(1\mp\ee^{-y})\diff p=\pm\frac{gT}{2\pi^2}\int\frac{p^3}{3}(\pm f)\frac{p}{ET}\diff p=\frac{g}{2\pi^2}\int\frac{p^4}{3E}f\,\diff p$。
+\end{note}
+
+\eqref{eq:appC:plog} を $\mu$ を固定して $T$ で微分すると、熱力学の関係式
+\begin{equation}
+\boxed{\;\left.\pdv{p}{T}\right|_\mu=\frac{\rho+p-\mu n}{T}\equiv s\;}
+\label{eq:appC:dpdT}
+\end{equation}
+を得る。これがエントロピー密度 $s$ である。特に $\mu=0$ なら $\diff p/\diff T=(\rho+p)/T$。これは\S\ref{sec:ch02:s4}のエントロピー保存の証明で使う。
+\begin{note}
+$\partial y/\partial T|_\mu=-y/T$ なので
+$\partial p/\partial T|_\mu=p/T\mp gT\int\frac{\diff^3p}{(2\pi)^3}(\pm f)(-y/T)=p/T+g\int\frac{\diff^3p}{(2\pi)^3}f\,\frac{E-\mu}{T}=\frac{p+\rho-\mu n}{T}$。
+\end{note}

@@ -1,0 +1,157 @@
+\chapter{宇宙熱史の早見表}\label{app:D}
+
+本文で扱った出来事を、温度の高い順に1か所にまとめる。表\ref{tab:ch02:history}を拡張したもので、時刻・赤方偏移・膨張率の値は次の数値計算で揃えた。
+\begin{itemize}
+  \item $\gs(T)$, $\gss(T)$ は表\ref{tab:ch02:gstar}の段差を、$\ln T$ について幅 $0.25$ 程度でなめらかにつないだもの。
+  \item 温度とスケール因子は、エントロピー保存 $\gss T^3a^3=$ 一定（\eqref{eq:ch02:entropy}）で結ぶ。
+  \item 膨張率は、放射 $\frac{\pi^2}{30}\gs T^4$、物質、真空エネルギーを含むフリードマン方程式から求め（パラメータは表\ref{tab:appA:params}）、$\diff t=\diff\ln a/H$ を積分して時刻を出す。
+\end{itemize}
+この計算は放射優勢期では \eqref{eq:ch02:tT} とよく一致し、さらに物質優勢期と真空エネルギー優勢期もつないでいる（現在の時刻は $13.8\,\Gyr$ になる）。値は2桁程度の目安で、$\gs$ が急に変わる時期（QCD 転移、$e^\pm$ 対消滅）にはしきい値の扱いで数十\%変わる。
+
+%================================================
+\section{各時代の温度・時刻・赤方偏移・支配的な反応}\label{sec:appD:s1}
+%================================================
+
+\subsection{温度・時刻・赤方偏移}
+\begin{table}[H]
+\centering
+\caption{主な出来事の温度・時刻・赤方偏移・有効自由度・ハッブル時間}\label{tab:appD:history}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccc}
+\toprule
+出来事 & $T$ & $t$ & $1+z$ & $\gs$（$\gss$） & $H^{-1}$ \\
+\midrule
+電弱クロスオーバー & $160\,\GeV$ & $9\times10^{-12}\,\mathrm s$ & $2.0\times10^{15}$ & $106.75$ & $1.8\times10^{-11}\,\mathrm s$ \\
+WIMP の凍結（$m_\chi=100\,\GeV$） & $4.5\,\GeV$ & $1.3\times10^{-8}\,\mathrm s$ & $5.4\times10^{13}$ & $86.25$ & $2.6\times10^{-8}\,\mathrm s$ \\
+QCD クロスオーバー & $155\,\MeV$ & $2\times10^{-5}\,\mathrm s$ & $1.5\times10^{12}$ & $61.75\to17.25$ & $3\times10^{-5}\,\mathrm s$ \\
+ニュートリノ脱結合 & $1.5\,\MeV$ & $0.3\,\mathrm s$ & $9\times10^{9}$ & $10.75$ & $0.7\,\mathrm s$ \\
+$n/p$ 比の凍結 & $0.7\,\MeV$ & $1.5\,\mathrm s$ & $4\times10^{9}$ & $10.75$ & $3\,\mathrm s$ \\
+$e^\pm$ 対消滅 & $0.17\,\MeV$ & $30\,\mathrm s$ & $9\times10^{8}$ & $10.75\to3.36$（$3.91$） & $60\,\mathrm s$ \\
+元素合成の開始 & $0.078\,\MeV$ & $210\,\mathrm s$ & $3.4\times10^{8}$ & $3.36$（$3.91$） & $400\,\mathrm s$ \\
+元素合成の終了 & $0.03\,\MeV$ & $25\,\mathrm{min}$ & $1.3\times10^{8}$ & $3.36$（$3.91$） & $50\,\mathrm{min}$ \\
+物質・放射等価 & $0.80\,\eV$ & $5.1\times10^{4}\,\mathrm{yr}$ & $3400$ & $3.36$（$3.91$） & $9\times10^{4}\,\mathrm{yr}$ \\
+再結合（電離度 $1/2$） & $0.32\,\eV$ & $2.6\times10^{5}\,\mathrm{yr}$ & $1400$ & $3.36$（$3.91$） & $4\times10^{5}\,\mathrm{yr}$ \\
+光子の脱結合（CMB） & $0.26\,\eV$ & $3.8\times10^{5}\,\mathrm{yr}$ & $1100$ & $3.36$（$3.91$） & $6\times10^{5}\,\mathrm{yr}$ \\
+物質・真空エネルギー等価 & $0.31\,\mathrm{meV}$ & $10.3\,\Gyr$ & $1.30$ & $3.36$（$3.91$） & $12\,\Gyr$ \\
+現在 & $0.235\,\mathrm{meV}$ & $13.8\,\Gyr$ & $1$ & $3.36$（$3.91$） & $14.5\,\Gyr$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{note}
+$\gss$ は $\gs$ と異なる場合だけ括弧内に示した。ニュートリノ脱結合の温度は \eqref{eq:ch03:Tdec-nu} の概算値で、精密な計算では $\nu_e$ で約 $2\,\MeV$、$\nu_{\mu,\tau}$ で約 $3\,\MeV$（\S\ref{sec:ch03:s6}）。$e^\pm$ 対消滅は $T\simeq m_e$ から $m_e/10$ にかけて徐々に進むので、$T=m_e/3$ を代表値とした。光子の脱結合の時刻は、CMB の精密な解析による $z_*\simeq1090$ の値である。物質・真空エネルギー等価は $(1+z)^3=\Om_\Lambda/\Om_m$ から。
+\end{note}
+
+\subsection{支配的な反応と、その結果}
+表\ref{tab:appD:history}の各時期に、何が起こり、どの条件で決まるかを並べる。熱平衡を保つ反応が膨張に負ける条件 $\Gamma\simeq H$（\S\ref{sec:ch03:s3}）と、化学平衡の分布がボルツマン抑制で決まる条件（サハの式 \eqref{eq:ch03:saha}）の2種類に大別できる。
+
+\begin{table}[H]
+\centering
+\caption{各時期の支配的な反応と、時期を決める条件}\label{tab:appD:reactions}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{2.5cm}p{3.5cm}p{3.3cm}p{3.5cm}l}
+\toprule
+出来事 & 反応・物理 & 時期を決める条件 & 結果 & 本文 \\
+\midrule
+電弱クロスオーバー & ヒッグス場が期待値をもつ & 格子計算 & $W,Z$, フェルミオンが質量を得る & \S\ref{sec:ch02:s6} \\
+WIMP の凍結 & $\chi\chi\leftrightarrow\mathrm{SM\,SM}$ & $n_{\chi,\mathrm{eq}}\langle\sigma v\rangle\simeq H$（$x_f\simeq22$） & 凍結後も $x\simeq2x_f$ まで対消滅、$Y_\infty\simeq x_f/\lambda$ & \S\ref{sec:ch06:s4}--\S\ref{sec:ch06:s6} \\
+QCD クロスオーバー & クォーク・グルーオンの閉じ込め & 格子計算 & $\gs$ が約 $1/3.6$ に急減 & \S\ref{sec:ch02:s6} \\
+ニュートリノ脱結合 & $\nu e\leftrightarrow\nu e$, $\nu\bar\nu\leftrightarrow e^+e^-$ & $G_F^2T^5\simeq H$ & $\nu$ は自由に飛び、$T_\nu\propto1/a$ & \S\ref{sec:ch03:s3}, \S\ref{sec:ch03:s6} \\
+$n/p$ 比の凍結 & $n\nu_e\leftrightarrow pe^-$, $ne^+\leftrightarrow p\bar\nu_e$ & $\Gamma_{np}\simeq H$ & $X_n\simeq0.16$、以後は中性子崩壊のみ & \S\ref{sec:ch04:s2} \\
+$e^\pm$ 対消滅 & $e^+e^-\to\gamma\gamma$（$T<m_e$） & ボルツマン抑制 $\ee^{-m_e/T}$ & 光子だけ加熱、$T_\nu/T_\gamma=(4/11)^{1/3}$ & \S\ref{sec:ch02:s4}, \S\ref{sec:ch03:s6} \\
+元素合成 & $pn\leftrightarrow\mathrm D\gamma$ と続く核反応 & $\eta^{-1}\ee^{-B_{\mathrm D}/T}\sim1$（サハ） & $Y_p\simeq0.25$, $\mathrm{D/H}\sim10^{-5}$ & \S\ref{sec:ch04:s3}--\S\ref{sec:ch04:s5} \\
+物質・放射等価 & --- & $\rho_r=\rho_m$ & $a\propto t^{1/2}\to t^{2/3}$、構造の成長が始まる & \S\ref{sec:ch01:solutions} \\
+再結合 & $ep\leftrightarrow\mathrm H\gamma$ & $\eta^{-1}\ee^{-13.6\,\eV/T}\sim1$（サハ） & 中性水素ができる & \S\ref{sec:ch02:s6} \\
+光子の脱結合 & $\gamma e\to\gamma e$（トムソン散乱） & $n_e\sigma_T\simeq H$ & 光子が直進し CMB になる & \S\ref{sec:ch02:s6} \\
+物質・真空等価 & --- & $\rho_m=\rho_\Lambda$ & 加速膨張が始まる（$\ddot a>0$ はやや早い $z\simeq0.6$） & \S\ref{sec:ch01:eos} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{note}
+$\ddot a>0$ となるのは $\rho+3p<0$、すなわち $\rho_m<2\rho_\Lambda$ のときで、$(1+z)^3=2\Om_\Lambda/\Om_m$ から $z\simeq0.63$。
+\end{note}
+
+\paragraph{読み方。}表の上半分（$\Gamma\simeq H$ 型）では、反応が止まる温度は「相互作用の強さ」と「重力の弱さ $\Mpl$」の比で決まる。下半分の再結合・元素合成（サハ型）では、結合エネルギー $B$ そのものではなく $B/\ln\eta^{-1}\sim B/20$ で決まる。どちらも、ある温度で「凍りつく」量があり、それが現在まで残って観測される（$T_\nu$、$Y_p$, D/H、$\Om_\chi$、CMB）。
+
+%================================================
+\section{温度と時刻の関係（図）}\label{sec:appD:s2}
+%================================================
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=13.5cm, height=9.5cm,
+  xmode=log, ymode=log,
+  xmin=1e-14, xmax=1e18, ymin=1e-13, ymax=1e4,
+  xlabel={$t$ [s]}, ylabel={$T$ [GeV]},
+  xtick={1e-12,1e-8,1e-4,1,1e4,1e8,1e12,1e16},
+  ytick={1e-12,1e-9,1e-6,1e-3,1,1e3},
+  grid=major, grid style={gray!20},
+  tick label style={font=\small},
+  clip=false,
+]
+\fill[orange!10] (axis cs:1e-14,1e-13) rectangle (axis cs:1.61e12,1e4);
+\fill[blue!7] (axis cs:1.61e12,1e-13) rectangle (axis cs:3.24e17,1e4);
+\fill[green!10] (axis cs:3.24e17,1e-13) rectangle (axis cs:1e18,1e4);
+\node[orange!50!black, font=\small] at (axis cs:1e-6,1e-11) {放射優勢 $T\propto t^{-1/2}$};
+\node[blue!50!black, font=\small, align=center] at (axis cs:3e14,3e1) {物質優勢\\$T\propto t^{-2/3}$};
+\addplot[very thick, black] coordinates {
+(1.56e-14,3.88e+03) (4.24e-14,2.35e+03) (1.15e-13,1.43e+03) (3.13e-13,865) (8.51e-13,525) (2.31e-12,318) (6.29e-12,193) (1.71e-11,117) (4.68e-11,71) (1.3e-10,43.1) (3.62e-10,26.1) (9.93e-10,15.8) (2.77e-09,9.61) (7.67e-09,5.83) (2.09e-08,3.54) (5.69e-08,2.14) (1.57e-07,1.3) (4.42e-07,0.789) (1.23e-06,0.479) (3.55e-06,0.29) (1.18e-05,0.176) (4.47e-05,0.107) (0.000144,0.0648) (0.000436,0.0393) (0.0013,0.0238) (0.00358,0.0144) (0.00967,0.00876) (0.0262,0.00532) (0.0711,0.00322) (0.193,0.00196) (0.525,0.00119) (1.43,0.000719) (3.91,0.000436) (11.2,0.000265) (37.4,0.000161) (130,9.74e-05) (377,5.91e-05) (1.03e+03,3.58e-05) (2.8e+03,2.17e-05) (7.61e+03,1.32e-05) (2.07e+04,7.99e-06) (5.62e+04,4.85e-06) (1.53e+05,2.94e-06) (4.15e+05,1.78e-06) (1.13e+06,1.08e-06) (3.07e+06,6.56e-07) (8.33e+06,3.98e-07) (2.26e+07,2.41e-07) (6.15e+07,1.46e-07) (1.67e+08,8.88e-08) (4.53e+08,5.38e-08) (1.23e+09,3.27e-08) (3.32e+09,1.98e-08) (8.95e+09,1.2e-08) (2.4e+10,7.29e-09) (6.38e+10,4.42e-09) (1.68e+11,2.68e-09) (4.34e+11,1.63e-09) (1.1e+12,9.86e-10) (2.71e+12,5.98e-10) (6.49e+12,3.63e-10) (1.51e+13,2.2e-10) (3.44e+13,1.33e-10) (7.67e+13,8.1e-11) (1.68e+14,4.91e-11) (3.65e+14,2.98e-11) (7.85e+14,1.81e-11) (1.68e+15,1.1e-11) (3.58e+15,6.65e-12) (7.6e+15,4.03e-12) (1.61e+16,2.44e-12) (3.42e+16,1.48e-12) (7.2e+16,8.99e-13) (1.49e+17,5.45e-13) (2.93e+17,3.31e-13) (4.36e+17,2.349e-13)};
+\addplot[only marks, mark=*, mark size=1.8pt, red!70!black] coordinates {
+(9.2e-12,160) (1.3e-8,4.5) (1.65e-5,0.155) (0.33,1.5e-3) (1.5,7e-4) (32,1.7e-4) (212,7.8e-5) (1.61e12,8e-10) (1.2e13,2.6e-10) (4.36e17,2.349e-13)};
+\node[font=\footnotesize, anchor=south west] at (axis cs:9.2e-12,160) {電弱};
+\node[font=\footnotesize, anchor=south west] at (axis cs:1.3e-8,4.5) {WIMP 凍結};
+\node[font=\footnotesize, anchor=south west] at (axis cs:1.65e-5,0.155) {QCD};
+\node[font=\footnotesize, anchor=north east] at (axis cs:0.33,1.5e-3) {$\nu$ 脱結合};
+\node[font=\footnotesize, anchor=south west] at (axis cs:1.5,7e-4) {$n/p$ 凍結};
+\node[font=\footnotesize, anchor=north east] at (axis cs:32,1.7e-4) {$e^\pm$ 対消滅};
+\node[font=\footnotesize, anchor=south west] at (axis cs:212,7.8e-5) {元素合成};
+\node[font=\footnotesize, anchor=north east] at (axis cs:1.61e12,8e-10) {物質・放射等価};
+\node[font=\footnotesize, anchor=south west] at (axis cs:1.2e13,2.6e-10) {CMB};
+\node[font=\footnotesize, anchor=north east] at (axis cs:3e17,2.2e-13) {現在};
+\end{axis}
+\end{tikzpicture}
+\caption{光子の温度 $T$ と時刻 $t$ の関係（本付録冒頭の数値計算）。背景の色は放射優勢期・物質優勢期・真空エネルギー優勢期（右端）。$\gs$ が変わる QCD 転移や $e^\pm$ 対消滅の前後では、$T\propto t^{-1/2}$ から少しずれる。}
+\label{fig:appD:Tt}
+\end{figure}
+
+図\ref{fig:appD:Tt}の目安として、次の3つを覚えておくと便利である。
+\begin{itemize}
+  \item 放射優勢期では「$1\,\MeV$ で約 $1$ 秒」、$t\propto T^{-2}$（\eqref{eq:ch02:tT}）。
+  \item $e^\pm$ 対消滅より後は $1+z=T/T_0$、$T_0=2.35\times10^{-4}\,\eV$。「$1\,\eV$ で $z\sim4000$」。
+  \item 物質優勢期では $t\propto T^{-3/2}$。再結合（$0.26\,\eV$）から現在（$2.35\times10^{-4}\,\eV$）まで温度で $10^3$ 倍、時刻で $10^{4.5}$ 倍。
+\end{itemize}
+
+%================================================
+\section{よく使う関係式}\label{sec:appD:s3}
+%================================================
+
+本文の主な関係式を、式番号とともに並べる（導出は本文）。
+
+\begin{table}[htbp]
+\centering
+\caption{熱史の計算でよく使う関係式}\label{tab:appD:formulas}
+\small
+\begin{tabular}{lll}
+\toprule
+量 & 式 & 本文 \\
+\midrule
+赤方偏移と温度 & $1+z=\dfrac{T}{T_0}\left(\dfrac{\gss(T)}{3.91}\right)^{1/3}$ & \eqref{eq:ch02:zT} \\[2ex]
+膨張率（放射優勢） & $H=1.66\,\gs^{1/2}\,T^2/\Mpl\simeq\dfrac{1}{1.5\,\mathrm s}\left(\dfrac{\gs}{10.75}\right)^{1/2}\left(\dfrac{T}{\MeV}\right)^2$ & \eqref{eq:ch02:HT}, \eqref{eq:ch02:HTnum} \\[2ex]
+時刻（放射優勢） & $t\simeq2.42\,\gs^{-1/2}\,(T/\MeV)^{-2}\,\mathrm s$ & \eqref{eq:ch02:tT} \\[1ex]
+エントロピー密度 & $s=\dfrac{2\pi^2}{45}\gss T^3$、$s_0=2891\,\mathrm{cm^{-3}}$ & \eqref{eq:ch02:s0} \\[2ex]
+非相対論的な平衡数密度 & $n_{\mathrm{eq}}=g\left(\dfrac{mT}{2\pi}\right)^{3/2}\ee^{-m/T}$ & \eqref{eq:ch06:neq} \\[2ex]
+熱平均断面積 & $\langle\sigma v\rangle\simeq a+6bT/m$ & \eqref{eq:ch03:sv-thermal} \\[1ex]
+脱結合の温度（弱い相互作用） & $T_{\mathrm{dec}}\simeq(1.66\gs^{1/2}/G_F^2\Mpl)^{1/3}\simeq1.5\,\MeV$ & \eqref{eq:ch03:Tdec-nu} \\[1ex]
+ヘリウム4の質量分率 & $Y_p\simeq2X_n(t_{\mathrm{nuc}})\simeq0.25$ & \eqref{eq:ch04:Yp} \\[1ex]
+WIMP の凍結温度 & $x_f=m/T_f\simeq20$--$25$ & \eqref{eq:ch06:xf} \\[1ex]
+WIMP の残存量 & $Y_\infty\simeq x_f/\lambda$、$\Om h^2\simeq0.12\,\dfrac{2\times10^{-26}\,\mathrm{cm^3/s}}{\langle\sigma v\rangle}$ & \eqref{eq:ch06:Yinf}, \eqref{eq:ch06:Omega} \\[2ex]
+物質・放射等価 & $1+z_{\mathrm{eq}}=\Om_mh^2/\Om_rh^2\simeq3400$ & \eqref{eq:ch01:aeq} \\[1ex]
+宇宙の年齢 & $t_0=\dfrac{2}{3H_0\sqrt{\Om_\Lambda}}\,\mathrm{arcsinh}\sqrt{\Om_\Lambda/\Om_m}\simeq13.8\,\Gyr$ & \eqref{eq:ch01:age-lcdm} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{note}
+表\ref{tab:appD:formulas}の放射優勢期の式は $\gs$ が一定の間だけ使える。しきい値をまたぐ時期や物質の寄与が効く時期（$z\lesssim10^4$）には、本付録冒頭の方法で $t=\int\diff\ln a/H$ を数値積分する。
+\end{note}

@@ -1,0 +1,100 @@
+\chapter{FLRW時空の曲率計算}\label{app:B}
+
+FLRW 計量 \eqref{eq:ch01:flrw}
+\begin{equation}
+\diff s^2=-\diff t^2+a(t)^2\gamma_{ij}(\bm x)\,\diff x^i\diff x^j
+\label{eq:appB:metric}
+\end{equation}
+について、クリストッフェル記号からアインシュタインテンソルまでを計算する。$\gamma_{ij}$ は曲率 $k$ の最大対称な3次元空間の計量で、そのリッチテンソルは（\S\ref{sec:ch01:flrw}）
+\begin{equation}
+{}^{(3)}\!R_{ij}=2k\,\gamma_{ij}
+\label{eq:appB:R3}
+\end{equation}
+である。以下 $\dot{}=\diff/\diff t$、$H=\dot a/a$、${}^{(3)}\Gamma^i{}_{jk}$ は $\gamma_{ij}$ から作ったクリストッフェル記号とする。規約は付録\ref{app:A}。
+
+%================================================
+\section{クリストッフェル記号}\label{sec:appB:christoffel}
+%================================================
+計量成分は $g_{00}=-1$, $g_{0i}=0$, $g_{ij}=a^2\gamma_{ij}$、逆行列は $g^{00}=-1$, $g^{ij}=a^{-2}\gamma^{ij}$。$g_{00}$ が定数で、$g_{ij}$ の時間依存はすべて $a^2$ に入っているので、\eqref{eq:appA:christoffel} から $0$ でない成分は
+\begin{equation}
+\boxed{\;
+\Gamma^0{}_{ij}=a\dot a\,\gamma_{ij},\qquad
+\Gamma^i{}_{0j}=\Gamma^i{}_{j0}=H\,\delta^i{}_j,\qquad
+\Gamma^i{}_{jk}={}^{(3)}\Gamma^i{}_{jk}\;}
+\label{eq:appB:gamma}
+\end{equation}
+だけである。特に $\Gamma^0{}_{00}=\Gamma^0{}_{0i}=\Gamma^i{}_{00}=0$。
+\begin{note}
+$\Gamma^0{}_{ij}=\tfrac12 g^{00}(\partial_ig_{j0}+\partial_jg_{i0}-\partial_0g_{ij})=-\tfrac12(-1)\partial_t(a^2\gamma_{ij})=a\dot a\gamma_{ij}$。
+$\Gamma^i{}_{0j}=\tfrac12g^{ik}(\partial_0 g_{jk}+\partial_jg_{0k}-\partial_kg_{0j})=\tfrac12a^{-2}\gamma^{ik}\cdot2a\dot a\gamma_{jk}=H\delta^i{}_j$。
+$\Gamma^i{}_{jk}$ は $a^2$ が $g^{il}$ の $a^{-2}$ と打ち消して ${}^{(3)}\Gamma$ に一致する。$\Gamma^0{}_{00},\Gamma^0{}_{0i},\Gamma^i{}_{00}$ はどれも $\partial g_{00}$ か $g_{0i}$ を含むので $0$。
+\end{note}
+
+縮約した量 $\Gamma^\lambda{}_{\lambda\mu}=\partial_\mu\ln\sqrt{-g}$ も使う：
+\begin{equation}
+\Gamma^\lambda{}_{\lambda0}=3H,\qquad \Gamma^\lambda{}_{\lambda i}={}^{(3)}\Gamma^j{}_{ji}.
+\label{eq:appB:trace}
+\end{equation}
+
+%================================================
+\section{リッチテンソル}\label{sec:appB:ricci}
+%================================================
+\eqref{eq:appA:riemann} を縮約した形
+\begin{equation}
+R_{\mu\nu}=\partial_\lambda\Gamma^\lambda{}_{\mu\nu}-\partial_\nu\Gamma^\lambda{}_{\mu\lambda}
++\Gamma^\lambda{}_{\lambda\sigma}\Gamma^\sigma{}_{\mu\nu}-\Gamma^\lambda{}_{\nu\sigma}\Gamma^\sigma{}_{\mu\lambda}
+\label{eq:appB:ricci-formula}
+\end{equation}
+を使う。結果は
+\begin{equation}
+\boxed{\;
+R_{00}=-3\frac{\ddot a}{a},\qquad R_{0i}=0,\qquad
+R_{ij}=\bigl(a\ddot a+2\dot a^2+2k\bigr)\gamma_{ij}\;}
+\label{eq:appB:ricci}
+\end{equation}
+\begin{note}
+\textbf{$R_{00}$}：$\Gamma^\lambda{}_{00}=0$ なので第1項と第3項は $0$。第2項は $-\partial_t(3H)$、第4項は $-\Gamma^i{}_{0j}\Gamma^j{}_{0i}=-3H^2$。よって $R_{00}=-3\dot H-3H^2=-3\ddot a/a$（$\dot H=\ddot a/a-H^2$ を使った）。\\
+\textbf{$R_{0i}$}：等方性から 3 次元のベクトルになる成分は $0$。直接計算でも、各項は ${}^{(3)}\Gamma$ と $H$ の積の打ち消し合いで $0$ になる。\\
+\textbf{$R_{ij}$}：添字がすべて空間方向の項を集めると、$\gamma_{ij}$ から作ったリッチテンソル ${}^{(3)}R_{ij}=2k\gamma_{ij}$ になる。残りの、時間方向の添字を含む項は
+第1項の $\partial_0\Gamma^0{}_{ij}=(\dot a^2+a\ddot a)\gamma_{ij}$、
+第3項の $\Gamma^\lambda{}_{\lambda0}\Gamma^0{}_{ij}=3H\cdot a\dot a\gamma_{ij}=3\dot a^2\gamma_{ij}$、
+第4項の $-(\Gamma^0{}_{jk}\Gamma^k{}_{i0}+\Gamma^k{}_{j0}\Gamma^0{}_{ik})=-2\dot a^2\gamma_{ij}$。
+合計 $(a\ddot a+2\dot a^2)\gamma_{ij}+2k\gamma_{ij}$。
+\end{note}
+
+スカラー曲率は $R=g^{00}R_{00}+g^{ij}R_{ij}$ より
+\begin{equation}
+R=6\left(\frac{\ddot a}{a}+\frac{\dot a^2}{a^2}+\frac{k}{a^2}\right).
+\label{eq:appB:R}
+\end{equation}
+\begin{note}
+$g^{00}R_{00}=3\ddot a/a$、$g^{ij}R_{ij}=a^{-2}\gamma^{ij}\gamma_{ij}(a\ddot a+2\dot a^2+2k)=3(\ddot a/a+2H^2+2k/a^2)$。和をとって \eqref{eq:appB:R}。
+\end{note}
+
+%================================================
+\section{アインシュタインテンソル}\label{sec:appB:einstein}
+%================================================
+$G_{\mu\nu}=R_{\mu\nu}-\tfrac12Rg_{\mu\nu}$ に \eqref{eq:appB:ricci}\eqref{eq:appB:R} を入れると
+\begin{equation}
+\boxed{\;
+G_{00}=3\left(H^2+\frac{k}{a^2}\right),\qquad G_{0i}=0,\qquad
+G_{ij}=-\bigl(2a\ddot a+\dot a^2+k\bigr)\gamma_{ij}\;}
+\label{eq:appB:einstein}
+\end{equation}
+混合成分で書くと
+\begin{equation}
+G^0{}_0=-3\left(H^2+\frac{k}{a^2}\right),\qquad
+G^i{}_j=-\left(2\frac{\ddot a}{a}+H^2+\frac{k}{a^2}\right)\delta^i{}_j .
+\label{eq:appB:einstein-mixed}
+\end{equation}
+\begin{note}
+$G_{00}=-3\ddot a/a+\tfrac12\cdot6(\ddot a/a+H^2+k/a^2)=3(H^2+k/a^2)$。
+$G_{ij}=(a\ddot a+2\dot a^2+2k)\gamma_{ij}-\tfrac12\cdot6(\ddot a/a+H^2+k/a^2)a^2\gamma_{ij}=-(2a\ddot a+\dot a^2+k)\gamma_{ij}$。
+\end{note}
+
+\paragraph{検算：ビアンキ恒等式。}$\nabla_\mu G^\mu{}_0=0$ は
+$\partial_tG^0{}_0+\Gamma^\mu{}_{\mu0}G^0{}_0-\Gamma^\lambda{}_{\mu0}G^\mu{}_\lambda=\partial_tG^0{}_0+3H(G^0{}_0-\tfrac13G^i{}_i)=0$
+となる。\eqref{eq:appB:einstein-mixed} を代入すると恒等的に成り立つ。これはアインシュタイン方程式を通じて連続の式 \eqref{eq:ch01:continuity} に対応する。
+\begin{note}
+$\partial_tG^0{}_0=-6H\dot H+6kH/a^2$、$G^0{}_0-\tfrac13G^i{}_i=-3H^2-3k/a^2+2\ddot a/a+H^2+k/a^2=2\dot H-2k/a^2$（$\ddot a/a=\dot H+H^2$）。よって $3H\times(2\dot H-2k/a^2)=6H\dot H-6kH/a^2$ で、和は $0$。
+\end{note}

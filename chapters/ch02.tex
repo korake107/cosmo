@@ -1,0 +1,402 @@
+\chapter{膨張宇宙の熱力学と熱史}\label{ch:ch02}
+
+\begin{prereq}
+\S\ref{sec:ch01:eos}、\S\ref{sec:ch01:solutions}。積分公式は付録\ref{app:C}。
+\end{prereq}
+
+第\ref{ch:ch01}章で、放射優勢期には $a\propto t^{1/2}$ となること、宇宙の中身が $\rho\propto a^{-4}$ で薄まることを見た。この章では「放射」の中身を、熱平衡にある素粒子の気体として具体的に数える。温度 $T$ が与えられれば、各粒子種の数密度・エネルギー密度・圧力が決まり（\S\ref{sec:ch02:s1}, \S\ref{sec:ch02:s2}）、その和から膨張率 $H(T)$ が決まる（\S\ref{sec:ch02:s5}）。粒子の数え方は有効自由度 $\gs(T)$, $\gss(T)$ にまとめられ（\S\ref{sec:ch02:s3}）、エントロピーの保存から温度とスケール因子の関係 $T(a)$ が決まる（\S\ref{sec:ch02:s4}）。最後に、これらを使って温度で宇宙の歴史をたどる（\S\ref{sec:ch02:s6}）。
+
+本章で新たに置く仮定は、熱平衡の仮定（仮定\ref{asm:thermal}）だけである。この仮定がいつ破れるか（脱結合）は第\ref{ch:ch03}章で扱う。
+
+%================================================
+\section{熱平衡にある粒子種の数密度・エネルギー密度・圧力}\label{sec:ch02:s1}
+%================================================
+
+\subsection{熱平衡の仮定}
+\begin{myassm}{熱平衡にある理想気体}{thermal}
+\begin{enumerate}[label=(T\arabic*)]
+  \item \textbf{局所熱平衡}：各粒子種 $i$ の位相空間分布は、共動観測者の静止系で、温度 $T_i$ と化学ポテンシャル $\mu_i$ をもつボース・アインシュタイン分布またはフェルミ・ディラック分布 \eqref{eq:ch02:f} である。互いに反応している粒子種は共通の温度 $T_i=T$ をもつ。
+  \item \textbf{理想気体}：粒子間の相互作用のエネルギーは運動エネルギーに比べて無視できる（弱結合の気体）。
+  \item \textbf{化学ポテンシャルは小さい}：相対論的な粒子種について $|\mu_i|\ll T$。
+\end{enumerate}
+\end{myassm}
+
+(T1) は、反応率が膨張率より十分大きいときに成り立つ（第\ref{ch:ch03}章）。(T2) は、$T\gg\Lambda_{\mathrm{QCD}}$ のクォーク・グルーオンでも、ゲージ結合が小さければ近似的に成り立つ（QCD 転移の付近では破れる：\S\ref{sec:ch02:s6}）。(T3) の根拠は、観測されるバリオン数が光子数に比べて非常に少ないこと（$n_b/n_\gamma\simeq6\times10^{-10}$、第\ref{ch:ch04}章）である。粒子・反粒子の差は $\mu/T$ に比例するので（付録\ref{app:C}の \eqref{eq:appC:asym}）、$\mu/T\sim10^{-9}$ 程度にすぎない。（レプトン数の非対称、特にニュートリノの非対称は直接には測られていないが、同程度に小さいと仮定する。）
+
+\subsection{分布関数と熱力学量}
+一様等方な宇宙では、分布関数 $f$ は運動量の大きさ $p=|\bm p|$ と時刻だけによる。(T1) より
+\begin{equation}
+f_i(p)=\frac{1}{\ee^{(E-\mu_i)/T_i}\mp1},\qquad E=\sqrt{p^2+m_i^2}
+\label{eq:ch02:f}
+\end{equation}
+（上の符号がボース粒子、下がフェルミ粒子）。$f$ は1つの量子状態を占める粒子の平均個数で、位相空間の体積 $\diff^3x\,\diff^3p$ の中にある状態の数は $g_i\diff^3x\,\diff^3p/(2\pi)^3$ である。$g_i$ は粒子種 $i$ の内部自由度（スピン・色などの状態数）。したがって数密度・エネルギー密度・圧力は
+\begin{align}
+n_i&=g_i\int\frac{\diff^3p}{(2\pi)^3}\,f_i(p),\label{eq:ch02:n}\\
+\rho_i&=g_i\int\frac{\diff^3p}{(2\pi)^3}\,E\,f_i(p),\label{eq:ch02:rho}\\
+p_i&=g_i\int\frac{\diff^3p}{(2\pi)^3}\,\frac{p^2}{3E}\,f_i(p).\label{eq:ch02:p}
+\end{align}
+\begin{note}
+\textbf{圧力の式}：圧力は、単位面積の壁に単位時間あたりに渡される運動量である。法線 $\hat{\bm z}$ の壁に運動量 $\bm p$ の粒子がぶつかると、$2p_z$ の運動量を渡す。単位時間に単位面積にぶつかる粒子数は、$p_z>0$ の粒子について $v_z\,\diff n$（$v_z=p_z/E$）。よって $p=\int_{p_z>0}2p_z\frac{p_z}{E}\diff n=\int\frac{p_z^2}{E}\diff n$（$p_z<0$ の半分まで広げて $2$ を消した）。等方性より $p_z^2\to p^2/3$。熱力学から求める方法は付録\ref{app:C}の \S\ref{sec:appC:s4}。
+\end{note}
+
+\paragraph{エントロピー密度。}熱力学の関係式 $\rho=Ts-p+\mu n$ より、各粒子種のエントロピー密度は
+\begin{equation}
+s_i=\frac{\rho_i+p_i-\mu_in_i}{T_i}
+\label{eq:ch02:s}
+\end{equation}
+で、(T3) のもとでは $s_i=(\rho_i+p_i)/T_i$。これが $s_i=\partial p_i/\partial T_i$ と一致することは付録\ref{app:C}の \eqref{eq:appC:dpdT} で示す。
+
+\subsection{脱結合した粒子の分布}
+(T1) の分布は、反応が止まったあとも形を保つことがある。\eqref{eq:ch01:p-decay} より、自由に運動する粒子の運動量は $p\propto1/a$ で赤方偏移する。時刻 $t_1$ に平衡分布 $f(p)=[\ee^{E(p)/T_1}\mp1]^{-1}$ をもっていた粒子が、そのあと反応せずに飛んでいれば、粒子数が保存し運動量だけが伸びるので
+\begin{equation}
+f(p,t)=f\!\left(p\,\frac{a(t)}{a_1},\,t_1\right).
+\label{eq:ch02:freestream}
+\end{equation}
+\begin{itemize}
+  \item 相対論的なまま脱結合した場合（$E=p$）：$f(p,t)=[\ee^{p/T(t)}\mp1]^{-1}$、$T(t)=T_1a_1/a(t)$。すなわち\textbf{温度 $T\propto1/a$ の平衡分布の形が保たれる}。ニュートリノ（第\ref{ch:ch03}章）や CMB 光子はこの場合である。
+  \item 非相対論的なまま脱結合した場合（$E\simeq m+p^2/2m$）：$p^2\propto a^{-2}$ なので、運動エネルギーの「温度」は $T\propto a^{-2}$ で下がる。
+\end{itemize}
+$m\sim T$ のときに脱結合すると、どちらの形も保たれない。
+
+%================================================
+\section{相対論的粒子と非相対論的粒子 ―― 質量しきい値とボルツマン抑制}\label{sec:ch02:s2}
+%================================================
+
+\eqref{eq:ch02:n}--\eqref{eq:ch02:p} は一般には数値積分が必要だが、$T\gg m$ と $T\ll m$ の2つの極限では閉じた形になる。積分の計算は付録\ref{app:C}にまとめた。
+
+\subsection{相対論的極限 $T\gg m$}
+$\mu=0$ とすると、\eqref{eq:appC:rel} より
+\begin{equation}
+\boxed{\;
+n=\frac{\zeta(3)}{\pi^2}\,g\,T^3\times\left\{1,\ \tfrac34\right\},\qquad
+\rho=\frac{\pi^2}{30}\,g\,T^4\times\left\{1,\ \tfrac78\right\},\qquad
+p=\frac{\rho}{3}\;}
+\label{eq:ch02:rel}
+\end{equation}
+（$\{\text{ボース粒子},\ \text{フェルミ粒子}\}$）。$\zeta(3)/\pi^2=0.1218$, $\pi^2/30=0.3290$。
+
+\begin{itemize}
+  \item 状態方程式は $p=\rho/3$（$w=1/3$）で、質量や統計によらない。これが第\ref{ch:ch01}章の「放射」の中身である。
+  \item 粒子1個あたりの平均エネルギーは $\rho/n\simeq2.70\,T$（ボース粒子）、$3.15\,T$（フェルミ粒子）。
+  \item フェルミ粒子の $3/4$ と $7/8$ はパウリの排他原理によって占有数が抑えられる分である。
+\end{itemize}
+
+\paragraph{例：CMB 光子。}光子は $g_\gamma=2$（2つの偏光）のボース粒子である。現在の CMB 温度 $T_0=2.7255\,\mathrm K=2.349\times10^{-4}\,\eV$ から
+\begin{equation}
+n_{\gamma,0}=\frac{2\zeta(3)}{\pi^2}T_0^3=411\,\mathrm{cm^{-3}},\qquad
+\rho_{\gamma,0}=\frac{\pi^2}{15}T_0^4,\qquad
+\Om_\gamma h^2=\frac{\rho_{\gamma,0}}{\rho_{c,0}/h^2}=2.47\times10^{-5}
+\label{eq:ch02:cmb}
+\end{equation}
+を得る。これが表\ref{tab:appA:params}の値である。
+\begin{note}
+$T_0^3=(2.349\times10^{-4}\,\eV)^3=1.296\times10^{-11}\,\eV^3$。$1\,\eV^3=(1.973\times10^{-5}\,\mathrm{cm})^{-3}=1.302\times10^{14}\,\mathrm{cm^{-3}}$ なので $T_0^3=1687\,\mathrm{cm^{-3}}$、$\times2\zeta(3)/\pi^2=0.2436$ で $411\,\mathrm{cm^{-3}}$。
+$\rho_{\gamma,0}=0.658\times(2.349\times10^{-4}\,\eV)^4=2.00\times10^{-15}\,\eV^4=2.00\times10^{-51}\,\GeV^4$。$\rho_{c,0}=8.096\times10^{-47}h^2\,\GeV^4$（\eqref{eq:appA:rhoc}）で割って $2.47\times10^{-5}h^{-2}$。
+\end{note}
+
+\subsection{非相対論的極限 $T\ll m$}
+\eqref{eq:appC:NR} より、統計によらず
+\begin{equation}
+\boxed{\;
+n=g\left(\frac{mT}{2\pi}\right)^{3/2}\ee^{-(m-\mu)/T},\qquad
+\rho\simeq mn,\qquad
+p=nT\ll\rho\;}
+\label{eq:ch02:NR}
+\end{equation}
+状態方程式は $w\simeq T/m\simeq0$ で、第\ref{ch:ch01}章の「物質」にあたる。
+
+\paragraph{ボルツマン抑制。}$\mu=0$ のまま（粒子・反粒子の対生成・対消滅が熱平衡にあるまま）温度が質量より下がると、数密度は因子 $\ee^{-m/T}$ で指数関数的に小さくなる。光子の熱分布の高エネルギー側の裾にある、$E>2m$ の光子どうしの衝突でしか対生成できなくなるのに、対消滅は続くからである。図\ref{fig:ch02:boltzmann}のように、$T$ が $m$ の数分の1になると、その粒子種は放射の成分から事実上いなくなる。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=10cm, height=6.5cm,
+  xmode=log, ymode=log,
+  xmin=0.1, xmax=30, ymin=1e-12, ymax=10,
+  xlabel={$x=m/T$}, ylabel={$n/T^3$（$g=1$）},
+  axis lines=left, tick label style={font=\small},
+  domain=0.1:30, samples=100]
+  \addplot[red!70!black, thick, domain=0.1:30] {0.1218};
+  \addplot[blue!70!black, thick, domain=1:30] {(x/(2*pi))^(1.5)*exp(-x)};
+  \draw[dashed,gray] (axis cs:1,1e-12) -- (axis cs:1,10);
+  \node[red!70!black,font=\small,anchor=south west] at (axis cs:0.12,0.15) {相対論的：$\zeta(3)/\pi^2$};
+  \node[blue!70!black,font=\small,anchor=south west] at (axis cs:4,1e-3) {非相対論的：$(x/2\pi)^{3/2}\ee^{-x}$};
+  \node[gray,font=\scriptsize,anchor=south west] at (axis cs:1.05,1e-11) {$T=m$};
+\end{axis}
+\end{tikzpicture}
+\caption{熱平衡（$\mu=0$）にあるボース粒子1自由度の数密度。$x=m/T\lesssim1$ では相対論的な値 $\zeta(3)/\pi^2$、$x\gtrsim3$ では非相対論的な式 \eqref{eq:ch02:NR} がよい近似になり、ボルツマン因子 $\ee^{-x}$ で急激に減る。}
+\label{fig:ch02:boltzmann}
+\end{figure}
+
+\paragraph{質量しきい値。}このため、熱史では「温度 $T$ のときに放射として効く粒子は $m\lesssim T$ のものだけ」と考えてよい。より正確には、エネルギー密度への寄与は $T\simeq m/3$ 付近から急に落ちる（数値積分すると、$x=3$ で相対論的な値の約 $45\,\%$、$x=6$ で約 $8\,\%$）。これを\term{質量しきい値}{mass threshold}と呼ぶ。しきい値を越えると、その粒子のエントロピーは残りの粒子に渡される（\S\ref{sec:ch02:s4}）。
+\begin{note}
+対消滅が止まらずに熱平衡を保つなら、ボルツマン抑制はどこまでも続き、重い粒子は宇宙から消える。実際には反応率も $n$ に比例して減るので、ある温度で対消滅が膨張に追いつかなくなり、数密度の比 $n/s$ が一定値に凍結する。これがダークマター残存量の計算（第\ref{ch:ch06}章）の出発点である。
+\end{note}
+
+%================================================
+\section{有効自由度 $\gs(T)$ と $\gss(T)$ ―― エネルギーとエントロピーの数え方}\label{sec:ch02:s3}
+%================================================
+
+\subsection{定義}
+放射優勢期の全エネルギー密度は、相対論的な粒子種の \eqref{eq:ch02:rel} の和でよく近似できる。光子の温度を $T$ とし、粒子種 $i$ が自分の温度 $T_i$ をもつ場合（脱結合したニュートリノなど）も含めて
+\begin{equation}
+\rho_r=\frac{\pi^2}{30}\,\gs(T)\,T^4,\qquad
+\gs(T)\equiv\sum_{i\in\text{ボース}}g_i\left(\frac{T_i}{T}\right)^4+\frac78\sum_{i\in\text{フェルミ}}g_i\left(\frac{T_i}{T}\right)^4
+\label{eq:ch02:gstar}
+\end{equation}
+と書く。$\gs$ を\term{エネルギーの有効自由度}{effective number of relativistic degrees of freedom}と呼ぶ。同様にエントロピー密度（相対論的粒子では $s=4\rho/3T$）を
+\begin{equation}
+s=\frac{2\pi^2}{45}\,\gss(T)\,T^3,\qquad
+\gss(T)\equiv\sum_{i\in\text{ボース}}g_i\left(\frac{T_i}{T}\right)^3+\frac78\sum_{i\in\text{フェルミ}}g_i\left(\frac{T_i}{T}\right)^3
+\label{eq:ch02:gstars}
+\end{equation}
+と書く。和は $m_i\ll T$ の粒子種についてとる（しきい値付近では \eqref{eq:ch02:rho} を数値積分した寄与を使う）。すべての粒子種が同じ温度なら $\gs=\gss$ である。両者が異なるのは、脱結合して別の温度をもつ粒子種がある場合で、標準模型では $e^\pm$ 対消滅のあとのニュートリノだけがこれにあたる。
+\begin{note}
+$s_i=(\rho_i+p_i)/T_i=\frac43\rho_i/T_i=\frac{4}{3}\cdot\frac{\pi^2}{30}g_iT_i^3=\frac{2\pi^2}{45}g_iT_i^3$（フェルミ粒子は $\times7/8$）。全エントロピーは $\sum_is_i$ で、光子の温度 $T$ で規格化すると \eqref{eq:ch02:gstars}。各粒子種のエントロピーは自分の温度で決まるので、$T_i/T$ の3乗が掛かる。
+\end{note}
+
+\subsection{標準模型の粒子の数え方}
+内部自由度 $g$ は次のように数える。
+\begin{itemize}
+  \item \textbf{ゲージボソン}：質量 $0$ のベクトル粒子は2つの偏光で $g=2$。光子 $2$、グルーオン $8\times2=16$。質量をもつ $W^\pm$, $Z$ は3つの偏光で $3\times3=9$。
+  \item \textbf{ヒッグス粒子}：実スカラー $1$ 個で $g=1$。（電弱対称性が回復した高温では、ヒッグス2重項の4つの実スカラーと質量 $0$ の $W^a$, $B$ で数えるが、ボソンの合計は同じ $28$ になる：下の注。）
+  \item \textbf{クォーク}：粒子・反粒子 $\times$ スピン2 $\times$ 色3で、1フレーバーあたり $2\times2\times3=12$。
+  \item \textbf{荷電レプトン}：粒子・反粒子 $\times$ スピン2で $4$。
+  \item \textbf{ニュートリノ}：左巻きの $\nu$ と右巻きの $\bar\nu$ だけが熱平衡に入るので、1世代あたり $2$。
+\end{itemize}
+\begin{note}
+\textbf{ボソンの合計}：対称性が破れた相では $\gamma(2)+W^\pm Z(9)+g(16)+h(1)=28$。対称相では $W^a$（3個）と $B$ が質量 $0$ で $4\times2=8$、ヒッグス2重項が複素2成分で実4成分、グルーオン $16$ で $8+4+16=28$。$W,Z$ が質量を得るときに縦偏光として食べた3つのスカラー（南部・ゴールドストーン・ボソン）の分が移るだけなので、数は変わらない。\\
+\textbf{フェルミオンの合計}：クォーク $6\times12=72$、荷電レプトン $3\times4=12$、ニュートリノ $3\times2=6$ で $90$。
+\end{note}
+
+すべての粒子が相対論的な高温（$T\gtrsim m_t\simeq173\,\GeV$）では
+\begin{equation}
+\gs=\gss=28+\frac78\times90=106.75
+\label{eq:ch02:g10675}
+\end{equation}
+となる。温度が下がるにつれて、重い粒子から順にしきい値を越えて抜けていく。主な段階を表\ref{tab:ch02:gstar}と図\ref{fig:ch02:gstar}にまとめる。
+
+\begin{table}[H]
+\centering
+\caption{標準模型の有効自由度（しきい値を階段状に近似）}\label{tab:ch02:gstar}
+\begin{tabular}{lll}
+\toprule
+温度範囲（目安） & 相対論的な粒子 & $\gs$ \\
+\midrule
+$T\gtrsim60\,\GeV$ & 標準模型のすべて & $106.75$ \\
+$30\lesssim T\lesssim60\,\GeV$ & $t$ が抜ける & $96.25$ \\
+$1.5\lesssim T\lesssim30\,\GeV$ & $W^\pm,Z,h$ が抜ける & $86.25$ \\
+$0.5\lesssim T\lesssim1.5\,\GeV$ & $b$ が抜ける & $75.75$ \\
+$T_{\mathrm{QCD}}\lesssim T\lesssim0.5\,\GeV$ & $c,\tau$ が抜ける（$u,d,s,g,\gamma,e,\mu,\nu$） & $61.75$ \\
+$50\lesssim T\lesssim T_{\mathrm{QCD}}\simeq150\,\MeV$ & ハドロン化：$\pi^{\pm,0},\gamma,e,\mu,\nu$ & $17.25$ \\
+$0.2\lesssim T\lesssim50\,\MeV$ & $\mu,\pi$ が抜ける（$\gamma,e,\nu$） & $10.75$ \\
+$T\lesssim0.2\,\MeV$ & $e^\pm$ が対消滅（$\gamma,\nu$） & $3.36$（$\gss=3.91$） \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{note}
+各段階の数え方：$t$ が抜けると $\frac78\times12=10.5$ 減って $96.25$。$W,Z,h$ で $9+1=10$ 減って $86.25$。$b$ で $10.5$ 減って $75.75$。$c$（$10.5$）と $\tau$（$\frac78\times4=3.5$）で $14$ 減って $61.75$。この値は $\gamma(2)+g(16)+\frac78[u,d,s(36)+e,\mu(8)+\nu(6)]=18+43.75$ と一致する。QCD 転移のあとは $\gamma(2)+\pi(3)+\frac78[e,\mu(8)+\nu(6)]=5+12.25=17.25$。$\mu$ と $\pi$ が抜けると $2+\frac78\times10=10.75$。最後の行は\S\ref{sec:ch02:s4}で説明する。
+\end{note}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm, height=6.5cm,
+  xmode=log, xmin=1e-5, xmax=1e3, ymin=0, ymax=115,
+  xlabel={$T$ [GeV]}, ylabel={$\gs$, $\gss$},
+  axis lines=left, tick label style={font=\small},
+  ytick={3.36,17.25,61.75,86.25,106.75},
+  yticklabel style={font=\scriptsize},
+  ymajorgrids, grid style={gray!20}]
+  \addplot[blue!70!black, thick, const plot] coordinates {
+    (1e-5,3.36) (2e-4,10.75) (0.05,17.25) (0.15,61.75) (0.5,75.75) (1.5,86.25) (30,96.25) (60,106.75) (1e3,106.75)};
+  \addplot[red!70!black, thick, dashed, const plot] coordinates {(1e-5,3.91) (2e-4,3.91)};
+  \node[font=\small,anchor=west] at (axis cs:2e-5,30) {$\gss=3.91$（破線）};
+  \node[font=\scriptsize,anchor=south] at (axis cs:3e-3,10.75) {$10.75$};
+  \node[font=\scriptsize,anchor=south] at (axis cs:0.15,63) {QCD};
+  \node[font=\scriptsize,anchor=south] at (axis cs:3e-4,12) {$e^\pm$};
+  \node[font=\scriptsize,anchor=south] at (axis cs:100,108) {EW 以上};
+\end{axis}
+\end{tikzpicture}
+\caption{標準模型の有効自由度 $\gs(T)$（表\ref{tab:ch02:gstar}の階段近似）。実際の曲線はしきい値で滑らかに変わり、QCD 転移付近は格子 QCD の計算で決まる。$\gss$ は $e^\pm$ 対消滅より後でだけ $\gs$ と異なる。}
+\label{fig:ch02:gstar}
+\end{figure}
+
+%================================================
+\section{共動体積内のエントロピー保存と温度 $T(a)$}\label{sec:ch02:s4}
+%================================================
+
+\subsection{エントロピーの保存}
+第\ref{ch:ch01}章で、一様等方な宇宙の膨張は断熱的であることを見た（\eqref{eq:ch01:firstlaw}）。熱平衡にある気体では、これは共動体積内のエントロピーの保存になる。
+\begin{myres}{エントロピー保存}{entropy}
+仮定\ref{asm:fluid}・\ref{asm:thermal} のもと、共動体積 $a^3$ 内の全エントロピーは保存する：
+\begin{equation}
+\frac{\diff}{\diff t}\left(s\,a^3\right)=0,\qquad\text{すなわち}\qquad s\propto a^{-3}.
+\label{eq:ch02:entropy}
+\end{equation}
+\end{myres}
+\begin{note}
+$\mu=0$ とし、$V=a^3$ とする。\eqref{eq:ch02:s} より $sV=(\rho+p)V/T$。これを微分すると
+$\diff(sV)=\frac1T\bigl[\diff(\rho V)+p\,\diff V+V\diff p\bigr]-\frac{(\rho+p)V}{T^2}\diff T$。
+付録\ref{app:C}の \eqref{eq:appC:dpdT} より $\diff p=\frac{\rho+p}{T}\diff T$ なので、最後の2項は打ち消し合い、$\diff(sV)=\frac1T\bigl[\diff(\rho V)+p\,\diff V\bigr]$。これは連続の式 \eqref{eq:ch01:firstlaw} より $0$。\\
+$\mu\neq0$ でも、粒子数 $nV$ が保存すれば $\diff(sV)=\frac1T[\diff(\rho V)+p\,\diff V]-\frac\mu T\diff(nV)=0$ となり、同じ結論が成り立つ。
+\end{note}
+
+エントロピー保存は、宇宙の熱史で最も役に立つ関係式である。
+\begin{itemize}
+  \item \textbf{粒子数の比}：粒子数が保存する粒子種（凍結したダークマター、対消滅後に残ったバリオンなど）の数密度も $n\propto a^{-3}$ で薄まるので、比 $Y\equiv n/s$ は時間によらない。第\ref{ch:ch06}章ではこの $Y$ を使って残存量を計算する。
+  \item \textbf{エントロピーと光子数}：現在、$\gss=3.91$ なので
+  \begin{equation}
+  s_0=\frac{2\pi^2}{45}\gss T_0^3=7.04\,n_{\gamma,0}=2.89\times10^3\,\mathrm{cm^{-3}}.
+  \label{eq:ch02:s0}
+  \end{equation}
+\end{itemize}
+
+\paragraph{エントロピー保存が破れる場合。}次の場合には、\eqref{eq:ch02:entropy} は成り立たない（エントロピーが生成される）。
+\begin{itemize}
+  \item 熱平衡から外れた重い粒子が、凍結したあとで崩壊して放射を出す場合。
+  \item 1次相転移で、潜熱の放出や泡の衝突が起こる場合。（標準模型では電弱転移も QCD 転移も滑らかなクロスオーバーなので、これは起こらない。）
+\end{itemize}
+これらは標準模型を超える物理で起こりうる。
+
+\subsection{温度とスケール因子の関係}
+\eqref{eq:ch02:gstars} と \eqref{eq:ch02:entropy} から
+\begin{equation}
+\boxed{\;\gss(T)\,T^3a^3=\text{一定},\qquad T\propto\gss^{-1/3}\,a^{-1}\;}
+\label{eq:ch02:Ta}
+\end{equation}
+を得る。$\gss$ が一定の間は $T\propto1/a$（第\ref{ch:ch01}章の $\rho_r\propto a^{-4}$ と同じこと）だが、粒子種がしきい値を越えて $\gss$ が減ると、その粒子のエントロピーが残りの粒子に渡され、$T$ は $1/a$ よりゆっくり下がる。
+
+\begin{myex}{$e^\pm$ 対消滅による光子の加熱}{eeheat}
+$T\sim1\,\MeV$ より少し前に、ニュートリノは他の粒子との反応をやめて脱結合する（第\ref{ch:ch03}章）。その後、$T\lesssim m_e$ で $e^+e^-\to\gamma\gamma$ の対消滅が起こる。熱平衡にある $\gamma,e^\pm$ の系だけでエントロピーが保存するので、対消滅の前後で
+\[
+\gss^{(\gamma e)}\,(aT_\gamma)^3\Big|_{\text{前}}=\gss^{(\gamma e)}\,(aT_\gamma)^3\Big|_{\text{後}},\qquad
+g_{*s,\text{前}}^{(\gamma e)}=2+\frac78\times4=\frac{11}{2},\quad
+g_{*s,\text{後}}^{(\gamma e)}=2.
+\]
+よって $aT_\gamma$ は $(11/4)^{1/3}=1.40$ 倍になる。一方、脱結合したニュートリノは $T_\nu\propto1/a$ のままなので、対消滅の後は
+\begin{equation}
+\frac{T_\nu}{T_\gamma}=\left(\frac{4}{11}\right)^{1/3}=0.714
+\label{eq:ch02:TnuTgamma}
+\end{equation}
+になる。現在のニュートリノ温度は $T_{\nu,0}=1.95\,\mathrm K$。この導出の前提（ニュートリノが完全に脱結合していること）の検証は\S\ref{sec:ch03:s6}で行う。
+\end{myex}
+
+\eqref{eq:ch02:TnuTgamma} を \eqref{eq:ch02:gstar}\eqref{eq:ch02:gstars} に入れると、$e^\pm$ 対消滅より後の有効自由度は
+\begin{equation}
+\gs=2+\frac78\times6\times\left(\frac4{11}\right)^{4/3}=3.36,\qquad
+\gss=2+\frac78\times6\times\frac4{11}=3.91 .
+\label{eq:ch02:glate}
+\end{equation}
+これが表\ref{tab:ch02:gstar}の最後の行である。放射のエネルギー密度は $\rho_r=\rho_\gamma\,[1+\frac78(\frac4{11})^{4/3}N_{\mathrm{eff}}]$ と書かれることが多く、標準模型では $N_{\mathrm{eff}}\simeq3.04$（$3$ からのずれはニュートリノ脱結合が完全でないことなどによる）。表\ref{tab:appA:params}の $\Om_rh^2=4.15\times10^{-5}$ は $\Om_\gamma h^2\times1.68$ である。
+
+\paragraph{赤方偏移と温度。}\eqref{eq:ch02:Ta} より、光子の温度が $T$ だった時期の赤方偏移は
+\begin{equation}
+1+z=\frac{a_0}{a}=\frac{T}{T_0}\left(\frac{\gss(T)}{3.91}\right)^{1/3}
+\label{eq:ch02:zT}
+\end{equation}
+となる。$e^\pm$ 対消滅より後では単に $1+z=T/T_0$。
+
+%================================================
+\section{放射優勢宇宙の膨張率 $H(T)$ と時刻・温度の関係}\label{sec:ch02:s5}
+%================================================
+
+\subsection{膨張率}
+放射優勢期（$T\gg T_{\mathrm{eq}}\simeq0.8\,\eV$）には、フリードマン方程式 \eqref{eq:ch01:friedmann1} で曲率と真空エネルギーを無視でき、$\rho\simeq\rho_r=\frac{\pi^2}{30}\gs T^4$ とおける。\eqref{eq:appA:friedmann-mpl} より
+\begin{equation}
+\boxed{\;
+H(T)=\left(\frac{8\pi^3\gs}{90}\right)^{1/2}\frac{T^2}{\Mpl}=1.66\,\gs^{1/2}\,\frac{T^2}{\Mpl}\;}
+\label{eq:ch02:HT}
+\end{equation}
+を得る。数値では
+\begin{equation}
+H\simeq4.5\times10^{-25}\,\GeV\left(\frac{\gs}{10.75}\right)^{1/2}\left(\frac{T}{1\,\MeV}\right)^2
+\simeq\frac{1}{1.5\,\mathrm s}\left(\frac{\gs}{10.75}\right)^{1/2}\left(\frac{T}{1\,\MeV}\right)^2 .
+\label{eq:ch02:HTnum}
+\end{equation}
+\begin{note}
+$H^2=\frac{8\pi}{3}\frac{\rho}{\Mpl^2}=\frac{8\pi}{3}\frac{\pi^2}{30}\frac{\gs T^4}{\Mpl^2}=\frac{8\pi^3}{90}\frac{\gs T^4}{\Mpl^2}$。$\sqrt{8\pi^3/90}=1.660$。
+数値：$T=1\,\MeV$ では $T^2=10^{-6}\,\GeV^2$ なので、$\gs=10.75$（$\sqrt{\gs}=3.279$）として $H=1.660\times3.279\times10^{-6}\,\GeV^2/(1.221\times10^{19}\,\GeV)=4.46\times10^{-25}\,\GeV$。秒に直すと $H^{-1}=6.582\times10^{-25}/4.46\times10^{-25}\,\mathrm s=1.48\,\mathrm s$。
+\end{note}
+
+
+\subsection{時刻と温度}
+放射優勢期で $\gs$ が一定とみなせる間は、$a\propto t^{1/2}$ より $H=1/(2t)$（\eqref{eq:ch01:power}）なので
+\begin{equation}
+\boxed{\;
+t=\frac{1}{2H}=0.301\,\gs^{-1/2}\,\frac{\Mpl}{T^2}
+\simeq2.42\,\gs^{-1/2}\left(\frac{T}{1\,\MeV}\right)^{-2}\mathrm{s}\;}
+\label{eq:ch02:tT}
+\end{equation}
+\begin{note}
+$0.301=1/(2\times1.660)$。$T=1\,\MeV$ で $0.301\times1.221\times10^{19}\,\GeV/10^{-6}\,\GeV^2=3.68\times10^{24}\,\GeV^{-1}$、$\times6.582\times10^{-25}\,\mathrm s$ で $2.42\,\mathrm s$。
+\end{note}
+$\gs=10.75$ なら $t\simeq0.74\,\mathrm s\,(T/1\,\MeV)^{-2}$、$e^\pm$ 対消滅の後（$\gs=3.36$）なら $t\simeq1.32\,\mathrm s\,(T/1\,\MeV)^{-2}$。「1秒で 1 MeV」は覚えやすい目安である。
+
+\begin{note}
+$\gss$ が変化する時期には、\eqref{eq:ch02:Ta} より $\frac{\dot T}{T}=-H\left(1+\frac13\frac{\diff\ln\gss}{\diff\ln T}\right)^{-1}$ となり、$T\propto1/a$ からずれる。このときの $t(T)$ は \eqref{eq:ch02:HT} と合わせて $t=\int\diff T\,/(-\dot T)$ を数値積分して求める。しきい値をまたぐと \eqref{eq:ch02:tT} から数十 \% ずれうるが、桁の見積もりには \eqref{eq:ch02:tT} で十分である。
+\end{note}
+
+\subsection{比較の基準としての $H$}
+\eqref{eq:ch02:HT} の $H\propto T^2/\Mpl$ は、素粒子の反応率と比べて非常に小さい。たとえば $T\sim1\,\MeV$ では $H\sim10^{-24}\,\GeV$ で、電磁相互作用の反応率 $\Gamma\sim\alpha^2T\sim10^{-7}\,\GeV$ よりはるかに小さい。一方、弱い相互作用の反応率 $\Gamma\sim G_F^2T^5$ は $T^5$ で落ちるので、$T\sim1\,\MeV$ で $H$ と同程度になる。この比較 $\Gamma/H$ が、第\ref{ch:ch03}章の脱結合の議論の中心である。
+
+%================================================
+\section{温度でたどる宇宙史 ―― 電弱スケール、QCD、元素合成、物質放射等価、再結合}\label{sec:ch02:s6}
+%================================================
+
+\eqref{eq:ch02:tT} と \eqref{eq:ch02:zT} を使うと、各温度での時刻と赤方偏移がわかる。主な出来事を高温側から順にたどる（表\ref{tab:ch02:history}）。
+
+\begin{table}[H]
+\centering
+\caption{温度でたどる宇宙史（値は付録\ref{app:D}の表\ref{tab:appD:history}と同じ数値計算による目安）}\label{tab:ch02:history}
+\begin{tabular}{lccc}
+\toprule
+出来事 & $T$ & $t$ & $1+z$ \\
+\midrule
+電弱クロスオーバー & $160\,\GeV$ & $9\times10^{-12}\,\mathrm s$ & $2.0\times10^{15}$ \\
+QCD クロスオーバー（ハドロン化） & $155\,\MeV$ & $2\times10^{-5}\,\mathrm s$ & $1.5\times10^{12}$ \\
+ニュートリノ脱結合 & $1.5\,\MeV$ & $0.3\,\mathrm s$ & $9\times10^{9}$ \\
+$e^\pm$ 対消滅 & $0.17\,\MeV$ & $30\,\mathrm s$ & $9\times10^{8}$ \\
+元素合成（重水素の合成開始） & $0.078\,\MeV$ & $210\,\mathrm s$ & $3.4\times10^{8}$ \\
+物質・放射等価 & $0.80\,\eV$ & $5.1\times10^{4}\,\mathrm{yr}$ & $3400$ \\
+再結合・光子の脱結合 & $0.26\,\eV$ & $3.8\times10^{5}\,\mathrm{yr}$ & $1100$ \\
+現在 & $2.35\times10^{-4}\,\eV$ & $13.8\,\Gyr$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{note}
+例：電弱クロスオーバー $T=160\,\GeV$, $\gs=106.75$ では \eqref{eq:ch02:tT} より $t=2.42/\sqrt{106.75}\times(1.6\times10^5)^{-2}\,\mathrm s=9\times10^{-12}\,\mathrm s$。\eqref{eq:ch02:zT} より $1+z=(1.6\times10^{11}\,\eV/2.349\times10^{-4}\,\eV)\times(106.75/3.91)^{1/3}=6.8\times10^{14}\times3.01=2.0\times10^{15}$。$\gs$ が変わる時期や、物質の寄与が効く物質・放射等価・再結合では \eqref{eq:ch02:tT} からずれるので、表の値は付録\ref{app:D}の冒頭の方法（$t=\int\diff\ln a/H$ の数値積分）で求めた。
+\end{note}
+
+\paragraph{電弱スケール（$T\sim100\,\GeV$）。}これより高温ではヒッグス場の期待値が $0$ で、電弱対称性 $SU(2)_L\times U(1)_Y$ が回復している。標準模型（$m_h=125\,\GeV$）では、対称相から破れた相への移り変わりは相転移ではなく、格子計算によれば $T\simeq160\,\GeV$ 付近の滑らかなクロスオーバーである。$W,Z$ やクォーク・レプトンの質量はこのあとに現れ、温度が下がるにつれて重い粒子から順にしきい値を越える。ヒッグスポータル型のダークマター（第\ref{ch:ch07}章）の凍結は、質量にもよるが $T\sim m/20$ 程度、すなわちこの前後の時期に起こる。
+
+\paragraph{QCD 転移（$T\sim150\,\MeV$）。}クォークとグルーオンはこれより高温では自由な粒子として振る舞い（クォーク・グルーオン・プラズマ）、低温ではハドロンに閉じ込められる。格子 QCD によればこれもクロスオーバーで、$T_c\simeq155\,\MeV$。この前後で $\gs$ は約 $60$ から約 $17$ に急減する（表\ref{tab:ch02:gstar}）。仮定\ref{asm:thermal}(T2) が最も悪い近似になるのはこの付近で、精密な $\gs(T)$ には格子 QCD の状態方程式を使う。
+
+\paragraph{ニュートリノ脱結合と $e^\pm$ 対消滅（$T\sim1\text{--}0.1\,\MeV$）。}弱い相互作用の反応率が膨張率を下回り、ニュートリノは脱結合する。直後に $e^\pm$ が対消滅して光子だけが加熱され、$T_\nu/T_\gamma=(4/11)^{1/3}$ になる（例\ref{ex:eeheat}）。同じ時期に、中性子と陽子を入れ替える弱い反応も凍結し、中性子・陽子比が決まる。詳細は第\ref{ch:ch03}章と第\ref{ch:ch04}章。
+
+\paragraph{元素合成（$T\sim0.1\,\MeV$、$t\sim3$--$4$ 分）。}陽子と中性子から重水素ができ、すぐにヘリウム4へと進む。重水素の結合エネルギーは $2.2\,\MeV$ なのに、合成が始まるのは $T\simeq0.08\,\MeV$ まで待たなければならない。光子がバリオンの $10^9$ 倍もあるので、光子分布の高エネルギー側の裾にある少数の光子だけで重水素を壊し続けられるからである（第\ref{ch:ch04}章）。
+
+\paragraph{物質・放射等価（$T\simeq0.8\,\eV$）。}\eqref{eq:ch01:aeq} の時期。これ以後は物質優勢期で、$a\propto t^{2/3}$ となり、ダークマターの密度ゆらぎが成長を始める。
+
+\paragraph{再結合と光子の脱結合（$T\simeq0.26\,\eV$, $z\simeq1100$）。}電子と陽子が結合して中性の水素原子ができ（\term{再結合}{recombination}）、光子は自由電子によるトムソン散乱をほとんど受けなくなって直進するようになる。これが現在観測される CMB である。水素の結合エネルギーは $13.6\,\eV$ なのに $0.26\,\eV$ まで待つ理由は、元素合成の重水素の場合と同じで、光子とバリオンの数の比 $\eta^{-1}\sim10^9$ が大きいためである：電離できる光子の割合はおよそ $\ee^{-13.6\,\eV/T}$ で、これが $\eta\sim10^{-9}$ 程度まで小さくならないと原子は壊され続ける。
+\begin{note}
+大まかには $\ee^{-B/T}\sim\eta$ から $T\sim B/\ln\eta^{-1}=13.6\,\eV/21\simeq0.6\,\eV$。サハの式で前因子まで含めて電離度 $1/2$ となる温度を求めると $T\simeq0.32\,\eV$（$z\simeq1400$）、さらに光子の脱結合（トムソン散乱率 $=H$）は電離度がもっと下がった $z\simeq1100$ で起こる。サハの式の導出は第\ref{ch:ch04}章の重水素の扱い（\S\ref{sec:ch04:s3}）と共通である。
+\end{note}
+
+\paragraph{現在。}CMB の温度は $T_0=2.7255\,\mathrm K$。宇宙は真空エネルギー優勢期に入っている（\S\ref{sec:ch01:eos}）。宇宙の各時期をまとめた早見表は付録\ref{app:D}に置く。
+
+%================================================
+\section*{この章のまとめ}
+%================================================
+\begin{itemize}
+  \item 熱平衡にある粒子種の $n,\rho,p$ は \eqref{eq:ch02:n}--\eqref{eq:ch02:p}。相対論的極限では $\rho=\frac{\pi^2}{30}gT^4$（フェルミ粒子は $\times\frac78$）、$p=\rho/3$。
+  \item $T\ll m$ では数密度が $\ee^{-m/T}$ で抑制され、粒子種は $T\sim m/3$ で放射から抜ける。
+  \item 放射の全エネルギーとエントロピーは $\rho_r=\frac{\pi^2}{30}\gs T^4$, $s=\frac{2\pi^2}{45}\gss T^3$。標準模型では高温で $\gs=106.75$、現在 $\gs=3.36$, $\gss=3.91$。
+  \item 共動体積内のエントロピーは保存し（$sa^3=$ 一定）、$T\propto\gss^{-1/3}a^{-1}$。保存する粒子数の比 $Y=n/s$ は一定。$e^\pm$ 対消滅で $T_\nu/T_\gamma=(4/11)^{1/3}$。
+  \item 放射優勢期の膨張率は $H=1.66\gs^{1/2}T^2/\Mpl$、時刻は $t\simeq2.42\gs^{-1/2}(T/\MeV)^{-2}\,\mathrm s$。
+\end{itemize}
+
+\section*{文献案内}
+熱平衡分布と有効自由度の扱いは \cite{kolb-turner} 第3章、\cite{baumann} 第3章が標準的である。精密な $\gs(T)$, $\gss(T)$（格子 QCD の状態方程式を含む）は \cite{saikawa-shirai} を参照。

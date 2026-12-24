@@ -1,0 +1,320 @@
+\chapter{ダークマターの観測的根拠とWIMP仮説}\label{ch:ch05}
+
+\begin{prereq}
+第\ref{ch:ch01}章。\S\ref{sec:ch05:s2}は\S\ref{sec:ch04:s6}、\S\ref{sec:ch05:s3}は\S\ref{sec:ch02:s1}の脱結合後の分布、\S\ref{sec:ch05:s5}は第\ref{ch:ch03}章を使う。
+\end{prereq}
+
+宇宙の物質の大部分は、光を出さず、電磁相互作用もほとんどしない「見えない物質」、すなわち\term{ダークマター}{dark matter}である。この章では、まずその存在の根拠を、銀河・銀河団・CMB という異なるスケールの観測から集める（\S\ref{sec:ch05:s1}）。次に、それがバリオンではありえないことを BBN と CMB から示す（\S\ref{sec:ch05:s2}）。そこから、ダークマターが素粒子だとしたら満たすべき条件を整理し（\S\ref{sec:ch05:s3}）、その最も代表的な候補である WIMP を導入する（\S\ref{sec:ch05:s4}）。最後に、第\ref{ch:ch06}章で WIMP の残存量を計算するための仮定を明示する（\S\ref{sec:ch05:s5}）。
+
+天体の観測を扱う\S\ref{sec:ch05:s1}では、天文学の慣習にしたがって $G$ と $c$ を残し、距離を kpc（$=3.086\times10^{19}\,\mathrm m$）、質量を太陽質量 $\Msun=1.989\times10^{30}\,\mathrm{kg}$ で表す。
+
+%================================================
+\section{銀河・銀河団・宇宙マイクロ波背景放射から何が分かるか}\label{sec:ch05:s1}
+%================================================
+
+\subsection{銀河の回転曲線}
+渦巻銀河の円盤の星やガスは、銀河中心のまわりをほぼ円運動している。半径 $r$ の円軌道の速さ $v(r)$ は、遠心力と重力のつり合いから
+\begin{equation}
+\frac{v(r)^2}{r}=\frac{GM(r)}{r^2},\qquad M(r)=\frac{v(r)^2\,r}{G}
+\label{eq:ch05:rotation}
+\end{equation}
+で、$r$ より内側の質量 $M(r)$ を測る（球対称を仮定。円盤でも係数が少し変わるだけ）。光っている星とガスの質量が円盤の外縁より内側にほぼ集中しているなら、外側では $M(r)\simeq$ 一定で、$v\propto r^{-1/2}$（ケプラー的な減少）となるはずである。
+
+ところが、中性水素の 21 cm 線で円盤のはるか外側まで測ると、$v(r)$ はほぼ一定のままである（図\ref{fig:ch05:rotation}）。\eqref{eq:ch05:rotation} より、$v=$ 一定は $M(r)\propto r$、密度でいえば $\rho\propto r^{-2}$ の見えない質量が、光っている円盤の外側まで広がっていることを意味する。これを\term{ダークマターハロー}{dark matter halo}と呼ぶ。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.5cm, height=6.5cm,
+  xmin=0, xmax=40, ymin=0, ymax=260,
+  xlabel={$r$ [kpc]}, ylabel={$v(r)$ [km/s]},
+  axis lines=left, tick label style={font=\small},
+  domain=0.3:40, samples=80]
+  \addplot[orange!80!black, thick, dashed] {270*sqrt((1-exp(-x/3)*(1+x/3))*3/x)};
+  \addplot[gray, thick, dotted] {200*sqrt(1-(5/x)*rad(atan(x/5)))};
+  \addplot[blue!70!black, very thick] {sqrt(270^2*(1-exp(-x/3)*(1+x/3))*3/x+200^2*(1-(5/x)*rad(atan(x/5))))};
+  \node[blue!70!black,font=\small,anchor=south] at (axis cs:30,232) {観測（模式図）};
+  \node[orange!80!black,font=\small,anchor=north] at (axis cs:28,95) {星＋ガスだけ};
+  \node[gray,font=\small,anchor=north] at (axis cs:30,165) {ハロー};
+\end{axis}
+\end{tikzpicture}
+\caption{渦巻銀河の回転曲線の模式図。光っている成分（星＋ガス、破線）の重力だけなら外側で $v\propto r^{-1/2}$ に近づいて落ちるが、観測（実線）はほぼ平坦である。差を埋めるのが、$\rho\propto r^{-2}$ のように広がったダークマターハロー（点線）である。}
+\label{fig:ch05:rotation}
+\end{figure}
+
+\paragraph{例：天の川銀河。}太陽の位置（中心から約 $8\,\mathrm{kpc}$）での回転速度は $v_0\simeq230\,\mathrm{km/s}$ で、$50\,\mathrm{kpc}$ 程度まで大きくは落ちない。\eqref{eq:ch05:rotation} より $M(50\,\mathrm{kpc})\simeq6\times10^{11}\Msun$ で、星とガスの質量（$\sim6\times10^{10}\Msun$）の約10倍である。太陽の近傍のダークマターの密度は
+\begin{equation}
+\rho_\odot\simeq0.3\text{--}0.4\,\GeV\,\mathrm{cm^{-3}}
+\label{eq:ch05:rholocal}
+\end{equation}
+と見積もられている。これは陽子に換算して $1\,\mathrm{cm^3}$ に $0.3$ 個程度で、第\ref{ch:ch07}章の直接検出の事象数の計算に使う。ダークマター粒子の速度は、銀河の重力に束縛された粒子として回転速度と同程度の $v\sim10^{-3}c$ であり、銀河からの脱出速度 $v_{\mathrm{esc}}\simeq540\,\mathrm{km/s}$ を超えない。
+\begin{note}
+$M=v^2r/G=(2.3\times10^5\,\mathrm{m/s})^2\times1.54\times10^{21}\,\mathrm m/(6.67\times10^{-11}\,\mathrm{m^3kg^{-1}s^{-2}})=1.2\times10^{42}\,\mathrm{kg}=6\times10^{11}\Msun$。
+\textbf{ハローの密度分布}：数値シミュレーションでは、冷たいダークマター（\S\ref{sec:ch05:s3}）のハローは $\rho(r)=\rho_s\big/[(r/r_s)(1+r/r_s)^2]$（NFW 分布）でよく近似される。$r\gg r_s$ では $\rho\propto r^{-3}$ で、回転曲線が平坦なのは $r\sim r_s$ 付近の広い範囲で $\rho\propto r^{-2}$ に近いためである。中心の $\rho\propto r^{-1}$ のカスプが矮小銀河の観測と合うかどうかは議論が続いている（コア・カスプ問題）。
+\end{note}
+
+\subsection{銀河団}
+銀河団は、数百から数千個の銀河が重力で束縛された、宇宙で最大の天体（質量 $10^{14}\text{--}10^{15}\Msun$、大きさ $\sim\mathrm{Mpc}$）である。その質量は3つの独立な方法で測れて、どれも光っている物質の量をはるかに超える。
+
+\begin{enumerate}
+  \item \textbf{銀河の速度分散（ビリアル定理）}：力学的平衡にある自己重力系では、運動エネルギー $K$ と重力エネルギー $U$ が $2K+U=0$ を満たす。視線方向の速度分散を $\sigma$、大きさを $R$ とすると $M\sim3\sigma^2R/G$。かみのけ座銀河団では $\sigma\simeq1000\,\mathrm{km/s}$, $R\sim\mathrm{Mpc}$ から $M\sim10^{15}\Msun$ となり、光度との比は太陽の数百倍になる。ツビッキーは 1933 年にこの方法で「見えない質量」を指摘した。
+  \item \textbf{高温ガスの X 線（静水圧平衡）}：銀河団のバリオンの大部分は銀河の間にある温度 $T\sim10^7\text{--}10^8\,\mathrm K$ のガスで、制動放射の X 線を出す。ガスが重力と圧力でつり合っているとすると
+  \begin{equation}
+  M(r)=-\frac{k_{\mathrm B}T\,r}{G\mu m_p}\left(\frac{\diff\ln n_{\mathrm{gas}}}{\diff\ln r}+\frac{\diff\ln T}{\diff\ln r}\right)
+  \label{eq:ch05:hydro}
+  \end{equation}
+  （$\mu\simeq0.6$ は平均分子量）で、X 線のスペクトルと広がりから $M(r)$ が決まる。
+  \item \textbf{重力レンズ}：銀河団の背後の銀河の像は、銀河団の重力で歪み、明るい場合は弧状に引き伸ばされる。歪みの大きさから、力学的平衡を仮定せずに質量分布を再構成できる。
+\end{enumerate}
+3つの方法は一致して、銀河団の質量のうちガスと星が占める割合（バリオン比）が
+\begin{equation}
+f_b\simeq0.13\text{--}0.15
+\label{eq:ch05:fb}
+\end{equation}
+程度であることを示す。銀河団は大きいので宇宙の平均的な組成を保っていると考えられ、これは宇宙全体の $\Om_b/\Om_m\simeq0.16$（\S\ref{sec:ch05:s2}）とよく合う。
+
+\paragraph{弾丸銀河団。}2つの銀河団が衝突した直後の系 1E\,0657-56（弾丸銀河団）では、X 線で見える高温ガスは衝突で減速されて2つの銀河団の中間に取り残されているが、重力レンズで測った質量の中心は、ほとんど減速されずにすり抜けた銀河の分布と一致している \cite{clowe2006}。質量の大部分はバリオンのガスとは別のもので、しかもほとんど衝突しない（自己相互作用の断面積 $\sigma/m\lesssim1\,\mathrm{cm^2/g}$）ことを、重力の法則を変える理論では説明しにくい形で示している。
+
+\subsection{宇宙マイクロ波背景放射と構造形成}
+CMB の温度ゆらぎの角度パワースペクトルには、再結合以前の光子・バリオン流体の音響振動による一連のピークが見える。ピークの位置と高さは、宇宙の成分によって次のように決まる。
+\begin{itemize}
+  \item \textbf{奇数番目と偶数番目のピークの高さの比}は、振動する流体の慣性（バリオンの量 $\Om_bh^2$）で決まる。バリオンが多いほど、重力ポテンシャルの井戸の中で圧縮される側（奇数番目）が強調される。
+  \item \textbf{3番目のピークの高さ}は、物質・放射等価の時期（$\Om_mh^2$）で決まる。放射が優勢な時期に地平線に入ったゆらぎでは重力ポテンシャルが減衰して振動を駆動するので、等価が遅い（物質が少ない）ほど高次のピークが強められる。
+\end{itemize}
+Planck の観測から
+\begin{equation}
+\Om_bh^2=0.0224,\qquad \Om_ch^2=0.120,\qquad \Om_mh^2=\Om_bh^2+\Om_ch^2=0.143
+\label{eq:ch05:planck}
+\end{equation}
+が得られる（表\ref{tab:appA:params}）。$\Om_c$ は「バリオンでない物質」で、CMB の時期にすでにバリオンの約5倍あった。
+
+\paragraph{構造が育つための時間。}CMB の温度ゆらぎ $\delta T/T\sim10^{-5}$ は、再結合時のバリオンの密度ゆらぎがせいぜい $\delta_b\sim10^{-5}$ 程度だったことを示す。物質優勢期には、線形の密度ゆらぎは $\delta\propto a$ で成長するので、$z\simeq1100$ から現在までに約 $1100$ 倍、すなわち $\delta_b\sim10^{-2}$ にしかならない。ところが現在の宇宙には銀河（$\delta\gg1$）がある。バリオンは再結合まで光子と強く結合していて圧力のためにゆらぎが成長できなかったが、ダークマターは光子と結合しないので、物質・放射等価（$z\simeq3400$）からゆらぎを成長させておける。再結合の後、バリオンはすでに深くなっていたダークマターの重力ポテンシャルの井戸に落ち込み、急速に追いつく。電磁相互作用しないダークマターがなければ、現在の銀河は説明できない。
+
+%================================================
+\section{バリオンだけでは足りない理由 ―― BBNで求めた $\Om_b$ と全物質密度 $\Om_m$}\label{sec:ch05:s2}
+%================================================
+
+\subsection{2つの独立な測定}
+宇宙全体のバリオンの量は、まったく異なる2つの方法で測られている。
+\begin{itemize}
+  \item \textbf{BBN}：重水素の存在量 D/H $\propto\eta^{-1.6}$ から $\Om_bh^2=0.0222\pm0.0005$（\S\ref{sec:ch04:s6}）。宇宙誕生から約3分後のバリオン密度。
+  \item \textbf{CMB}：音響ピークの高さの比から $\Om_bh^2=0.0224\pm0.0001$。約38万年後のバリオン密度。
+\end{itemize}
+両者は誤差の範囲で一致し、$h=0.674$ を使って
+\begin{equation}
+\Om_b\simeq0.049
+\label{eq:ch05:Omegab}
+\end{equation}
+である。一方、全物質密度は CMB（$\Om_mh^2=0.143$）、銀河団のバリオン比と存在量、大規模構造（バリオン音響振動）、Ia 型超新星の距離と宇宙年齢などが一致して
+\begin{equation}
+\Om_m\simeq0.31,\qquad \frac{\Om_m-\Om_b}{\Om_b}=\frac{\Om_c}{\Om_b}\simeq5.4
+\label{eq:ch05:Omegam}
+\end{equation}
+を示す。
+
+\begin{myres}{物質の大部分はバリオンでない}{nonbaryonic}
+宇宙の物質のうちバリオンは約 $16\,\%$ で、残りの約 $84\,\%$（$\Om_ch^2=0.120$）はバリオンではない。BBN による $\Om_b$ は「BBN の時期より前に存在した通常の物質」をすべて数えているので、その後にバリオンが別の形に変わったという説明もできない。
+\end{myres}
+
+\subsection{バリオンの「見えない」形ではないのか}
+「ダークマター」の候補として、まず暗い通常の物質が考えられた。
+\begin{itemize}
+  \item \textbf{暗い天体（MACHO）}：褐色矮星、白色矮星、中性子星、ブラックホールなどのコンパクトな天体。銀河のハローにこれらが多数あれば、背後の星の明るさが重力マイクロレンズで一時的に増光する。大マゼラン雲の星の観測（MACHO, EROS など）から、$10^{-7}\text{--}10\,\Msun$ のコンパクト天体はハローの質量の大部分を占めることはできない。そもそもバリオンでできた天体なら、BBN の $\Om_b$ に含まれているので $\Om_c$ を説明できない。
+  \item \textbf{見えないガス}：銀河の間には、温度 $10^5\text{--}10^7\,\mathrm K$ の希薄なガス（WHIM）として観測されにくいバリオンがあり、銀河の中の星とガスだけを数えると $\Om_b$ に足りない「失われたバリオン」の問題がある。しかしこれは $\Om_b$ の中での内訳の問題で、$\Om_c$ とは関係ない。
+\end{itemize}
+\begin{note}
+\textbf{原始ブラックホール}：BBN より前に、密度ゆらぎの崩壊などでできたブラックホールは、バリオン数を数える BBN の勘定に入らないので、「非バリオン的」なダークマターになりうる。マイクロレンズ、ホーキング放射による蒸発、CMB への影響などから、ダークマターのすべてを説明できるのは質量 $10^{17}\text{--}10^{22}\,\mathrm g$ 程度の狭い範囲に限られている。本書では粒子ダークマターに話を限る。\\
+\textbf{重力の法則の変更}：回転曲線だけなら、加速度が $a_0\sim10^{-10}\,\mathrm{m/s^2}$ より小さい領域でニュートン重力を変更する理論（MOND）でも説明できる。しかし銀河団の質量の不足、弾丸銀河団、CMB の3番目のピーク、構造形成の速さを同時に説明するのは難しい。
+\end{note}
+
+%================================================
+\section{粒子ダークマターに必要な性質 ―― 寿命、電荷、生成時の速度分布}\label{sec:ch05:s3}
+%================================================
+
+ダークマターが新しい素粒子でできているとすると、観測からその性質にいくつかの条件がつく。
+
+\subsection{寿命}
+ダークマターは CMB の時期にも現在の銀河にもあるので、少なくとも宇宙年齢 $t_0=13.8\,\Gyr=4.4\times10^{17}\,\mathrm s$ より長生きでなければならない。さらに、ダークマターが光子や電子・陽電子などの見える粒子に崩壊すると、銀河のガンマ線や宇宙線として観測されてしまう。そのような終状態に崩壊する場合には、寿命は
+\begin{equation}
+\tau_{\mathrm{DM}}\gtrsim10^{26}\text{--}10^{28}\,\mathrm s
+\label{eq:ch05:lifetime}
+\end{equation}
+と、宇宙年齢より10桁ほど長くなければならない。これほど長い寿命は、崩壊を禁止する対称性があるか、結合が極端に小さい場合に限られる（\S\ref{sec:ch05:s4}）。
+
+\subsection{電荷と色}
+ダークマターは光を出さず吸収もしないので、電荷をもたない（またはもっていても非常に小さい）。電荷をもつ安定な重い粒子は、宇宙の初期に電子や原子核と結びついて異常に重い水素のような原子をつくるが、そのような「重い同位体」は海水中の探索などで厳しく否定されている。同様に、色電荷をもつ粒子もハドロンに閉じ込められて異常な原子核をつくるので、ダークマターは強い相互作用もしない。
+ダークマターどうしの自己相互作用も、弾丸銀河団や銀河団の形から $\sigma/m\lesssim1\,\mathrm{cm^2/g}\simeq2\times10^{-24}\,\mathrm{cm^2/GeV}$ に制限される。これは原子核の断面積と同程度で、弱い相互作用の大きさなら問題なく満たされる。
+
+\subsection{生成時の速度分布：熱い・温かい・冷たい}
+ダークマターの性質のうち、構造形成に最も強く効くのは、生まれたとき（あるいは他の粒子との相互作用をやめたとき）の速度である。相対論的な速さで動いている粒子は、密度の高いところから低いところへ自由に飛び出していくので、その距離（\term{自由行程長}{free-streaming length}）より小さいスケールの密度ゆらぎを均してしまう。
+
+粒子が非相対論的になるのは、その温度が質量の数分の1になったとき（$T_{\mathrm{nr}}\sim m/3$）である。それまでは粒子はほぼ光速で動くので、自由行程長は、その時期の地平線の大きさ（共動距離）程度になる：
+\begin{equation}
+\lambda_{\mathrm{fs}}\sim\frac{1}{a H}\bigg|_{T_{\mathrm{nr}}}\sim0.1\,\Mpc\left(\frac{T_{\mathrm{nr}}}{1\,\keV}\right)^{-1}.
+\label{eq:ch05:lfs}
+\end{equation}
+非相対論的になった後は速度が $1/a$ で落ちるので、移動距離は対数的にしか伸びない。$\lambda_{\mathrm{fs}}$ の球に含まれる質量は $M_{\mathrm{fs}}\sim\frac{4\pi}{3}\rho_{m,0}(\lambda_{\mathrm{fs}}/2)^3\sim10^7\Msun(T_{\mathrm{nr}}/\keV)^{-3}$ で、これより軽い構造はできにくい。
+\begin{note}
+放射優勢期の共動ハッブル半径は $(aH)^{-1}\propto T^{-1}$（$a\propto1/T$, $H\propto T^2$）。$T=1\,\keV$, $\gs=3.36$ では $H=1.66\times1.83\times(10^{-6}\,\GeV)^2/1.22\times10^{19}\,\GeV=2.5\times10^{-31}\,\GeV$、$a=T_0/T=2.35\times10^{-7}$ なので $(aH)^{-1}=1.7\times10^{37}\,\GeV^{-1}=3.4\times10^{21}\,\mathrm m=0.11\,\Mpc$。$\rho_{m,0}=\Om_mh^2\times2.775\times10^{11}\Msun\,\Mpc^{-3}=4.0\times10^{10}\Msun\,\Mpc^{-3}$ を使うと $M_{\mathrm{fs}}\sim\frac{4\pi}{3}(0.05)^3\times4\times10^{10}\Msun\simeq2\times10^7\Msun$。いずれも係数は桁の目安で、ダークマターの温度が光子の温度と違う場合（ニュートリノのように $T_\nu<T_\gamma$ など）は補正がいる。
+\end{note}
+
+これにより、ダークマターは次の3つに分類される（表\ref{tab:ch05:hwc}）。
+\begin{table}[H]
+\centering
+\caption{生成時の速度によるダークマターの分類}\label{tab:ch05:hwc}
+\begin{tabular}{llll}
+\toprule
+分類 & 例 & $T_{\mathrm{nr}}$ & 均される構造 \\
+\midrule
+熱い（HDM） & 標準模型のニュートリノ（$m\sim\eV$） & $\sim\eV$ & 銀河団以下すべて \\
+温かい（WDM） & $\keV$ のステライルニュートリノ & $\sim\keV$ & 矮小銀河以下 \\
+冷たい（CDM） & WIMP、アクシオン & $\gg\keV$ & 事実上なし \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{熱いダークマターの排除。}標準模型のニュートリノは、質量をもち（\S\ref{sec:ch03:s6}）、確かに存在する非バリオン的な物質だが、脱結合時（$T\sim\MeV$）に相対論的だった熱いダークマターである。自由行程長は $\sim100\,\Mpc$ にもなり、銀河団より小さい構造は、まず大きな構造ができてから分裂する「トップダウン」でしかできない。これは銀河が先にでき、その後に銀河団ができたという観測と合わない。CMB と大規模構造からは $\sum m_\nu\lesssim0.1\,\eV$、すなわち $\Om_\nu\lesssim0.003$ で、ニュートリノはダークマターのごく一部にすぎない。
+\begin{note}
+\textbf{フェルミ粒子の質量の下限}：矮小銀河のハローのように小さく密度の高い系をフェルミ粒子でつくるには、パウリの排他原理から位相空間密度の上限を超えられないので、質量が $m\gtrsim0.1\text{--}1\,\keV$ でなければならない（トレメイン・ガン限界）。温かいダークマターは、クェーサーの光のライマン $\alpha$ 吸収線の森に見える小さなスケールのゆらぎから、熱的な残存粒子の場合 $m\gtrsim5\,\keV$ 程度に制限されている。ボース粒子にはこの制限がなく、ド・ブロイ波長が矮小銀河の大きさより小さい $m\gtrsim10^{-22}\,\eV$ まで許される（超軽量ダークマター）。
+\end{note}
+
+\subsection{まとめ：粒子ダークマターの条件}
+以上から、粒子ダークマターは
+\begin{enumerate}
+  \item 宇宙年齢よりはるかに長寿命（\eqref{eq:ch05:lifetime}）で、
+  \item 電荷も色ももたず、自己相互作用も弱く、
+  \item 構造形成の時期には冷たい（非相対論的な）
+\end{enumerate}
+粒子でなければならない。さらに、その存在量が $\Om_ch^2=0.120$ を再現する生成機構が必要である。標準模型にこの条件を満たす粒子はないので、ダークマターは標準模型を超える物理の存在を示す。
+
+%================================================
+\section{WIMPとは何か ―― 質量・相互作用の想定と、安定性を保証する対称性}\label{sec:ch05:s4}
+%================================================
+
+\subsection{定義と想定}
+\term{WIMP}{Weakly Interacting Massive Particle}は、次の性質をもつ粒子の総称である。
+\begin{itemize}
+  \item 質量は電弱スケール前後：$m_\chi\sim10\,\GeV\text{--}10\,\TeV$ 程度。
+  \item 標準模型の粒子との相互作用の強さは、弱い相互作用と同程度（結合定数 $g\sim0.1\text{--}1$）。
+  \item 初期宇宙で標準模型の粒子と熱平衡にあり、対消滅 $\chi\chi\to\mathrm{SM\,SM}$ の凍結によって現在の存在量が決まる。
+\end{itemize}
+以下、WIMP を $\chi$ と書く。WIMP が魅力的な理由は2つある。
+
+\paragraph{(1) 存在量が自然に合う。}第\ref{ch:ch06}章で導くように、熱的な凍結でできる残存量は、対消滅の熱平均断面積だけでほぼ決まり、
+\begin{equation}
+\Om_\chi h^2\simeq0.12\times\frac{2\times10^{-26}\,\mathrm{cm^3\,s^{-1}}}{\langle\sigma v\rangle}
+\label{eq:ch05:omega-preview}
+\end{equation}
+となる（\S\ref{sec:ch06:s6}）。必要な $\langle\sigma v\rangle\simeq2\times10^{-26}\,\mathrm{cm^3\,s^{-1}}\simeq1.7\times10^{-9}\,\GeV^{-2}$ は、結合定数 $g\sim0.65$（$\alpha\sim1/30$）、質量 $\sim\TeV$ の粒子の典型的な断面積 $\sigma v\sim\pi\alpha^2/m_\chi^2$ と同程度である。宇宙論とは無関係に電弱スケールの物理から期待される粒子が、ちょうどよい存在量を与えるというこの一致を「WIMP ミラクル」と呼ぶ。
+\begin{note}
+$1\,\GeV^{-2}=(1.973\times10^{-14}\,\mathrm{cm})^2\times3.0\times10^{10}\,\mathrm{cm/s}=1.17\times10^{-17}\,\mathrm{cm^3/s}$ なので、$2\times10^{-26}\,\mathrm{cm^3/s}=1.7\times10^{-9}\,\GeV^{-2}$。$\pi\alpha^2/m^2=1.7\times10^{-9}\,\GeV^{-2}$ を $\alpha=1/30$ で解くと $m\simeq1.4\,\TeV$。よく引用される「$3\times10^{-26}\,\mathrm{cm^3/s}$」は、これを丸めた目安の値である。$\alpha$ を少し変えるだけで $100\,\GeV$ から数 $\TeV$ まで動くので、「電弱スケール」とはこの程度の幅を指す。
+\end{note}
+
+\paragraph{(2) 実験で検証できる。}存在量を決める対消滅の相互作用は、時間の向きや粒子の入れ替え（交差）を変えると、そのまま検出の手段になる（図\ref{fig:ch05:channels}）。
+\begin{itemize}
+  \item \textbf{間接検出}：現在の銀河で $\chi\chi\to\mathrm{SM\,SM}$ が起こり、ガンマ線や反粒子が出る。
+  \item \textbf{直接検出}：$\chi\,\mathrm{SM}\to\chi\,\mathrm{SM}$ の弾性散乱で、地下の検出器の原子核が反跳する。
+  \item \textbf{加速器探索}：$\mathrm{SM\,SM}\to\chi\chi$ で WIMP がつくられ、見えないエネルギーとして観測される。
+\end{itemize}
+具体的な模型でこれらを計算し、存在量の条件と重ねて検証するのが第\ref{ch:ch07}章の目標である。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{feynhand}
+  \vertex (a) at (-1.6, 1.2) {$\chi$};
+  \vertex (b) at (-1.6,-1.2) {$\chi$};
+  \vertex (c) at ( 1.6, 1.2) {SM};
+  \vertex (d) at ( 1.6,-1.2) {SM};
+  \vertex [grayblob] (m) at (0,0) {};
+  \propag [plain] (a) to (m); \propag [plain] (b) to (m);
+  \propag [plain] (m) to (c); \propag [plain] (m) to (d);
+\end{feynhand}
+\draw[-{Stealth[length=2.5mm]},very thick,red!70!black] (-1.2,-2.1) -- (1.2,-2.1);
+\node[red!70!black,font=\small,anchor=north] at (0,-2.2) {対消滅：残存量・間接検出};
+\draw[-{Stealth[length=2.5mm]},very thick,blue!70!black] (1.2,-2.9) -- (-1.2,-2.9);
+\node[blue!70!black,font=\small,anchor=north] at (0,-3.0) {生成：加速器探索};
+\draw[-{Stealth[length=2.5mm]},very thick,green!40!black] (2.4,-1.0) -- (2.4,1.0);
+\node[green!40!black,font=\small,anchor=west,align=left] at (2.55,0) {散乱：\\直接検出};
+\end{tikzpicture}
+\caption{WIMP の探索の3つの方法。同じ相互作用（灰色の円）を、左から右へ読めば対消滅、右から左へ読めば生成、下から上へ読めば $\chi$ と標準模型の粒子の散乱になる。}
+\label{fig:ch05:channels}
+\end{figure}
+
+\subsection{安定性を保証する対称性}
+WIMP は電弱スケールの相互作用をもつ重い粒子なので、何も禁止されていなければ、たとえば $\chi\to W^+W^-$ などに $\Gamma\sim\alpha m_\chi$ の率ですぐ崩壊してしまう（寿命 $\sim10^{-26}\,\mathrm s$）。\eqref{eq:ch05:lifetime} を満たすには、崩壊を禁止する対称性が必要である。最も簡単なのは $\mathbb Z_2$ 対称性で、粒子ごとに偶奇（パリティ）を割り当て、
+\begin{equation}
+\text{標準模型の粒子：偶}(+1),\qquad \chi\text{ とその仲間：奇}(-1)
+\label{eq:ch05:Z2}
+\end{equation}
+とし、ラグランジアンが奇の場の偶数次の項だけを含むとする。すると相互作用の頂点では奇の粒子が必ず偶数本出入りするので、
+\begin{itemize}
+  \item 奇の粒子は、奇の粒子を含む終状態にしか崩壊できない。
+  \item したがって\textbf{奇の粒子のうち最も軽いものは安定}である（崩壊先の奇の粒子がない）。
+  \item 奇の粒子は必ず対で生成・消滅する（$\chi\chi\leftrightarrow\mathrm{SM\,SM}$ はできるが $\chi\to\mathrm{SM}$ はできない）。
+\end{itemize}
+最後の性質は、第\ref{ch:ch06}章で残存量を決めるのが「対消滅」である理由でもある。
+
+\paragraph{例。}多くの標準模型の拡張には、別の動機から導入された $\mathbb Z_2$ 対称性があり、その最も軽い粒子が WIMP の候補になる。
+\begin{itemize}
+  \item \textbf{超対称性の R パリティ}：陽子崩壊を防ぐために導入される。最も軽い超対称粒子（多くの場合ニュートラリーノ：ビーノ・ウィーノ・ヒッグシーノの混合）が安定。純粋なヒッグシーノなら約 $1.1\,\TeV$、ウィーノなら約 $2.9\,\TeV$ で熱的な残存量が観測値に合う。
+  \item \textbf{余剰次元の KK パリティ}、\textbf{リトルヒッグス模型の T パリティ}：いずれも模型の構造から自然に現れる。
+  \item \textbf{最小限の模型}：標準模型に新しい場を1つ加え、手で $\mathbb Z_2$ を課したもの。実スカラー場 $S$ と $S\mapsto-S$ を加えるヒッグスポータル模型（第\ref{ch:ch07}章）や、ヒッグス2重項をもう1つ加える inert doublet 模型。
+\end{itemize}
+\begin{note}
+\textbf{偶然の対称性}：電弱相互作用の大きな多重項（たとえば $SU(2)_L$ の5重項で超電荷 $0$ のフェルミオン）を加えると、くりこみ可能な相互作用の範囲では標準模型の粒子への崩壊を書けないので、対称性を課さなくても自動的に安定になる（minimal dark matter）。\\
+\textbf{$Z$ ボソンと結合する WIMP の排除}：$Z$ と結合するディラック粒子（重い第4世代ニュートリノのようなもの）は、熱的残存量は正しく出せても、核子とのスピンに依存しない散乱断面積が $\sim10^{-39}\,\mathrm{cm^2}$ と大きく、直接検出の上限（$\lesssim10^{-46}\,\mathrm{cm^2}$）で完全に否定されている。これが、ヒッグスを介する模型（第\ref{ch:ch07}章）など、核子との結合が小さい模型が考えられる理由である。
+\end{note}
+
+\subsection{質量の範囲}
+WIMP の質量には、熱的な残存量の条件から上限と下限がある（第\ref{ch:ch06}章で計算の後に確認する）。
+\begin{itemize}
+  \item \textbf{上限（ユニタリティ限界）}：$s$ 波の対消滅断面積は、量子力学の確率の保存（部分波のユニタリティ）から $\sigma v\lesssim4\pi/(m_\chi^2v)$ を超えられない。熱的な残存量に必要な $\langle\sigma v\rangle$ を出すには $m_\chi\lesssim100\,\TeV$ 程度でなければならない。
+  \item \textbf{下限（リー・ワインバーグ限界）}：重いニュートリノのように、対消滅がフェルミ相互作用 $\sigma v\sim G_F^2m_\chi^2$ で起こる場合、軽いほど断面積が小さくなって残存量が多すぎる。$m_\chi\gtrsim\text{数}\,\GeV$ が必要である。より軽い新しい媒介粒子を考えればこの限界は外れる。
+\end{itemize}
+
+%================================================
+\section{熱的WIMPシナリオの仮定 ―― 初期の化学平衡、放射優勢、凍結後のエントロピー保存}\label{sec:ch05:s5}
+%================================================
+
+第\ref{ch:ch06}章では、WIMP の残存量をボルツマン方程式から計算する。その計算は、次の仮定の上に立つ。それぞれの仮定がどこで使われ、破れると何が変わるかを、あらかじめ整理しておく。
+
+\begin{myassm}{熱的 WIMP シナリオ}{wimp}
+\begin{enumerate}[label=(W\arabic*)]
+  \item \textbf{安定な1成分}：ダークマターは $\mathbb Z_2$ 対称性で安定な1種類の粒子 $\chi$（自分自身が反粒子、または粒子・反粒子が同数）で、$\chi$ の数を変える反応は対消滅 $\chi\chi\leftrightarrow\mathrm{SM\,SM}$ だけである。
+  \item \textbf{初期の化学平衡}：$T\gtrsim m_\chi$ の時期に、$\chi$ は標準模型の粒子と化学平衡・運動学的平衡にあった。
+  \item \textbf{凍結時の運動学的平衡}：凍結の時期にも $\chi$ は標準模型の粒子と同じ温度 $T$ の運動学的平衡にある（仮定\ref{asm:boltz}(B1)）。
+  \item \textbf{放射優勢}：凍結の時期の宇宙は放射優勢で、膨張率は標準模型の $\gs(T)$ を使った \eqref{eq:ch02:HT} で与えられる。
+  \item \textbf{凍結後のエントロピー保存}：凍結から現在まで、共動体積内のエントロピーは保存する（\eqref{eq:ch02:entropy}）。
+\end{enumerate}
+\end{myassm}
+
+\paragraph{(W1) と、その例外。}$\chi$ が粒子・反粒子で非対称な量をもっていれば、残存量は非対称の大きさで決まり（非対称ダークマター）、対消滅は関係なくなる。また、$\chi$ とほぼ同じ質量の $\mathbb Z_2$ 奇の粒子 $\chi'$ があると、$\chi\chi'\to\mathrm{SM}$ などの\term{共対消滅}{coannihilation}も残存量に効く。凍結時には $\chi'$ もボルツマン因子 $\ee^{-(m_{\chi'}-m_\chi)/T}$ で抑制されつつ存在するからである。共対消滅、$s$ チャンネルの共鳴（$2m_\chi\simeq$ 媒介粒子の質量）、新しい終状態のしきい値の3つは、熱平均断面積の扱いに特別な注意がいる「3つの例外」として知られる \cite{griest-seckel}。共鳴は第\ref{ch:ch07}章のヒッグス共鳴で扱う。
+
+\paragraph{(W2) の妥当性。}対消滅の率は、$T\sim m_\chi$ で $\Gamma_{\mathrm{ann}}=n_{\chi,\mathrm{eq}}\langle\sigma v\rangle\sim m_\chi^3\langle\sigma v\rangle$ で、$H\sim m_\chi^2/\Mpl$ との比は
+\begin{equation}
+\frac{\Gamma_{\mathrm{ann}}}{H}\bigg|_{T\sim m_\chi}\sim m_\chi\Mpl\langle\sigma v\rangle\sim10^{12}\left(\frac{m_\chi}{100\,\GeV}\right)
+\label{eq:ch05:W2check}
+\end{equation}
+（$\langle\sigma v\rangle=1.7\times10^{-9}\,\GeV^{-2}$）。WIMP 程度の断面積があれば、$T\sim m_\chi$ では化学平衡は十分に保たれる。この仮定が破れるのは、宇宙がインフレーション後に再加熱された温度 $T_{\mathrm{RH}}$ が $m_\chi/20$ より低く、WIMP が一度も熱平衡に入らなかった場合である。
+
+\paragraph{(W3) の妥当性。}運動学的平衡を保つ弾性散乱 $\chi f\to\chi f$ の率は、相対論的な標準模型の粒子 $f$ の数密度 $\sim T^3$ に比例し、ボルツマン抑制を受けない。そのため運動学的な脱結合は化学的な凍結よりずっと遅く、典型的には $T\sim\MeV$--$\GeV$ 程度で起こる（\S\ref{sec:ch03:s4}）。凍結の時期には (W3) は良い近似である。
+
+\paragraph{(W4) と (W5) の役割。}(W4) は、ボルツマン方程式の膨張率 $H(T)$ と、温度と時刻の関係を決める。凍結の前後に宇宙が重い粒子の物質優勢だったり（初期の物質優勢期）、標準模型にない相対論的な粒子があったりすると $H$ が変わり、凍結温度と残存量が変わる。(W5) は、凍結した共動存在量 $Y=n_\chi/s$ を現在まで一定に保つ仮定である。凍結後に重い粒子の崩壊でエントロピーが注入されると、$Y$ は注入の比だけ薄められる。
+
+\paragraph{以上の仮定の帰結。}(W1)--(W5) のもとでは、残存量を決める素粒子物理の入力は WIMP の質量 $m_\chi$ と熱平均断面積 $\langle\sigma v\rangle(T)$ の2つだけになる。第\ref{ch:ch06}章ではこれから $\Om_\chi h^2$ を計算し、第\ref{ch:ch07}章では具体的な模型で $\langle\sigma v\rangle$ を計算する。
+
+%================================================
+\section*{この章のまとめ}
+%================================================
+\begin{itemize}
+  \item 銀河の平坦な回転曲線、銀河団の力学・X 線・重力レンズ、弾丸銀河団、CMB の音響ピーク、構造形成の速さが、一致して見えない物質の存在を示す。太陽近傍の密度は $\rho_\odot\simeq0.3\text{--}0.4\,\GeV\,\mathrm{cm^{-3}}$。
+  \item BBN と CMB はともに $\Om_bh^2\simeq0.022$ を与え、全物質 $\Om_mh^2=0.143$ の約 $16\,\%$ にすぎない。物質の大部分は非バリオン的。
+  \item 粒子ダークマターは長寿命（$\tau\gtrsim10^{26}\,\mathrm s$）、電気的・色的に中性で、構造形成の時期に冷たくなければならない。標準模型のニュートリノは熱いダークマターでごく一部。
+  \item WIMP は電弱スケールの質量と相互作用をもつ粒子で、熱的な凍結で自然に $\Om_\chi h^2\sim0.1$ を与える（WIMP ミラクル）。安定性は $\mathbb Z_2$ 対称性で保証され、最も軽い奇の粒子がダークマターになる。
+  \item 熱的 WIMP の残存量の計算は、仮定\ref{asm:wimp}(W1)--(W5)（安定な1成分、初期の化学平衡、凍結時の運動学的平衡、放射優勢、凍結後のエントロピー保存）の上に立つ。
+\end{itemize}
+
+\section*{文献案内}
+ダークマターの観測的根拠と候補の総説として \cite{bertone-hooper-silk}、WIMP の理論と検出の古典的な総説として \cite{jungman} がある。弾丸銀河団は \cite{clowe2006}、残存量計算の「3つの例外」は \cite{griest-seckel} を参照。CMB と構造形成は \cite{dodelson,baumann} が詳しい。

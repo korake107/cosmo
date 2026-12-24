@@ -1,0 +1,668 @@
+\chapter{具体的なWIMP模型と実験による検証}\label{ch:ch07}
+
+\begin{prereq}
+\S\ref{sec:ch02:s4}・\S\ref{sec:ch02:s5}（$Y=n/s$、$H(T)$）、\S\ref{sec:ch03:s2}（熱平均 \eqref{eq:ch03:gondolo}）・\S\ref{sec:ch03:s5}、\S\ref{sec:ch05:s1}（局所密度 \eqref{eq:ch05:rholocal}）・\S\ref{sec:ch05:s4}・\S\ref{sec:ch05:s5}（仮定\ref{asm:wimp}）、第\ref{ch:ch06}章（特に \eqref{eq:ch06:Omega}・\eqref{eq:ch06:sv-eff}）。場の量子論の基礎（ファインマン則、断面積・崩壊率の公式）と標準模型のヒッグス機構。
+\end{prereq}
+
+第\ref{ch:ch06}章では、対消滅断面積 $\langle\sigma v\rangle$ を与えれば残存量が決まることを示した。この章では、$\langle\sigma v\rangle$ を\textbf{ラグランジアンから計算する}。題材は、標準模型に実スカラー場を1つ加えるだけの、最も単純な WIMP 模型である\term{ヒッグスポータル模型}{Higgs portal model}（スカラー・シングレット模型）\cite{silveira-zee,mcdonald1994,burgess2001,cline2013}。
+
+この模型のパラメータは、実質的にダークマターの質量 $m_S$ と結合定数 $\lambda_{HS}$ の2つだけである。同じ結合 $\lambda_{HS}$ が
+\begin{itemize}
+  \item 初期宇宙での対消滅（残存量、\S\ref{sec:ch07:s3}・\S\ref{sec:ch07:s4}）
+  \item 地下実験での原子核との散乱（直接検出、\S\ref{sec:ch07:s5}）
+  \item 現在の銀河での対消滅（間接検出、\S\ref{sec:ch07:s6}）
+  \item 加速器でのヒッグスの崩壊（\S\ref{sec:ch07:s7}）
+\end{itemize}
+をすべて決める。そのため、残存量の条件 $\Om_Sh^2=0.12$ で $\lambda_{HS}$ を $m_S$ の関数として決めると、実験の予言にもう自由度は残らない。\S\ref{sec:ch07:s8}で、これらの条件を $(m_S,\lambda_{HS})$ 平面に重ねる。
+
+\begin{myassm}{ヒッグスポータル模型}{hp}
+\begin{enumerate}[label=(H\arabic*)]
+  \item 標準模型に加わる新しい場は、ゲージ一重項の実スカラー場 $S$ ただ1つで、$\mathbb Z_2$ 対称性 $S\mapsto-S$ を課す。他に $\mathbb Z_2$ 奇の粒子はない（共対消滅はない）。
+  \item $S$ は真空期待値をもたない（$\langle S\rangle=0$）。したがって $\mathbb Z_2$ は破れず、$S$ は安定である。
+  \item 摂動論が使えるとし、断面積・崩壊率はツリーレベルで計算する。
+  \item 第\ref{ch:ch05}章の仮定\ref{asm:wimp}(W1)--(W5) が成り立つ。特に、ヒッグス共鳴の近くでも $S$ は標準模型の粒子と運動学的平衡にある（W3）。
+\end{enumerate}
+\end{myassm}
+
+数値には $v=246.22\,\GeV$, $m_h=125.1\,\GeV$, $\Gamma_h=4.1\,\MeV$（標準模型のヒッグスの全崩壊幅）を使う。断面積の単位換算は $1\,\GeV^{-2}=0.3894\,\mathrm{mb}=3.894\times10^{-28}\,\mathrm{cm^2}$、$1\,\GeV^{-2}\times c=1.17\times10^{-17}\,\mathrm{cm^3/s}$（表\ref{tab:appA:conv}）。
+
+%================================================
+\section{ヒッグスポータル模型 ―― 実スカラー場 $S$ と $Z_2$ 対称性 $S\mapsto -S$}\label{sec:ch07:s1}
+%================================================
+
+\subsection{ラグランジアン}
+仮定\ref{asm:hp}(H1) のもとで、くりこみ可能でゲージ不変な項をすべて書くと
+\begin{equation}
+\mathcal L=\mathcal L_{\mathrm{SM}}-\frac12\partial_\mu S\,\partial^\mu S-\frac12\mu_S^2S^2-\frac{\lambda_S}{4!}S^4-\frac{\lambda_{HS}}{2}\,S^2H^\dagger H
+\label{eq:ch07:L}
+\end{equation}
+となる（計量 $(-,+,+,+)$ なので運動項の符号は負）。$H$ は標準模型のヒッグス二重項である。$S$ はゲージ一重項なので、標準模型の粒子と結合できるゲージ不変な組み合わせは $H^\dagger H$ しかない。これが「ヒッグスを入り口（ポータル）とする」という名前の由来である。
+
+\subsection{$\mathbb Z_2$ 対称性の役割}
+$\mathbb Z_2$ がなければ、次数4以下で $S$ の奇数べきの項
+\begin{equation}
+S,\qquad S^3,\qquad S\,H^\dagger H
+\end{equation}
+も書ける。特に $SH^\dagger H$ があると、電弱対称性の破れの後に $S$ と $h$ が混合し、$S$ はヒッグスと同じ終状態に崩壊してしまう。$\mathbb Z_2$ はこれらをすべて禁止する。\eqref{eq:ch07:L} の相互作用はどれも $S$ を偶数個含むので、
+\begin{itemize}
+  \item $S$ は対でしか生成・消滅しない（$SS\leftrightarrow\mathrm{SM\,SM}$）。
+  \item $S$ 1個を標準模型の粒子だけに変える過程はない。よって $S$ は安定である（\S\ref{sec:ch05:s4}の議論の具体例）。
+\end{itemize}
+これは第\ref{ch:ch05}章の仮定(W1)（対消滅とその逆反応だけが粒子数を変える）を模型の中で実現している。ただし、$S$ が真空期待値 $\langle S\rangle=w\neq0$ をもつと、$S=w+s$ と展開したとき $\lambda_{HS}w\,s\,H^\dagger H$ という奇数べきの項が現れ、$\mathbb Z_2$ は自発的に破れる。仮定(H2) はこれを除くためのものである。
+
+\subsection{パラメータ}
+新しいパラメータは $\mu_S^2$, $\lambda_S$, $\lambda_{HS}$ の3つで、$\mu_S^2$ は次節で物理的な質量 $m_S$ に置き換える。自己結合 $\lambda_S$ は $S$ を4個含む過程にしか現れず、ツリーレベルでは残存量にも実験にも効かない（真空の安定性には $\lambda_S>0$ が必要）。したがって、現象論のパラメータは
+\begin{equation}
+(m_S,\ \lambda_{HS})
+\end{equation}
+の2つである。以下 $\lambda\equiv\lambda_{HS}$ と略記する。
+\begin{note}
+結合定数の規格化は文献によって異なる。$\frac{\lambda_{HS}}{2}S^2H^\dagger H$（本書、\cite{cline2013,athron2017}）のほか、$\lambda_{HS}S^2H^\dagger H$ や $\frac{\lambda_{hs}}{2}S^2|H|^2$ など。数値を比べるときは注意すること。
+\end{note}
+
+%================================================
+\section{電弱対称性の破れ ―― 相互作用 $S^2H^\dagger H$ から $SSh$、$SShh$ 頂点を導く}\label{sec:ch07:s2}
+%================================================
+
+\subsection{ユニタリーゲージでの展開}
+電弱対称性が破れた後、ユニタリーゲージでヒッグス二重項は
+\begin{equation}
+H=\frac{1}{\sqrt2}\begin{pmatrix}0\\ v+h\end{pmatrix},\qquad
+H^\dagger H=\frac12(v+h)^2=\frac{v^2}{2}+vh+\frac12h^2
+\label{eq:ch07:HH}
+\end{equation}
+と書ける。これを \eqref{eq:ch07:L} の相互作用項に代入すると
+\begin{equation}
+-\frac{\lambda}{2}S^2H^\dagger H
+=\underbrace{-\frac{\lambda v^2}{4}S^2}_{\text{質量への寄与}}
+\ \underbrace{-\ \frac{\lambda v}{2}\,S^2h}_{SSh}
+\ \underbrace{-\ \frac{\lambda}{4}\,S^2h^2}_{SShh}
+\label{eq:ch07:expand}
+\end{equation}
+となる。
+
+\subsection{質量}
+第1項は $-\frac12\mu_S^2S^2$ と合わさって、$S$ の物理的な質量
+\begin{equation}
+m_S^2=\mu_S^2+\frac{\lambda v^2}{2}
+\label{eq:ch07:mS}
+\end{equation}
+を与える。以下では $\mu_S^2$ の代わりに $m_S$ をパラメータとする。仮定(H2) の $\langle S\rangle=0$ は、$S$ のポテンシャルが原点で極小になること、すなわち $m_S^2>0$ で保証される。
+\begin{note}
+$\lambda>0$ で $m_S$ が小さいときは、$\mu_S^2<0$ として $\lambda v^2/2$ と打ち消し合わせる必要がある（例：$\lambda=0.3$, $m_S=10\,\GeV$ なら $\lambda v^2/2=(95\,\GeV)^2$）。これはパラメータの微調整だが、模型として矛盾はない。
+\end{note}
+
+\subsection{頂点のファインマン則}
+ラグランジアンの項 $-c\,\phi_1^{n_1}\phi_2^{n_2}$ から得られる頂点は $-ic\,n_1!\,n_2!$ である（同じ場の外線の入れ替えの数）。\eqref{eq:ch07:expand} から
+\begin{equation}
+\boxed{\;SSh:\ -i\lambda v,\qquad SShh:\ -i\lambda\;}
+\label{eq:ch07:vertex}
+\end{equation}
+（$SSh$ は $\frac{\lambda v}{2}\times2!$、$SShh$ は $\frac{\lambda}{4}\times2!\times2!$）。あわせて使う標準模型の頂点は
+\begin{equation}
+hf\bar f:\ -i\frac{m_f}{v},\qquad
+hW^+_\mu W^-_\nu:\ i\frac{2m_W^2}{v}\,\eta_{\mu\nu},\qquad
+hZ_\mu Z_\nu:\ i\frac{2m_Z^2}{v}\,\eta_{\mu\nu},\qquad
+hhh:\ -i\frac{3m_h^2}{v}
+\label{eq:ch07:smvertex}
+\end{equation}
+である。どれも結合が質量に比例するのは、ヒッグス機構で質量を得たことの反映で、ヒッグスポータル模型の現象論の性質（重い粒子への対消滅が支配的、など）はすべてここから来る。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.8, transform shape]
+\begin{feynhand}
+  \vertex (a) at (-1.4, 1.0) {$S$};
+  \vertex (b) at (-1.4,-1.0) {$S$};
+  \vertex (c) at ( 1.5, 0) {$h$};
+  \vertex (v) at (0,0);
+  \propag [plain] (a) to (v); \propag [plain] (b) to (v);
+  \propag [sca] (v) to (c);
+\end{feynhand}
+\node at (0,-1.6) {$-i\lambda v$};
+\end{tikzpicture}
+\qquad\qquad
+\begin{tikzpicture}[scale=0.8, transform shape]
+\begin{feynhand}
+  \vertex (a) at (-1.4, 1.0) {$S$};
+  \vertex (b) at (-1.4,-1.0) {$S$};
+  \vertex (c) at ( 1.4, 1.0) {$h$};
+  \vertex (d) at ( 1.4,-1.0) {$h$};
+  \vertex (v) at (0,0);
+  \propag [plain] (a) to (v); \propag [plain] (b) to (v);
+  \propag [sca] (v) to (c); \propag [sca] (v) to (d);
+\end{feynhand}
+\node at (0,-1.6) {$-i\lambda$};
+\end{tikzpicture}
+\caption{ヒッグスポータル模型の頂点 \eqref{eq:ch07:vertex}。実線が $S$、破線が $h$。}
+\label{fig:ch07:vertex}
+\end{figure}
+
+%================================================
+\section{対消滅断面積の計算 ―― $SS\to h^\ast\to f\bar f$ を振幅から求める}\label{sec:ch07:s3}
+%================================================
+
+\subsection{振幅}
+$m_S<m_W$ では、$S$ の対消滅は仮想的なヒッグス $h^\ast$ を介したフェルミオン対への過程が主である（図\ref{fig:ch07:ann}）。運動量を $S(p_1)S(p_2)\to f(k_1)\bar f(k_2)$、$s\equiv-(p_1+p_2)^2>0$（計量 $(-,+,+,+)$）とする。\eqref{eq:ch07:vertex}\eqref{eq:ch07:smvertex} とヒッグスのプロパゲーター $-i/(p^2+m_h^2-im_h\Gamma_h)=i/(s-m_h^2+im_h\Gamma_h)$ から
+\begin{equation}
+i\mathcal M=(-i\lambda v)\,\frac{i}{s-m_h^2+im_h\Gamma_h}\,\Bigl(-i\frac{m_f}{v}\Bigr)\,\bar u(k_1)v(k_2),
+\qquad
+\mathcal M=-\frac{\lambda\,m_f}{s-m_h^2+im_h\Gamma_h}\,\bar u(k_1)v(k_2)
+\label{eq:ch07:amp}
+\end{equation}
+（全体の符号・位相は断面積に効かない）。$v$ が打ち消し合い、振幅は $\lambda m_f$ に比例する。共鳴の近く $s\simeq m_h^2$ では、ヒッグスの崩壊幅 $\Gamma_h$ を入れたブライト・ウィグナー形が必要になる。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.85, transform shape]
+\begin{feynhand}
+  \vertex (a) at (-2.2, 1.1) {$S$};
+  \vertex (b) at (-2.2,-1.1) {$S$};
+  \vertex (c) at ( 2.2, 1.1) {$f$};
+  \vertex (d) at ( 2.2,-1.1) {$\bar f$};
+  \vertex (v1) at (-0.8,0); \vertex (v2) at (0.8,0);
+  \propag [plain] (a) to (v1); \propag [plain] (b) to (v1);
+  \propag [sca] (v1) to [edge label=$h^\ast$] (v2);
+  \propag [fer] (d) to (v2); \propag [fer] (v2) to (c);
+\end{feynhand}
+\node at (0,-1.8) {(a) $SS\to f\bar f$, $W^+W^-$, $ZZ$};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[scale=0.85, transform shape]
+\begin{feynhand}
+  \vertex (a) at (-1.6, 1.1) {$S$};
+  \vertex (b) at (-1.6,-1.1) {$S$};
+  \vertex (c) at ( 1.6, 1.1) {$h$};
+  \vertex (d) at ( 1.6,-1.1) {$h$};
+  \vertex (v) at (0,0);
+  \propag [plain] (a) to (v); \propag [plain] (b) to (v);
+  \propag [sca] (v) to (c); \propag [sca] (v) to (d);
+\end{feynhand}
+\node at (0,-1.8) {(b) $SS\to hh$（接触項）};
+\end{tikzpicture}
+\caption{ヒッグスポータル模型の対消滅。(a) の終状態は質量の大きい粒子ほど結合が強い。(b) には他に $h^\ast\to hh$ の $s$ チャンネルと、$S$ を交換する $t$・$u$ チャンネルがある。}
+\label{fig:ch07:ann}
+\end{figure}
+
+\subsection{スピン和と断面積}
+フェルミオンのスピンについて和をとると
+\begin{equation}
+\sum_{\mathrm{spins}}|\bar u(k_1)v(k_2)|^2=2\,(s-4m_f^2)=2s\beta_f^2,
+\qquad\beta_f\equiv\sqrt{1-\frac{4m_f^2}{s}}
+\end{equation}
+（ディラック行列のトレースから得られ、計量の符号の規約によらない。$\beta_f$ は重心系でのフェルミオンの速さ）。色の数 $N_c$（クォークで3、レプトンで1）をかけて
+\begin{equation}
+\sum|\mathcal M|^2=\frac{2N_c\lambda^2m_f^2\,s\,\beta_f^2}{(s-m_h^2)^2+m_h^2\Gamma_h^2}.
+\end{equation}
+重心系での2体の断面積の公式 $\sigma v_{\mathrm{rel}}=\frac{1}{s}\int\sum|\mathcal M|^2\diff\Phi_2$、$\int\diff\Phi_2=\beta_f/(8\pi)$（$\mathcal M$ が角度によらないとき）を使うと
+\begin{equation}
+\boxed{\;
+\sigma v_{\mathrm{rel}}(SS\to f\bar f)=\frac{N_c\lambda^2m_f^2}{4\pi}\,\frac{\beta_f^3}{(s-m_h^2)^2+m_h^2\Gamma_h^2}\;}
+\label{eq:ch07:svff}
+\end{equation}
+を得る。$v_{\mathrm{rel}}$ は重心系での2つの $S$ の相対速度で、\S\ref{sec:ch03:s2}のメラー速度の重心系での値である。
+\begin{note}
+重心系で $E_1=E_2=\sqrt s/2$ なので、流束因子は $4E_1E_2v_{\mathrm{rel}}=s\,v_{\mathrm{rel}}$。始状態はスカラーなのでスピン平均はない。終状態は区別できる粒子（$f\ne\bar f$）なので対称因子もない。$\int\diff\Phi_2=|\vec k|/(4\pi\sqrt s)=\beta_f/(8\pi)$。
+\end{note}
+
+\subsection{$s$ 波であること}
+非相対論的な極限 $s\to4m_S^2$ で \eqref{eq:ch07:svff} は
+\begin{equation}
+\sigma v_{\mathrm{rel}}\to\frac{N_c\lambda^2m_f^2}{4\pi}\,\frac{(1-m_f^2/m_S^2)^{3/2}}{(4m_S^2-m_h^2)^2+m_h^2\Gamma_h^2}
+\label{eq:ch07:svff-nr}
+\end{equation}
+という\textbf{ゼロでない定数}になる。つまりヒッグスポータルの対消滅は $s$ 波（\eqref{eq:ch03:sv-thermal} で $a\ne0$）である。2つの同種のスカラーは軌道角運動量 $L=0$ の状態をつくれ、それがスピン0・CP 偶のヒッグスと結合できるからである。$\beta_f^3$ は終状態のフェルミオン対が ${}^3P_0$ 状態に出ることによるしきい値の抑制で、始状態の速度の抑制ではない。
+\begin{note}
+\textbf{概算}：$m_S=40\,\GeV$ では主な終状態は $b\bar b$。$m_b$ には $\sqrt s\sim100\,\GeV$ でのランニング質量 $\simeq2.9\,\GeV$ を使い、$\Gamma_h$ は無視すると、\eqref{eq:ch07:svff-nr} は $3\times2.9^2\lambda^2/[4\pi(6400-15650)^2]=2.3\times10^{-8}\lambda^2\,\GeV^{-2}$。$1.7\times10^{-9}\,\GeV^{-2}$ を与えるのは $\lambda\simeq0.27$。$c\bar c$, $\tau^+\tau^-$, $gg$ と熱平均を入れた数値計算（\S\ref{sec:ch07:s4}）では $0.22$。
+\end{note}
+
+\subsection{すべての終状態をまとめる：仮想ヒッグスの崩壊幅}
+\eqref{eq:ch07:svff} を、質量 $\sqrt s$ の仮想ヒッグスが $f\bar f$ に崩壊する幅
+\begin{equation}
+\Gamma(h^\ast\to f\bar f)=\frac{N_cm_f^2\sqrt s}{8\pi v^2}\,\beta_f^3
+\end{equation}
+で書き直すと、$\sigma v_{\mathrm{rel}}=2\lambda^2v^2\,\Gamma(h^\ast\to f\bar f)/[\sqrt s\,((s-m_h^2)^2+m_h^2\Gamma_h^2)]$ となる。この関係は終状態によらない。$SS\to h^\ast\to X$ の振幅は「$SSh$ 頂点 $\times$ プロパゲーター $\times$ $h^\ast\to X$ の振幅」に分かれ、$X$ の位相空間の積分はそのまま $h^\ast\to X$ の崩壊幅になるからである。したがって $h$ を介する全ての終状態について
+\begin{equation}
+\boxed{\;
+\sigma v_{\mathrm{rel}}(SS\to h^\ast\to X)=\frac{2\lambda^2v^2}{\sqrt s}\,\frac{\Gamma_h^{\mathrm{SM}}(\sqrt s)}{(s-m_h^2)^2+m_h^2\Gamma_h^2}\;}
+\label{eq:ch07:svtot}
+\end{equation}
+が成り立つ。$\Gamma_h^{\mathrm{SM}}(M)$ は「質量 $M$ の標準模型のヒッグスの全崩壊幅」で、ループ過程（$gg$, $\gamma\gamma$）や仮想状態を介する崩壊（$WW^\ast$）も含めて計算されている \cite{lhchxswg}。$SS\to hh$ だけは、図\ref{fig:ch07:ann}(b) の接触項などがあるので別に計算する。
+
+\subsection{重い $S$ の極限}
+$m_S\gg m_W,m_h$ では、$\Gamma_h^{\mathrm{SM}}(M)$ は $W^+W^-$ と $ZZ$ への崩壊
+\begin{equation}
+\Gamma(h^\ast\to W^+W^-)+\Gamma(h^\ast\to ZZ)\simeq\frac{M^3}{16\pi v^2}+\frac{M^3}{32\pi v^2}=\frac{3M^3}{32\pi v^2}
+\end{equation}
+が支配的になる。\eqref{eq:ch07:svtot} に $\sqrt s=2m_S$ を代入し、$hh$（接触項が支配的）を加えると
+\begin{equation}
+\sigma v(W^+W^-+ZZ)\simeq\frac{3\lambda^2}{64\pi m_S^2},\qquad
+\sigma v(hh)\simeq\frac{\lambda^2}{64\pi m_S^2},\qquad
+\boxed{\;\sigma v_{\mathrm{tot}}\simeq\frac{\lambda^2}{16\pi m_S^2}\;}
+\label{eq:ch07:svheavy}
+\end{equation}
+となる（$t\bar t$ は $m_t^2/m_S^2$ で抑制される）。比 $3:1$ は\textbf{ゴールドストーンボソン等価定理}で理解できる。高エネルギーでは縦波の $W^\pm$, $Z$ は二重項 $H$ の3つのゴールドストーンボソンと同じにふるまい、$H$ の4つの実成分 $(h,G^0,G^\pm)$ がそれぞれ接触項 $-\frac{\lambda}{4}S^2\phi_i^2$ で $\lambda^2/(64\pi m_S^2)$ ずつ寄与する。
+\begin{note}
+$hh$：$\sigma v=\frac{1}{2}\cdot\frac{1}{s}\cdot\lambda^2\cdot\frac{1}{8\pi}=\frac{\lambda^2}{64\pi m_S^2}$（$\frac12$ は終状態の同種粒子の因子、$s=4m_S^2$）。$VV$：\eqref{eq:ch07:svtot} で $(s-m_h^2)^2\simeq s^2=16m_S^4$ として $\frac{2\lambda^2v^2}{2m_S}\cdot\frac{3(2m_S)^3}{32\pi v^2}\cdot\frac{1}{16m_S^4}=\frac{3\lambda^2}{64\pi m_S^2}$。
+\end{note}
+
+%================================================
+\section{模型が予言する残存量 ―― 質量ごとに開く終状態を調べ、第6章の計算につなぐ}\label{sec:ch07:s4}
+%================================================
+
+\subsection{質量ごとの終状態}
+\eqref{eq:ch07:svtot} によれば、$S$ の対消滅は「質量 $2m_S$ のヒッグスの崩壊」と同じ終状態に向かう。$m_S$ を上げていくと、次のように開く終状態が変わる。
+\begin{center}
+\begin{tabular}{lll}
+\hline
+質量の範囲 & 主な終状態 & 特徴\\
+\hline
+$m_b<m_S\lesssim50\,\GeV$ & $b\bar b$（$c\bar c$, $\tau^+\tau^-$, $gg$） & $m_f^2$ に比例して小さく、大きな $\lambda$ が必要\\
+$m_S\simeq m_h/2=62.5\,\GeV$ & $b\bar b$, $WW^\ast$ & ヒッグス共鳴で $\sigma v$ が急増\\
+$m_S\gtrsim m_W$ & $W^+W^-$, $ZZ$ & ゲージボソンのしきい値で $\sigma v$ が増える\\
+$m_S>m_h$ & $hh$ も開く & \\
+$m_S>m_t$ & $t\bar t$ も開く & $m_S\gg m_t$ では \eqref{eq:ch07:svheavy}\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{第\ref{ch:ch06}章の計算とのつなぎ方}
+$\sigma v_{\mathrm{rel}}(s)$ が求まれば、残存量の計算は第\ref{ch:ch06}章そのものである。手順は次のとおり。
+\begin{enumerate}
+  \item $\sigma v_{\mathrm{rel}}(s)$ を \eqref{eq:ch03:gondolo} で熱平均して $\langle\sigma v\rangle(x)$ を求める。共鳴やしきい値の近くでは、非相対論的な展開 \eqref{eq:ch03:sv-thermal} は使えない。
+  \item 凍結後の対消滅まで含めた有効断面積 \eqref{eq:ch06:sv-eff}
+  \begin{equation}
+  \langle\sigma v\rangle_{\mathrm{eff}}=x_f\int_{x_f}^\infty\frac{\langle\sigma v\rangle(x)}{x^2}\,\diff x
+  \end{equation}
+  を計算する（$x_f\simeq21$）。
+  \item \eqref{eq:ch06:Omega} で $\langle\sigma v\rangle\to\langle\sigma v\rangle_{\mathrm{eff}}$ とし、$\Om_Sh^2=0.12$、すなわち $\langle\sigma v\rangle_{\mathrm{eff}}=1.7\times10^{-9}\,\GeV^{-2}$ となる $\lambda$ を求める。$\langle\sigma v\rangle\propto\lambda^2$ なので
+  \begin{equation}
+  \lambda_{\mathrm{relic}}(m_S)=\left(\frac{1.7\times10^{-9}\,\GeV^{-2}}{\langle\sigma v\rangle_{\mathrm{eff}}|_{\lambda=1}}\right)^{1/2}.
+  \label{eq:ch07:lamrelic}
+  \end{equation}
+\end{enumerate}
+$S$ は実スカラーなので $g_S=1$ で、粒子と反粒子の区別はない（\eqref{eq:ch06:Omega} はそのまま使える）。
+\begin{note}
+数値計算では、$\Gamma_h^{\mathrm{SM}}(M)$ に $M\le200\,\GeV$ で文献 \cite{lhchxswg} の表の値を、それ以上で $WW$, $ZZ$, $t\bar t$ の解析式を使い、\eqref{eq:ch07:svtot} に $SS\to hh$ を加えた。$x_f=21$ に固定したので、$\langle\sigma v\rangle$ にして1割程度、$\lambda$ にして5\%程度の不定性がある。$\gs$ の温度変化、QCD の高次補正は入れていない。精密な計算は \cite{cline2013,athron2017} を参照。
+\end{note}
+
+\subsection{結果}
+\begin{table}[H]
+\centering
+\caption{$\Om_Sh^2=0.12$ を与える結合 $\lambda_{\mathrm{relic}}$（\eqref{eq:ch07:lamrelic} の数値計算）}
+\label{tab:ch07:relic}
+\begin{tabular}{rcl}
+\hline
+$m_S$ [GeV] & $\lambda_{\mathrm{relic}}$ & 主な終状態・コメント\\
+\hline
+$10$ & $0.37$ & $b\bar b$, $c\bar c$, $\tau\tau$\\
+$40$ & $0.22$ & $b\bar b$\\
+$50$ & $0.041$ & 共鳴の裾\\
+$56$ & $2.7\times10^{-3}$ & 共鳴\\
+$60$ & $5.3\times10^{-4}$ & 共鳴\\
+$62.3$ & $1.9\times10^{-4}$ & 共鳴（最小値）\\
+$64$ & $0.022$ & 共鳴の上側\\
+$72$ & $0.073$ & $WW^\ast$\\
+$100$ & $0.036$ & $W^+W^-$, $ZZ$\\
+$300$ & $0.084$ & $WW$, $ZZ$, $hh$, $t\bar t$\\
+$1000$ & $0.30$ & \eqref{eq:ch07:svheavy}\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm, height=7.2cm,
+  xmode=log, ymode=log,
+  xmin=10, xmax=5000, ymin=1e-4, ymax=3,
+  xlabel={$m_S$ [GeV]}, ylabel={$\lambda_{\mathrm{relic}}$},
+  grid=major, grid style={gray!20},
+  tick label style={font=\small},
+]
+\addplot[thick, black, smooth] coordinates {
+(10,0.3727) (20,0.3422) (30,0.2913) (40,0.2199) (45,0.1708) (50,0.0408) (52,0.0159) (54,6.537e-3) (56,2.721e-3) (57,1.822e-3) (58,1.193e-3) (59,8.001e-4) (60,5.294e-4) (61,3.505e-4) (61.5,2.811e-4) (62,2.204e-4) (62.3,1.854e-4) (62.45,1.738e-4) (62.52,1.766e-4)};
+\addplot[thick, black, smooth] coordinates {
+(62.58,1.984e-3) (62.8,6.454e-3) (63,9.44e-3) (63.5,1.584e-2) (64,2.156e-2) (65,3.178e-2) (66,4.067e-2) (67,4.868e-2) (69,6.219e-2) (70,6.718e-2) (72,7.313e-2) (75,7.108e-2) (78,5.468e-2) (80,4.316e-2) (82,3.593e-2) (85,3.417e-2) (90,3.404e-2) (100,3.567e-2) (110,3.97e-2) (125,4.152e-2) (150,4.424e-2) (200,5.676e-2) (300,8.438e-2) (500,0.1462) (1000,0.3006) (2000,0.6062) (5000,1.519)};
+\addplot[thin, black, densely dotted] coordinates {(62.52,1.766e-4) (62.58,1.984e-3)};
+\addplot[dashed, blue!70!black, domain=300:5000, samples=2] {2.92e-4*x};
+\node[blue!70!black, font=\small, anchor=north west] at (axis cs:330,0.06) {$\sqrt{16\pi\cdot1.7\times10^{-9}}\,m_S$};
+\pgfplotsinvokeforeach{62.55,80.4,125.1,172.5}{\draw[gray, densely dashed] (axis cs:#1,1e-4) -- (axis cs:#1,3);}
+\node[gray!30!black, font=\footnotesize, anchor=east] at (axis cs:62.55,1.4) {$m_h/2$};
+\node[gray!30!black, font=\footnotesize, anchor=west] at (axis cs:80.4,0.5) {$m_W$};
+\node[gray!30!black, font=\footnotesize, anchor=west] at (axis cs:125.1,1.4) {$m_h$};
+\node[gray!30!black, font=\footnotesize, anchor=west] at (axis cs:172.5,0.5) {$m_t$};
+\node[font=\small, anchor=west] at (axis cs:12,0.15) {$b\bar b$};
+\node[font=\small, anchor=east] at (axis cs:55,2e-4) {共鳴};
+\end{axis}
+\end{tikzpicture}
+\caption{$\Om_Sh^2=0.12$ を与える結合 $\lambda_{\mathrm{relic}}(m_S)$。青の破線は重い極限 \eqref{eq:ch07:svheavy}。$m_h/2$ での飛びは、共鳴に届く熱運動の向きが逆になるためである（本文）。}
+\label{fig:ch07:relic}
+\end{figure}
+
+図\ref{fig:ch07:relic}から次のことが読み取れる。
+\begin{itemize}
+  \item \textbf{軽い領域}（$m_S\lesssim45\,\GeV$）：終状態のフェルミオンの湯川結合が小さいので、$\lambda\sim0.2$--$0.4$ と大きな結合が必要。
+  \item \textbf{ヒッグス共鳴}（$m_S\simeq55$--$62.5\,\GeV$）：$\sigma v$ はブライト・ウィグナー因子で桁違いに大きくなり、$\lambda\sim10^{-4}$--$10^{-3}$ で足りる。
+  \item \textbf{$W$ のしきい値}（$m_S\simeq70$--$85\,\GeV$）：$WW^\ast$, $WW$ が開いて $\lambda$ が下がる。
+  \item \textbf{重い領域}：\eqref{eq:ch07:svheavy} より
+  \begin{equation}
+  \lambda_{\mathrm{relic}}\simeq\sqrt{16\pi\times1.7\times10^{-9}\,\GeV^{-2}}\;m_S\simeq0.29\left(\frac{m_S}{\TeV}\right)
+  \label{eq:ch07:lamheavy}
+  \end{equation}
+  （数値計算では熱平均の効果で $0.30$）。$\lambda\lesssim4\pi$ 程度の摂動論の範囲に収まるには $m_S\lesssim$ 数十 TeV でなければならない。
+\end{itemize}
+
+\subsection{共鳴での熱平均}
+共鳴付近では、熱平均 \eqref{eq:ch03:gondolo} が本質的になる。ヒッグスの幅は $\Gamma_h=4\,\MeV$ と非常に狭く、凍結時の運動エネルギー $T_f\simeq m_S/21\simeq3\,\GeV$ よりずっと小さい。したがって、ブライト・ウィグナー因子は $\pi\delta(s-m_h^2)/(m_h\Gamma_h)$ と近似でき、熱平均は「重心系のエネルギーがちょうど $m_h$ になる対の割合」を数えることになる。
+
+\paragraph{$2m_S<m_h$ の場合。}共鳴に届くには、2つの $S$ の運動エネルギーの和が $E_{\mathrm{kin}}=m_h-2m_S$ でなければならない。その割合はボルツマン因子に比例し
+\begin{equation}
+\langle\sigma v\rangle\propto x^{3/2}\,\ee^{-x\delta},\qquad\delta\equiv\frac{m_h-2m_S}{m_S}
+\label{eq:ch07:res}
+\end{equation}
+となる（$x^{3/2}$ は運動エネルギー分布の規格化から来る）。これは $x=3/(2\delta)$ で最大になる。たとえば $m_S=62\,\GeV$ なら $\delta=0.018$ で、最大は $x\simeq85$、つまり\textbf{凍結（$x_f\simeq21$）よりずっと後}である。第\ref{ch:ch06}章の \S\ref{sec:ch06:s5}で見た「凍結後も続く対消滅」がここでは主役になり、$Y(x_f)$ からの見積もりは全く使えない。\eqref{eq:ch06:sv-eff} の積分が不可欠になる典型例である。
+
+\paragraph{$2m_S>m_h$ の場合。}運動エネルギーがあると $\sqrt s$ は $2m_S$ より大きくなり、共鳴から遠ざかる一方である。したがって、$m_S$ が $m_h/2$ を超えた瞬間に熱平均した断面積は急に小さくなり、$\lambda_{\mathrm{relic}}$ は1桁以上跳ね上がる（図\ref{fig:ch07:relic}）。
+
+\begin{note}
+\eqref{eq:ch07:res}：\eqref{eq:ch03:gondolo} で $s=4m_S^2(1+\epsilon)^2$ と置くと $\sqrt s/T=2x(1+\epsilon)$。$K_1$ の漸近形と $K_2(x)^2$ の漸近形から $\langle\sigma v\rangle\propto x^{3/2}\int\sigma v\,\sqrt{\epsilon}\,\ee^{-2x\epsilon}\diff\epsilon$。$\sigma v$ が $\epsilon_R=\delta/2$ に鋭いピークをもつと、積分は $\sqrt{\epsilon_R}\,\ee^{-x\delta}$ に比例する。
+\end{note}
+\begin{note}
+\textbf{運動学的脱結合}：共鳴領域では $\lambda\sim10^{-4}$ と小さいので、$S$ を熱平衡に保つ散乱 $Sf\to Sf$ も弱く、$S$ が凍結より前に運動学的平衡から外れることがある。すると $S$ の温度は標準模型の温度より速く下がり、共鳴に届く割合が変わる。これを取り入れると、$m_S\simeq56$--$62\,\GeV$ で必要な $\lambda$ が最大で数倍変わりうる \cite{binder2017}。仮定(H4) はこの効果を無視している。
+\end{note}
+
+%================================================
+\section{直接検出 ―― 同じヒッグスポータル結合から $S$ と核子の弾性散乱を求める}\label{sec:ch07:s5}
+%================================================
+
+銀河のダークマターは地球の位置で $\rho_\odot\simeq0.3\,\GeV/\mathrm{cm^3}$（\eqref{eq:ch05:rholocal}）、速さ $v\sim10^{-3}$ で飛んでいる。直接検出実験は、$S$ が検出器中の原子核に当たって反跳させる事象を探す。図\ref{fig:ch07:dd}のように、散乱を起こすのは残存量を決めたのと同じ $SSh$ 頂点である。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.85, transform shape]
+\begin{feynhand}
+  \vertex (a) at (-1.8, 1.2) {$S$};
+  \vertex (c) at ( 1.8, 1.2) {$S$};
+  \vertex (b) at (-1.8,-1.2) {$q,\,g$};
+  \vertex (d) at ( 1.8,-1.2) {$q,\,g$};
+  \vertex (v1) at (0,0.7); \vertex (v2) at (0,-0.7);
+  \propag [plain] (a) to (v1); \propag [plain] (v1) to (c);
+  \propag [fer] (b) to (v2); \propag [fer] (v2) to (d);
+  \propag [sca] (v1) to [edge label=$h$] (v2);
+\end{feynhand}
+\end{tikzpicture}
+\caption{直接検出：$t$ チャンネルのヒッグス交換による $S$ と核子（中のクォーク・グルーオン）の弾性散乱。運動量移行 $|t|\lesssim(100\,\MeV)^2\ll m_h^2$。}
+\label{fig:ch07:dd}
+\end{figure}
+
+\subsection{有効相互作用}
+運動量移行は $|t|\sim(\mu v)^2\lesssim(100\,\MeV)^2$ で $m_h^2$ よりはるかに小さいので、ヒッグスのプロパゲーターを $1/m_h^2$ に置き換えてよい。$h$ を消去すると、$S$ とクォークの有効相互作用
+\begin{equation}
+\mathcal L_{\mathrm{eff}}=\frac{\lambda}{2m_h^2}\,S^2\sum_qm_q\bar qq
+\label{eq:ch07:Leff}
+\end{equation}
+を得る。核子 $N=p,n$ の中での行列要素を
+\begin{equation}
+\langle N|\sum_qm_q\bar qq|N\rangle=f_N\,m_N\,\bar u_Nu_N,\qquad f_N\simeq0.30
+\label{eq:ch07:fN}
+\end{equation}
+と書く。$f_N$ には軽いクォーク（$u,d,s$）の寄与と、重いクォーク（$c,b,t$）がグルーオンのループを通して与える寄与 $\frac29f_{TG}$ が入る。核子の質量の大部分はグルーオン場のエネルギーなので、$f_N$ は核子の質量のうちヒッグスと結合する割合と読める。陽子と中性子でほぼ等しい（$f_p\simeq f_n$）。
+\begin{note}
+\eqref{eq:ch07:Leff}：$h$ に結合する部分を $\mathcal L\supset-hJ-\frac12m_h^2h^2$, $J=\frac{\lambda v}{2}S^2+\sum_q\frac{m_q}{v}\bar qq$ と書くと、$h=-J/m_h^2$ を代入して $\mathcal L_{\mathrm{eff}}=J^2/(2m_h^2)$。その $S^2\bar qq$ の交差項が \eqref{eq:ch07:Leff}。$f_N=\sum_{q=u,d,s}f_{Tq}+\frac29f_{TG}$, $f_{TG}=1-\sum_{q=u,d,s}f_{Tq}$。格子 QCD などによる $f_{Tq}$ の値の不定性で、$f_N$ には $0.26$--$0.35$ 程度の幅がある。
+\end{note}
+
+\subsection{スピンによらない散乱断面積}
+\eqref{eq:ch07:Leff}\eqref{eq:ch07:fN} から $SN\to SN$ の振幅は $\mathcal M=(\lambda f_Nm_N/m_h^2)\,\bar u_Nu_N$（$S^2$ から因子2）。非相対論的極限で核子のスピンについて平均すると $\overline{|\mathcal M|^2}=4\lambda^2f_N^2m_N^4/m_h^4$。重心系の弾性散乱の公式 $\sigma=\overline{|\mathcal M|^2}/(16\pi(m_S+m_N)^2)$ から
+\begin{equation}
+\boxed{\;
+\sigma_{\mathrm{SI}}=\frac{\lambda^2f_N^2}{4\pi}\,\frac{\mu_N^2m_N^2}{m_h^4m_S^2},
+\qquad\mu_N=\frac{m_Sm_N}{m_S+m_N}\;}
+\label{eq:ch07:sigSI}
+\end{equation}
+を得る。散乱は核子のスピンによらない（spin-independent, SI）。数値では
+\begin{equation}
+\sigma_{\mathrm{SI}}\simeq8.7\times10^{-43}\,\mathrm{cm^2}\;\lambda^2\left(\frac{100\,\GeV}{m_S}\right)^2
+\qquad(m_S\gg m_N)
+\label{eq:ch07:sigSInum}
+\end{equation}
+である。
+
+\subsection{残存量の条件と組み合わせる}
+\paragraph{例：$m_S=100\,\GeV$。}表\ref{tab:ch07:relic}の $\lambda_{\mathrm{relic}}=0.036$ を代入すると $\sigma_{\mathrm{SI}}\simeq1.1\times10^{-45}\,\mathrm{cm^2}$。キセノンを使った最新の実験（LZ）の上限は、この質量で $\sim3\times10^{-48}\,\mathrm{cm^2}$ 程度で \cite{lz2024}、予言は約400倍大きい。この点は排除される。
+
+\paragraph{事象数の見積もり。}スピンによらない相互作用は原子核の中の全核子に同じ位相で効くので、原子核との断面積は $\sigma_A=\sigma_{\mathrm{SI}}A^2\mu_A^2/\mu_N^2$ と $A^2$ 倍以上に増える（コヒーレントな散乱）。キセノン（$A=131$）では $\sigma_A\simeq6\times10^{-38}\,\mathrm{cm^2}$。数密度 $n_S=\rho_\odot/m_S=3\times10^{-3}\,\mathrm{cm^{-3}}$、速さ $v=230\,\mathrm{km/s}$ として、原子核1個あたりの散乱率は $n_S\sigma_Av\simeq5\times10^{-33}\,\mathrm{s^{-1}}$。1トンのキセノン（$4.6\times10^{27}$ 個）で1年あたり $\sim700$ 事象になる。原子核の形状因子と検出のしきい値で数分の1に減るが、それでも数百事象である。LZ はトン・年の露出で信号を見ていないので、この点は大きく排除される。
+
+\paragraph{重い領域。}\eqref{eq:ch07:lamheavy} で $\lambda\propto m_S$ なので、\eqref{eq:ch07:sigSInum} の $\lambda^2/m_S^2$ は一定になり
+\begin{equation}
+\sigma_{\mathrm{SI}}(\lambda_{\mathrm{relic}})\simeq8\times10^{-46}\,\mathrm{cm^2}\qquad(m_S\gtrsim300\,\GeV)
+\label{eq:ch07:sigSIheavy}
+\end{equation}
+と\textbf{質量によらない}。一方、実験の上限は数密度 $\rho_\odot/m_S$ が減る分だけ $m_S$ に比例して弱くなる。両者が交わる質量より重い $S$ だけが直接検出の制限を逃れる（\S\ref{sec:ch07:s8}）。
+
+\paragraph{共鳴領域。}$\lambda$ が $10^{-4}$--$10^{-3}$ と小さいので、$\sigma_{\mathrm{SI}}\sim10^{-49}$--$10^{-48}\,\mathrm{cm^2}$ となり、現在の上限と同程度かそれ以下になる。
+
+%================================================
+\section{間接検出 ―― 凍結時と現在の銀河で速度が異なると、対消滅率はどう変わるか}\label{sec:ch07:s6}
+%================================================
+
+\subsection{信号の大きさ}
+銀河の中で $S$ が対消滅すると、終状態の $b\bar b$ や $W^+W^-$ がハドロン化・崩壊してガンマ線や反粒子を出す。方向 $\Delta\Omega$ から来るガンマ線の流束は
+\begin{equation}
+\frac{\diff\Phi_\gamma}{\diff E}=\frac{1}{4\pi}\,\frac{\langle\sigma v\rangle_0}{2m_S^2}\,\frac{\diff N_\gamma}{\diff E}\;J,\qquad
+J=\int_{\Delta\Omega}\diff\Omega\int_{\mathrm{l.o.s.}}\rho_S^2\,\diff l
+\label{eq:ch07:flux}
+\end{equation}
+である（$\frac12$ は同種粒子の対の数え方、$\diff N_\gamma/\diff E$ は1回の対消滅あたりのガンマ線のスペクトル、$J$ は視線方向の密度の2乗の積分）。粒子の物理は $\langle\sigma v\rangle_0/m_S^2$ に、天文学は $J$ に分かれる。$\langle\sigma v\rangle_0$ は\textbf{現在の銀河での}熱平均断面積で、凍結時の値とは限らない。
+
+\subsection{凍結時と現在の速度}
+凍結時は $x_f\simeq21$ で、相対速度の典型値は $v_{\mathrm{rel}}\sim\sqrt{6/x_f}\simeq0.5$。現在の銀河では $v\sim10^{-3}$ で、温度に換算すると $x\sim10^6$--$10^7$ にあたる。
+\begin{itemize}
+  \item ヒッグスポータルの対消滅は $s$ 波（\S\ref{sec:ch07:s3}）なので、共鳴やしきい値から離れていれば $\langle\sigma v\rangle_0$ は凍結時とほぼ同じ（相対論的補正で1割程度の差）。\S\ref{sec:ch06:s7}で述べた一般論のとおりである。
+  \item ところが\textbf{共鳴の近くでは}、\S\ref{sec:ch07:s4}で見たように、熱運動が共鳴に届くかどうかが断面積を決めるので、速度の違いがそのまま桁違いの差になる。
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm, height=7.2cm,
+  xmode=log, ymode=log,
+  xmin=10, xmax=1e7, ymin=8e-4, ymax=40,
+  xlabel={$x=m_S/T$}, ylabel={$\langle\sigma v\rangle/(1.7\times10^{-9}\,\GeV^{-2})$},
+  grid=major, grid style={gray!20},
+  tick label style={font=\small},
+  legend style={font=\small, at={(0.98,0.62)}, anchor=east, fill=white, fill opacity=0.9, text opacity=1},
+  legend cell align=left,
+]
+\addplot[thick, black] coordinates {(10,0.8076) (15.85,0.8944) (25.12,0.9594) (39.81,1.004) (63.1,1.033) (100,1.051) (158.5,1.063) (251.2,1.071) (398.1,1.076) (631,1.079) (1000,1.081) (1e4,1.084) (1e5,1.084) (1e7,1.084)};
+\addlegendentry{$m_S=100\,\GeV$}
+\addplot[thick, red!75!black] coordinates {(10,0.2877) (15.85,0.4339) (25.12,0.6319) (39.81,0.8637) (63.1,1.111) (100,1.352) (158.5,1.568) (251.2,1.747) (398.1,1.884) (631,1.984) (1000,2.053) (1585,2.1) (2512,2.131) (3981,2.151) (6310,2.164) (1e4,2.173) (1e5,2.185) (1e7,2.187)};
+\addlegendentry{$m_S=64\,\GeV$}
+\addplot[thick, blue!75!black] coordinates {(10,0.1984) (15.85,0.35) (25.12,0.7325) (39.81,1.043) (63.1,1.599) (100,1.472) (158.5,1.232) (251.2,0.393) (398.1,0.05343) (631,0.003859) (1000,0.001801) (1585,0.001655) (2512,0.001581) (3981,0.001539) (6310,0.001514) (1e4,0.001498) (1e5,0.001475) (1e7,0.001473)};
+\addlegendentry{$m_S=62\,\GeV$}
+\addplot[thick, green!50!black, dashed] coordinates {(10,18.52) (15.85,10.63) (25.12,2.626) (39.81,0.1795) (63.1,0.003415) (100,0.001659) (158.5,0.001571) (251.2,0.001523) (398.1,0.001495) (631,0.001478) (1000,0.001468) (1e4,0.001452) (1e5,0.001451) (1e7,0.001451)};
+\addlegendentry{$m_S=56\,\GeV$}
+\draw[gray, densely dashed] (axis cs:21,8e-4) -- (axis cs:21,40);
+\node[gray!30!black, font=\small, anchor=south west] at (axis cs:21,1.1e-3) {$x_f$};
+\fill[orange!15, opacity=0.7] (axis cs:1e6,8e-4) rectangle (axis cs:1e7,40);
+\node[orange!50!black, font=\small, align=center, anchor=north] at (axis cs:3.2e6,30) {現在の\\銀河};
+\end{axis}
+\end{tikzpicture}
+\caption{熱平均断面積 $\langle\sigma v\rangle(x)$。各質量で $\lambda=\lambda_{\mathrm{relic}}$（表\ref{tab:ch07:relic}）とした。$x\sim10^6$--$10^7$ が現在の銀河のダークマターの速度 $v\sim10^{-3}$ に対応する。}
+\label{fig:ch07:svx}
+\end{figure}
+
+図\ref{fig:ch07:svx}は、\eqref{eq:ch03:gondolo} で計算した $\langle\sigma v\rangle(x)$ である。
+\begin{itemize}
+  \item \textbf{$m_S=100\,\GeV$}（共鳴から遠い）：凍結時から現在までほぼ一定。間接検出で期待される値は熱的断面積 $\simeq2\times10^{-26}\,\mathrm{cm^3/s}$ そのもの。
+  \item \textbf{$m_S=56$, $62\,\GeV$}（$2m_S<m_h$）：凍結の前後には熱運動が共鳴に届くので大きいが、共鳴に届く粒子がいなくなると（$56\,\GeV$ では $x\gtrsim50$、$62\,\GeV$ では $x\gtrsim500$）、$\langle\sigma v\rangle_0$ は凍結時の $10^{-3}$ 倍以下になる。$62\,\GeV$ では、\eqref{eq:ch07:res} のとおり $x\simeq85$ 付近に山がある。残存量は熱的断面積で決まったのに、現在の銀河ではほとんど対消滅しない。
+  \item \textbf{$m_S=64\,\GeV$}（$2m_S>m_h$）：逆に、速度が落ちるほど $\sqrt s\to2m_S$ が共鳴に近づくので、$\langle\sigma v\rangle_0$ は凍結時の $4$ 倍になる。$m_S$ が $m_h/2$ に近いほど増強は大きい（$62.8\,\GeV$ で約20倍）。
+\end{itemize}
+
+\subsection{観測との比較}
+フェルミ衛星（Fermi-LAT）による矮小楕円体銀河からのガンマ線の観測は、$b\bar b$ への対消滅について、熱的断面積を $m_S\lesssim100\,\GeV$ で排除している \cite{fermi2015}。矮小楕円体銀河はダークマターが多く星やガスが少ないので、背景が小さく $J$ の見積もりが比較的確かだからである。これをヒッグスポータル模型に当てはめると
+\begin{itemize}
+  \item 共鳴の上側（$m_S\simeq62.6$--$70\,\GeV$）は、$\langle\sigma v\rangle_0$ が熱的断面積より大きいので排除される。
+  \item 共鳴の下側（$m_S\simeq55$--$62.5\,\GeV$）は、$\langle\sigma v\rangle_0$ が $10^{-3}$ 倍以下に下がるので、間接検出では見えない。
+\end{itemize}
+このように、残存量だけからは区別できない共鳴の上下を、間接検出は速度依存性によって区別する。
+
+%================================================
+\section{加速器探索 ―― $m_S<m_h/2$ におけるヒッグスの不可視崩壊}\label{sec:ch07:s7}
+%================================================
+
+$m_S<m_h/2$ なら、$SSh$ 頂点によってヒッグスが $S$ の対に崩壊できる（図\ref{fig:ch07:inv}）。$S$ は検出器と相互作用せずに通り抜けるので、これは\term{不可視崩壊}{invisible decay}として、運動量の不足（missing $E_T$）で探される。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.85, transform shape]
+\begin{feynhand}
+  \vertex (h) at (-1.8,0) {$h$};
+  \vertex (v) at (0,0);
+  \vertex (a) at (1.5, 1.0) {$S$};
+  \vertex (b) at (1.5,-1.0) {$S$};
+  \propag [sca] (h) to (v);
+  \propag [plain] (v) to (a); \propag [plain] (v) to (b);
+\end{feynhand}
+\node at (0,-1.5) {$-i\lambda v$};
+\end{tikzpicture}
+\caption{ヒッグスの不可視崩壊 $h\to SS$。}
+\label{fig:ch07:inv}
+\end{figure}
+
+\subsection{崩壊幅}
+振幅は $|\mathcal M|=\lambda v$ で一定。2体崩壊の公式に終状態の同種粒子の因子 $\frac12$ をかけて
+\begin{equation}
+\boxed{\;
+\Gamma(h\to SS)=\frac{\lambda^2v^2}{32\pi m_h}\,\beta_S,\qquad\beta_S=\sqrt{1-\frac{4m_S^2}{m_h^2}}\;}
+\label{eq:ch07:Ginv}
+\end{equation}
+数値では $\Gamma(h\to SS)\simeq4.8\,\GeV\times\lambda^2\beta_S$。標準模型の全幅 $\Gamma_h=4.1\,\MeV$ と比べると、$\lambda\sim0.03$ でもう同じ大きさになる。ヒッグスの幅が湯川結合 $m_b/v\sim0.02$ で決まる狭いものなので、わずかな新しい崩壊が大きく効くのである。
+
+\subsection{不可視崩壊比の上限}
+不可視崩壊比は
+\begin{equation}
+\mathrm{BR}_{\mathrm{inv}}=\frac{\Gamma(h\to SS)}{\Gamma_h+\Gamma(h\to SS)}.
+\end{equation}
+LHC の ATLAS 実験は、ベクトルボソン融合などでつくられたヒッグスの不可視崩壊の探索を組み合わせて $\mathrm{BR}_{\mathrm{inv}}<0.107$（95\% 信頼度）を得ている \cite{atlas-inv2023}。$\mathrm{BR}_{\mathrm{inv}}<0.107$ は $\Gamma(h\to SS)<0.12\,\Gamma_h=4.9\times10^{-4}\,\GeV$ と同じで、\eqref{eq:ch07:Ginv} から
+\begin{equation}
+\lambda<\frac{0.010}{\sqrt{\beta_S}}
+\label{eq:ch07:invbound}
+\end{equation}
+となる。
+
+\subsection{残存量の条件との比較}
+表\ref{tab:ch07:relic}で、$m_S\lesssim50\,\GeV$ の $\lambda_{\mathrm{relic}}=0.04$--$0.4$ は \eqref{eq:ch07:invbound} を大きく超える。したがって\textbf{共鳴より軽い $S$ は不可視崩壊だけで排除される}。共鳴領域（$m_S\gtrsim55\,\GeV$）では $\lambda_{\mathrm{relic}}\lesssim3\times10^{-3}$ なので、この制限は効かない。
+
+$m_S>m_h/2$ では $h\to SS$ は開かず、加速器で $S$ をつくるには仮想ヒッグスを介する $pp\to h^\ast\to SS$ を使うしかない。断面積は小さく、現在の LHC の感度は残存量の条件に届かない。
+
+%================================================
+\section{総合演習 ―― $(m_S,\lambda_{HS})$ 平面で、残存量・直接検出・不可視崩壊の条件を重ねる}\label{sec:ch07:s8}
+%================================================
+
+\subsection{3つの条件を重ねる}
+これまでの結果を $(m_S,\lambda)$ 平面に重ねたのが図\ref{fig:ch07:summary}である。
+\begin{itemize}
+  \item \textbf{残存量}（黒線）：$\Om_Sh^2=0.12$ となる $\lambda_{\mathrm{relic}}(m_S)$（図\ref{fig:ch07:relic}）。線より上では対消滅が強すぎてダークマターの一部しか説明できず、線より下では残りすぎて観測と矛盾する。
+  \item \textbf{直接検出}（赤）：$\sigma_{\mathrm{SI}}$ \eqref{eq:ch07:sigSI} が上限を超える領域。上限には LZ \cite{lz2024} の感度を模した概略の式 $\sigma_{\mathrm{lim}}\simeq1.1\times10^{-48}\,\mathrm{cm^2}\,[m_S/40\,\GeV+(40\,\GeV/m_S)^5]$ を使った。正確な値は原論文を参照すること。
+  \item \textbf{不可視崩壊}（青）：\eqref{eq:ch07:invbound} を破る領域（$m_S<m_h/2$ のみ）。
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=main,
+  width=8.4cm, height=8cm,
+  xmode=log, ymode=log,
+  xmin=10, xmax=5000, ymin=1e-4, ymax=3,
+  xlabel={$m_S$ [GeV]}, ylabel={$\lambda_{HS}$},
+  tick label style={font=\small},
+  title={(a) 全体}, title style={font=\small},
+]
+% direct detection excluded (above curve)
+\addplot[draw=red!70!black, thick, fill=red!15] coordinates {
+(10,0.003903) (11.68,0.003054) (13.64,0.002394) (15.94,0.001881) (18.62,0.001483) (21.75,0.001175) (25.4,0.0009432) (29.67,0.0007777) (34.66,0.0006774) (40.48,0.0006454) (47.29,0.0006832) (55.24,0.0007871) (64.52,0.0009527) (75.36,0.00118) (88.03,0.001478) (102.8,0.001858) (120.1,0.00234) (140.3,0.002949) (163.9,0.003719) (191.4,0.004691) (223.6,0.005918) (261.2,0.007467) (305.1,0.009422) (356.4,0.01189) (416.3,0.015) (486.2,0.01893) (568,0.0239) (663.4,0.03016) (775,0.03807) (905.2,0.04805) (1057,0.06065) (1235,0.07656) (1443,0.09665) (1685,0.122) (1968,0.154) (2299,0.1944) (2686,0.2454) (3137,0.3098) (3665,0.3911) (4281,0.4937) (5000,0.6233) (5000,3) (10,3)} -- cycle;
+% invisible excluded
+\addplot[draw=blue!70!black, thick, fill=blue!20, fill opacity=0.6] coordinates {
+(10,0.01017) (20,0.01038) (30,0.01078) (40,0.01152) (45,0.01212) (50,0.01303) (55,0.01463) (57.5,0.0161) (60,0.019) (61,0.02147) (62,0.02777) (62.4,0.03839) (62.5,0.05052) (62.55,3) (10,3)} -- cycle;
+\addplot[very thick, black] coordinates {
+(10,0.3727) (20,0.3422) (30,0.2913) (40,0.2199) (45,0.1708) (50,0.0408) (52,0.0159) (54,6.537e-3) (56,2.721e-3) (57,1.822e-3) (58,1.193e-3) (59,8.001e-4) (60,5.294e-4) (61,3.505e-4) (61.5,2.811e-4) (62,2.204e-4) (62.3,1.854e-4) (62.45,1.738e-4) (62.52,1.766e-4)};
+\addplot[very thick, black] coordinates {
+(62.58,1.984e-3) (62.8,6.454e-3) (63,9.44e-3) (63.5,1.584e-2) (64,2.156e-2) (65,3.178e-2) (66,4.067e-2) (67,4.868e-2) (69,6.219e-2) (70,6.718e-2) (72,7.313e-2) (75,7.108e-2) (78,5.468e-2) (80,4.316e-2) (82,3.593e-2) (85,3.417e-2) (90,3.404e-2) (100,3.567e-2) (110,3.97e-2) (125,4.152e-2) (150,4.424e-2) (200,5.676e-2) (300,8.438e-2) (500,0.1462) (1000,0.3006) (2000,0.6062) (5000,1.519)};
+\node[red!50!black, font=\small] at (axis cs:800,1.2) {直接検出};
+\node[blue!50!black, font=\small] at (axis cs:22,0.05) {不可視崩壊};
+\node[font=\small, anchor=west] at (axis cs:250,0.03) {残存量};
+\draw[green!50!black, very thick] (axis cs:55,1.1e-4) rectangle (axis cs:70,0.09);
+\end{axis}
+\begin{axis}[
+  at={(main.east)}, anchor=west, xshift=1.6cm,
+  width=6.6cm, height=8cm,
+  ymode=log,
+  xmin=55, xmax=70, ymin=1e-4, ymax=0.1,
+  xlabel={$m_S$ [GeV]},
+  tick label style={font=\small},
+  title={(b) ヒッグス共鳴の付近}, title style={font=\small},
+]
+\addplot[draw=red!70!black, thick, fill=red!15] coordinates {
+(54,0.0007681) (56,0.0007993) (58,0.0008326) (60,0.0008677) (62,0.0009044) (64,0.0009425) (66,0.000982) (68,0.001023) (70,0.001064) (70,0.1) (54,0.1)} -- cycle;
+\addplot[draw=blue!70!black, thick, fill=blue!20, fill opacity=0.6] coordinates {
+(54,0.01422) (56,0.01513) (58,0.01651) (59,0.01753) (60,0.019) (61,0.02147) (61.5,0.02364) (62,0.02777) (62.3,0.0338) (62.45,0.04248) (62.52,0.05739) (62.55,0.1) (54,0.1)} -- cycle;
+\fill[green!25, opacity=0.8] (axis cs:58.8,1e-4) rectangle (axis cs:62.55,8.4e-4);
+\addplot[very thick, black] coordinates {
+(54,6.537e-3) (56,2.721e-3) (57,1.822e-3) (58,1.193e-3) (59,8.001e-4) (60,5.294e-4) (61,3.505e-4) (61.5,2.811e-4) (62,2.204e-4) (62.3,1.854e-4) (62.45,1.738e-4) (62.52,1.766e-4)};
+\addplot[very thick, black] coordinates {
+(62.58,1.984e-3) (62.8,6.454e-3) (63,9.44e-3) (63.5,1.584e-2) (64,2.156e-2) (65,3.178e-2) (66,4.067e-2) (67,4.868e-2) (69,6.219e-2) (70,6.718e-2)};
+\node[green!30!black, font=\small, align=center] at (axis cs:60.6,1.6e-4) {生き残る\\領域};
+\node[red!50!black, font=\small, anchor=west] at (axis cs:64.5,0.0035) {直接検出};
+\node[blue!50!black, font=\small] at (axis cs:57.5,0.05) {不可視崩壊};
+\end{axis}
+\end{tikzpicture}
+\caption{$(m_S,\lambda_{HS})$ 平面での制限。黒線：$\Om_Sh^2=0.12$。赤：直接検出で排除（概略）。青：ヒッグスの不可視崩壊で排除。(b) は (a) の緑の枠の拡大で、緑が3つの条件をすべて満たす部分。}
+\label{fig:ch07:summary}
+\end{figure}
+
+\subsection{読み取り}
+残存量の線のうち、赤と青のどちらにも入らない部分だけが生き残る。
+\begin{enumerate}
+  \item \textbf{$m_S\lesssim55\,\GeV$}：不可視崩壊と直接検出の両方で排除。間接検出（\S\ref{sec:ch07:s6}）でも排除される。
+  \item \textbf{$m_S\simeq59$--$62.5\,\GeV$（ヒッグス共鳴の下側）}：$\lambda\sim2\times10^{-4}$--$8\times10^{-4}$ で、$\sigma_{\mathrm{SI}}$ が上限を下回り、不可視崩壊比は $10^{-3}$ 程度、現在の $\langle\sigma v\rangle_0$ は熱的断面積の $10^{-3}$ 倍以下。\textbf{すべての制限を逃れる}。ただし、ここは運動学的脱結合（\S\ref{sec:ch07:s4}の注）などで予言がずれやすい領域でもある。
+  \item \textbf{$m_S\simeq62.6\,\GeV$--数 TeV}：直接検出で排除。予言 $\sim10^{-45}\,\mathrm{cm^2}$ は上限の数百倍。
+  \item \textbf{重い領域}：\eqref{eq:ch07:sigSIheavy} の $\sigma_{\mathrm{SI}}\simeq8\times10^{-46}\,\mathrm{cm^2}$ が、$m_S$ に比例して弱まる上限と交わる質量より上で生き残る。概略の上限では $m_S\sim20$--$30\,\TeV$、$\lambda_{\mathrm{relic}}\sim6$--$9$ となり、摂動論（仮定(H3)）の信頼性が怪しくなる領域である。
+\end{enumerate}
+こうして、パラメータが2つしかない最小の模型では、残存量の条件と3種類の実験を組み合わせると、ほとんどの領域が排除される。生き残るのはヒッグス共鳴の狭い窓と、非常に重い領域だけである。全パラメータ空間での統計的な解析は \cite{athron2017} を参照。
+
+\subsection{この模型から学ぶこと}
+\begin{itemize}
+  \item \textbf{同じ結合がすべてを決める}：WIMP の「弱い相互作用」は、初期宇宙では対消滅（$s$ チャンネル）、地下実験では散乱（$t$ チャンネル）、加速器では崩壊として現れる。交差対称性で結ばれた同じ頂点を、異なる運動学で見ているにすぎない。
+  \item \textbf{直接検出が強い}：対消滅は $(s-m_h^2)^{-2}\sim(4m_S^2)^{-2}$、散乱は $m_h^{-4}$ と、伝搬関数の運動量の違いで重みが変わるが、熱的断面積を与える結合では、トン規模の直接検出実験の感度がはるかに上回る。
+  \item \textbf{生き残る道}：共鳴（対消滅だけを増強）、運動量に依存する結合、共対消滅、非熱的生成など、対消滅と散乱の関係を崩す仕組みが必要になる。これが、より複雑な WIMP 模型が研究される動機である。
+\end{itemize}
+
+\subsection{演習}
+\begin{enumerate}
+  \item \eqref{eq:ch07:expand} から $SShh$ 頂点が $-i\lambda$ になることを、$SS\to hh$ の振幅を直接計算して確かめよ（場の演算子の縮約の数え方）。
+  \item \eqref{eq:ch07:svtot} を使い、$m_S=500\,\GeV$ での $\sigma v(SS\to W^+W^-)$ と $\sigma v(SS\to ZZ)$ の比が $2$ に近いことを示せ。ゴールドストーンボソンの数え方で説明せよ。
+  \item \eqref{eq:ch07:res} を、ブライト・ウィグナー因子をデルタ関数で近似して導け。また、$m_S=60\,\GeV$ で $\langle\sigma v\rangle$ が最大になる $x$ を求めよ。
+  \item 直接検出の上限が $\sigma_{\mathrm{lim}}=C\,m_S$ と書けるとき、\eqref{eq:ch07:sigSIheavy} の予言が上限を下回る最小の $m_S$ を $C$ で表せ。上限が10倍強くなると、その質量は何倍になるか。
+  \item $S$ を複素スカラー（$U(1)$ 対称性 $S\mapsto\ee^{i\alpha}S$、相互作用 $\lambda_{HS}|S|^2H^\dagger H$）に変えると、残存量の条件と $\sigma_{\mathrm{SI}}$ はどう変わるか。粒子と反粒子の両方がダークマターになることに注意せよ。
+  \item 図\ref{fig:ch07:svx}の $m_S=62\,\GeV$ の曲線について、$x_f=21$ での値 $\langle\sigma v\rangle(x_f)$ を \eqref{eq:ch06:Omega} に代入すると、$\Om_Sh^2$ を何倍に見積もり違えるか。
+\end{enumerate}
+
+%================================================
+\section*{この章のまとめ}
+%================================================
+\begin{itemize}
+  \item ヒッグスポータル模型は、実スカラー $S$ と $\mathbb Z_2$ だけを加えた最小の WIMP 模型で、パラメータは $(m_S,\lambda_{HS})$。電弱対称性の破れの後、$SSh$（$-i\lambda v$）と $SShh$（$-i\lambda$）の頂点が現れる。
+  \item 対消滅は $s$ 波で、$\sigma v=2\lambda^2v^2\Gamma_h^{\mathrm{SM}}(\sqrt s)/[\sqrt s((s-m_h^2)^2+m_h^2\Gamma_h^2)]$（$+hh$）。重い極限で $\lambda^2/(16\pi m_S^2)$。
+  \item 残存量の条件から $\lambda_{\mathrm{relic}}(m_S)$ が決まる：軽い領域で $0.2$--$0.4$、共鳴で $10^{-4}$--$10^{-3}$、重い領域で $0.3\,(m_S/\TeV)$。共鳴では熱平均と凍結後の対消滅が本質的。
+  \item 直接検出：$\sigma_{\mathrm{SI}}=\lambda^2f_N^2\mu_N^2m_N^2/(4\pi m_h^4m_S^2)$。熱的残存量の結合では $\sim10^{-45}\,\mathrm{cm^2}$ で、現在の上限より数百倍大きい。
+  \item 間接検出：$s$ 波なので通常は現在も熱的断面積だが、共鳴の近くでは速度の違いで $10^{-3}$ 倍から数十倍まで変わる。
+  \item 不可視崩壊：$\Gamma(h\to SS)=\lambda^2v^2\beta_S/(32\pi m_h)$、$\mathrm{BR}_{\mathrm{inv}}<0.1$ から $\lambda\lesssim0.01$。
+  \item すべてを重ねると、生き残るのは $m_S\simeq59$--$62.5\,\GeV$ の共鳴の窓と、非常に重い領域だけである。
+\end{itemize}
+
+\section*{文献案内}
+模型は \cite{silveira-zee} に始まり、\cite{mcdonald1994,burgess2001} で熱的ダークマターとして調べられた。残存量と各実験の制限の詳しい計算は \cite{cline2013}、統計的な全体解析は \cite{athron2017}。共鳴領域での運動学的脱結合は \cite{binder2017}。実験の最新の制限は、直接検出 \cite{lz2024}、間接検出 \cite{fermi2015}、不可視崩壊 \cite{atlas-inv2023} の原論文と、PDG のレビュー \cite{pdg} を参照。仮想ヒッグスの崩壊幅の表は \cite{lhchxswg}。

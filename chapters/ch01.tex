@@ -1,0 +1,548 @@
+\chapter{FLRW計量と宇宙の膨張}\label{ch:ch01}
+
+\begin{prereq}
+一般相対論の基礎（計量、測地線、アインシュタイン方程式）。記法は付録\ref{app:A}、曲率の計算は付録\ref{app:B}にまとめてある。
+\end{prereq}
+
+この章では、宇宙全体を記述する時空の幾何を「一様で等方」という対称性だけから決め（FLRW 計量）、その中で光や粒子がどう振る舞うかを調べる。次にアインシュタイン方程式を物質の中身と結びつけ、スケール因子 $a(t)$ の時間発展を決めるフリードマン方程式を導く。最後に、放射・物質・真空エネルギーのそれぞれが支配する時期の解を求める。第\ref{ch:ch02}章以降の熱史は、すべてこの章の $H(t)$ と $a(t)$ を土台にする。
+
+本章で置く仮定は、宇宙原理（仮定\ref{asm:cosmo}）、重力の理論（仮定\ref{asm:gr}）、物質の記述（仮定\ref{asm:fluid}）の3つである。
+
+%================================================
+\section{空間の一様性・等方性とFLRW線素}\label{sec:ch01:flrw}
+%================================================
+
+\subsection{宇宙原理}
+銀河の分布を $100\,\Mpc$ より大きいスケールでならすと、どの方向にもどの場所でもほぼ同じに見える。宇宙マイクロ波背景放射（CMB）の温度は方向によって $10^{-5}$ の精度で一様である。これを理想化して、次を仮定する。
+
+\begin{myassm}{宇宙原理}{cosmo}
+\begin{enumerate}[label=(C\arabic*)]
+  \item \textbf{時間による空間の分割}：時空は、ある時間関数 $t$ が一定の空間的な超曲面 $\Sigma_t$ の族に分けられる。
+  \item \textbf{一様性}：各 $\Sigma_t$ の上のどの2点も、時空の等長変換で移り合う。
+  \item \textbf{等方性}：$\Sigma_t$ に直交する世界線をもつ観測者（\term{共動観測者}{comoving observer}）から見て、空間の方向に区別がない。すなわち各点で、その観測者の空間方向の回転は等長変換で実現される。
+\end{enumerate}
+\end{myassm}
+
+(C2)(C3) は大きなスケールでならした宇宙についての近似である。ゆらぎ（銀河、CMB の温度ゆらぎ）は、この背景の上の小さな摂動として扱う（本書では扱わない）。
+
+\subsection{最大対称な3次元空間}
+(C2)(C3) を満たす3次元空間 $\Sigma_t$ は、各点・各方向に区別がない。このような空間を\term{最大対称空間}{maximally symmetric space}と呼ぶ。最大対称空間の曲率は1つの定数 $K$ で決まり、
+\begin{equation}
+{}^{(3)}\!R_{ijkl}=K\,(g_{ik}g_{jl}-g_{il}g_{jk})
+\label{eq:ch01:maxsym}
+\end{equation}
+を満たす。
+\begin{note}
+等方性から、各点でのリーマンテンソルは回転で不変なテンソルでなければならない。リーマンテンソルの対称性（$R_{ijkl}=-R_{jikl}=-R_{ijlk}=R_{klij}$）をもち、回転不変な4階テンソルは計量だけで作られる \eqref{eq:ch01:maxsym} の形に限られる。係数 $K$ は点によりうるが、一様性から $\Sigma_t$ 上で定数（3次元ではビアンキ恒等式からも定数性が従う）。\eqref{eq:ch01:maxsym} を縮約すると ${}^{(3)}R_{ij}=2Kg_{ij}$、${}^{(3)}R=6K$。詳しくは \cite{carroll} \S3.9、\cite{weinberg-cosmo} \S1.1。
+\end{note}
+
+$K>0$, $K=0$, $K<0$ の3通りの空間は、それぞれ次のように具体的に作れる。
+
+\begin{itemize}
+  \item $K>0$：4次元ユークリッド空間 $(\bm x,w)$ の中の3次元球面 $\bm x^2+w^2=1/K$。
+  \item $K=0$：3次元ユークリッド空間。
+  \item $K<0$：4次元ミンコフスキー空間 $\diff\bm x^2-\diff w^2$ の中の双曲面 $\bm x^2-w^2=1/K=-|K|^{-1}$。
+\end{itemize}
+
+どの場合も、$r=|\bm x|$ と $\bm x$ の向きを表す角度 $(\theta,\phi)$ を座標にとると、空間の線素は
+\begin{equation}
+\diff\ell^2=\frac{\diff r^2}{1-Kr^2}+r^2\diff\Omega^2,\qquad
+\diff\Omega^2=\diff\theta^2+\sin^2\theta\,\diff\phi^2
+\label{eq:ch01:3space}
+\end{equation}
+にまとまる。
+\begin{note}
+$\epsilon=\mathrm{sgn}\,K$ と書くと、埋め込みの条件は $\bm x^2+\epsilon w^2=1/K$、線素は $\diff\ell^2=\diff\bm x^2+\epsilon\,\diff w^2$。条件を微分して $\epsilon w\,\diff w=-\bm x\cdot\diff\bm x=-r\,\diff r$、また $w^2=\epsilon(1/K-r^2)=(1-Kr^2)/|K|$。よって
+$\epsilon\,\diff w^2=\epsilon\,r^2\diff r^2/w^2=\epsilon|K|\,r^2\diff r^2/(1-Kr^2)=Kr^2\diff r^2/(1-Kr^2)$。
+$\diff\bm x^2=\diff r^2+r^2\diff\Omega^2$ に足すと
+$\diff r^2\,[1+Kr^2/(1-Kr^2)]+r^2\diff\Omega^2$ で、\eqref{eq:ch01:3space} を得る。$K=0$ はそのまま平坦空間。
+\end{note}
+
+$K>0$ の空間は体積が有限（3次元球面の体積 $2\pi^2K^{-3/2}$）で、$r$ は $0\le r\le K^{-1/2}$ の範囲で球面の「半分」を覆う。$K\le0$ の空間は（単連結なら）無限に広い。
+
+\subsection{FLRW 線素}
+(C1)(C3) より、共動観測者の世界線は $\Sigma_t$ に直交する。共動観測者の固有時間を $t$ にとり、各 $\Sigma_t$ 上の点を同じ共動観測者の世界線に沿って同じ空間座標 $x^i$ でラベルすると、計量は
+\begin{equation}
+\boxed{\;
+\diff s^2=-\diff t^2+a(t)^2\left[\frac{\diff r^2}{1-kr^2}+r^2\diff\Omega^2\right]\;}
+\label{eq:ch01:flrw}
+\end{equation}
+の形になる。これを\term{フリードマン・ルメートル・ロバートソン・ウォーカー計量}{FLRW metric}と呼ぶ。$a(t)$ は\term{スケール因子}{scale factor}で、時刻 $t$ の空間 $\Sigma_t$ は、\eqref{eq:ch01:3space} の空間（曲率 $k$）を全体に $a(t)$ 倍したものである。したがって $\Sigma_t$ の物理的な曲率は $K(t)=k/a(t)^2$。
+\begin{note}
+\textbf{交差項がないこと}：$t$ を共動観測者の固有時間にとったので $g_{00}=-1$。共動観測者の世界線（$x^i$ 一定）が $\Sigma_t$ に直交するので $g_{0i}=0$。\\
+\textbf{空間部分が全体の倍率だけで変わること}：$\Sigma_t$ 上の計量を $h_{ij}(t,\bm x)$ とする。各 $\Sigma_t$ は最大対称なので、適当な座標で \eqref{eq:ch01:3space} の形 $\times$（定数）になる。この座標が時刻によらず同じにとれることを示せばよい。等方性 (C3) から、共動観測者の近傍の距離の伸び縮み $\partial_th_{ij}$ は回転不変な対称テンソル、すなわち $h_{ij}$ の定数倍でなければならない（方向によって伸び方が違えば等方的でない）。よって $\partial_th_{ij}=2\lambda(t,\bm x)h_{ij}$ で、一様性 (C2) から $\lambda=\lambda(t)$。これを積分して $h_{ij}=a(t)^2\gamma_{ij}(\bm x)$。
+\end{note}
+
+一般の空間計量を $\gamma_{ij}$ と書けば、FLRW 計量は
+\begin{equation}
+\diff s^2=-\diff t^2+a(t)^2\gamma_{ij}(\bm x)\,\diff x^i\diff x^j
+\label{eq:ch01:flrw-gamma}
+\end{equation}
+であり、付録\ref{app:B}ではこの形で曲率を計算する。
+
+\paragraph{規格化と $k$ の次元。}座標を $r\to\lambda r$、スケール因子を $a\to a/\lambda$ とすると、\eqref{eq:ch01:flrw} は $k\to k/\lambda^2$ として同じ形に戻る。この自由度を使って、本書では現在で $a_0\equiv a(t_0)=1$ と規格化する。このとき $a$ は無次元、$r$ は長さの次元、$k$ は（長さ）$^{-2}$ の次元をもち、$k$ は\textbf{現在の}空間曲率である。（$k\in\{+1,0,-1\}$ と規格化して $a$ に長さの次元をもたせる流儀もある。）
+
+\paragraph{角度方向の距離関数。}動径方向の固有距離に比例する座標
+\begin{equation}
+\chi=\int_0^r\frac{\diff r'}{\sqrt{1-kr'^2}}
+\label{eq:ch01:chi-def}
+\end{equation}
+を使うと、
+\begin{equation}
+\diff s^2=-\diff t^2+a(t)^2\left[\diff\chi^2+S_k(\chi)^2\diff\Omega^2\right],\qquad
+S_k(\chi)=
+\begin{cases}
+\dfrac{\sin(\sqrt k\,\chi)}{\sqrt k} & (k>0)\\[1ex]
+\chi & (k=0)\\[1ex]
+\dfrac{\sinh(\sqrt{|k|}\,\chi)}{\sqrt{|k|}} & (k<0)
+\end{cases}
+\label{eq:ch01:flrw-chi}
+\end{equation}
+となる（$r=S_k(\chi)$）。$\chi$ は\term{共動距離}{comoving distance}で、後で光の伝播を考えるときに便利である。
+
+%================================================
+\section{共動座標、宇宙時刻、スケール因子 $a(t)$}\label{sec:ch01:comoving}
+%================================================
+
+\subsection{共動観測者は自由落下している}
+FLRW 計量 \eqref{eq:ch01:flrw} の座標 $(t,\bm x)$ で $\bm x$ 一定の世界線を考える。付録\ref{app:B}の \eqref{eq:appB:gamma} より $\Gamma^i{}_{00}=0$ なので、測地線方程式
+\[
+\frac{\diff^2x^i}{\diff\tau^2}+\Gamma^i{}_{\mu\nu}\frac{\diff x^\mu}{\diff\tau}\frac{\diff x^\nu}{\diff\tau}=0
+\]
+は $x^i=$ 一定, $\tau=t$ で満たされる。つまり共動観測者は自由落下しており、その固有時間が $t$ である。この $t$ を\term{宇宙時刻}{cosmic time}と呼ぶ。一様性から、すべての共動観測者が「同時刻」について一致できる（たとえば CMB の温度が同じ値になる時刻）。
+
+$\bm x=(r,\theta,\phi)$ を\term{共動座標}{comoving coordinates}と呼ぶ。銀河は大まかには共動観測者とみなせ、宇宙の膨張とともに共動座標は変わらないまま、互いの物理的な距離だけが $a(t)$ に比例して伸びる（図\ref{fig:ch01:grid}）。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  % 時刻 t1
+  \begin{scope}
+    \foreach \i in {0,...,4} {
+      \draw[gray!60] (\i*0.6,0) -- (\i*0.6,2.4);
+      \draw[gray!60] (0,\i*0.6) -- (2.4,\i*0.6);
+    }
+    \foreach \p in {(0.6,0.6),(1.8,1.2),(1.2,1.8)} \fill[blue!70!black] \p circle (2pt);
+    \draw[<->,red!70!black,thick] (0.6,0.6) -- (1.8,1.2);
+    \node[below] at (1.2,-0.1) {時刻 $t_1$：$a(t_1)$};
+  \end{scope}
+  \draw[->,thick] (3.0,1.2) -- (4.0,1.2);
+  % 時刻 t2
+  \begin{scope}[xshift=4.6cm,yshift=-0.6cm]
+    \foreach \i in {0,...,4} {
+      \draw[gray!60] (\i*0.9,0) -- (\i*0.9,3.6);
+      \draw[gray!60] (0,\i*0.9) -- (3.6,\i*0.9);
+    }
+    \foreach \p in {(0.9,0.9),(2.7,1.8),(1.8,2.7)} \fill[blue!70!black] \p circle (2pt);
+    \draw[<->,red!70!black,thick] (0.9,0.9) -- (2.7,1.8);
+    \node[below] at (1.8,-0.1) {時刻 $t_2>t_1$：$a(t_2)=1.5\,a(t_1)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{共動座標の格子と銀河（青点）。銀河の共動座標は変わらず、格子全体が $a(t)$ に比例して伸びる。赤い矢印の固有距離は $a(t)\chi$。}
+\label{fig:ch01:grid}
+\end{figure}
+
+\subsection{固有距離とハッブルの法則}
+時刻 $t$ に、原点の観測者から共動距離 $\chi$ にある銀河までの\term{固有距離}{proper distance}（$\Sigma_t$ 上で測った距離）は、\eqref{eq:ch01:flrw-chi} より
+\begin{equation}
+d_p(t)=a(t)\,\chi .
+\label{eq:ch01:dp}
+\end{equation}
+$\chi$ は時間によらないので、
+\begin{equation}
+v\equiv\dot d_p=H(t)\,d_p,\qquad
+\boxed{\;H(t)\equiv\frac{\dot a}{a}\;}
+\label{eq:ch01:hubble}
+\end{equation}
+を得る。これが\term{ハッブル・ルメートルの法則}{Hubble--Lema\^itre law}で、$H$ を\term{ハッブルパラメータ}{Hubble parameter}、その現在値 $H_0$ を\term{ハッブル定数}{Hubble constant}と呼ぶ。数値は
+\begin{equation}
+H_0=100\,h\ \mathrm{km\,s^{-1}\,Mpc^{-1}},\qquad h\simeq0.67\text{--}0.73
+\label{eq:ch01:H0}
+\end{equation}
+（$h$ の値の不一致は「ハッブル・テンション」と呼ばれる）。換算は \eqref{eq:appA:hubble}。
+
+\begin{note}
+\textbf{$v>c$ でもよい}：$d_p>H^{-1}$ では $v=Hd_p>1$（光速を超える）。これは2つの共動観測者の間の空間が伸びる速さであって、局所的に光を追い越す運動ではないので、特殊相対論と矛盾しない。$d_p=H^{-1}$ の距離をハッブル半径と呼ぶ（\S\ref{sec:ch01:solutions}）。
+\end{note}
+
+\subsection{特異速度の減衰}
+共動座標に対して動いている粒子（\term{特異速度}{peculiar velocity}をもつ粒子）を考える。測地線方程式から、共動観測者が測るその粒子の運動量 $p=|\bm p|$（物理的な運動量）は
+\begin{equation}
+\frac{\diff p}{\diff t}=-H\,p\qquad\Longrightarrow\qquad p\propto\frac1a
+\label{eq:ch01:p-decay}
+\end{equation}
+にしたがって減衰する。これは質量のある粒子にも光子にも成り立つ。非相対論的な粒子では特異速度 $v_{\mathrm{pec}}=p/m\propto a^{-1}$ が膨張とともに小さくなり、粒子は共動観測者の流れに「乗る」ようになる。
+\begin{note}
+4元運動量を $P^\mu=\diff x^\mu/\diff\lambda$（$\lambda$ はアフィンパラメータ）とし、$P^0=E$ とする。測地線方程式の $0$ 成分は、\eqref{eq:appB:gamma} より
+$\diff P^0/\diff\lambda+\Gamma^0{}_{ij}P^iP^j=0$、すなわち $E\,\diff E/\diff t=-a\dot a\gamma_{ij}P^iP^j$。
+共動観測者が測る物理的な運動量の大きさは $p^2=g_{ij}P^iP^j=a^2\gamma_{ij}P^iP^j$ なので、右辺は $-Hp^2$。一方 $E^2=p^2+m^2$ より $E\,\diff E=p\,\diff p$。よって $p\,\diff p/\diff t=-Hp^2$、すなわち \eqref{eq:ch01:p-decay}。
+\end{note}
+
+%================================================
+\section{光の伝播と宇宙論的赤方偏移 $1+z=a_0/a$}\label{sec:ch01:redshift}
+%================================================
+
+\subsection{共形時間と光の経路}
+光は $\diff s^2=0$ の経路を進む。一様等方性から、原点に向かってくる光は動径方向（$\theta,\phi$ 一定）に進むとしてよい。\eqref{eq:ch01:flrw-chi} から
+\begin{equation}
+\diff\chi=-\frac{\diff t}{a(t)}
+\label{eq:ch01:null}
+\end{equation}
+（原点に近づくので負号）。そこで\term{共形時間}{conformal time}
+\begin{equation}
+\eta\equiv\int\frac{\diff t}{a(t)}
+\label{eq:ch01:eta}
+\end{equation}
+を導入すると、計量は
+\begin{equation}
+\diff s^2=a(\eta)^2\left[-\diff\eta^2+\diff\chi^2+S_k(\chi)^2\diff\Omega^2\right]
+\label{eq:ch01:conformal}
+\end{equation}
+となり、光の動径方向の経路は $\chi=\pm\eta+$ 定数、すなわち $(\eta,\chi)$ 平面で 45 度の直線になる。因果構造はミンコフスキー時空と同じ見た目になるので、ホライズンの議論で便利である。
+
+\subsection{赤方偏移}
+共動距離 $\chi_e$ にある銀河が、時刻 $t_e$ と $t_e+\delta t_e$ に光の波の山を2つ出し、原点の観測者が時刻 $t_0$ と $t_0+\delta t_0$ に受け取るとする（図\ref{fig:ch01:redshift}）。どちらの山についても \eqref{eq:ch01:null} を積分した共動距離は同じ $\chi_e$ なので
+\begin{equation}
+\chi_e=\int_{t_e}^{t_0}\frac{\diff t}{a(t)}=\int_{t_e+\delta t_e}^{t_0+\delta t_0}\frac{\diff t}{a(t)}
+\qquad\Longrightarrow\qquad
+\frac{\delta t_e}{a(t_e)}=\frac{\delta t_0}{a(t_0)} .
+\label{eq:ch01:crest}
+\end{equation}
+\begin{note}
+2つ目の積分から1つ目を引くと $\int_{t_0}^{t_0+\delta t_0}\diff t/a-\int_{t_e}^{t_e+\delta t_e}\diff t/a=0$。$\delta t$ は宇宙の膨張の時間スケール $H^{-1}$ に比べて十分短い（可視光で $\delta t\sim10^{-15}\,\mathrm s$）ので、各積分で $a$ を定数とみなしてよく、$\delta t_0/a(t_0)-\delta t_e/a(t_e)=0$。
+\end{note}
+
+波の周期は $\delta t$、波長は $\lambda=\delta t$ なので、受け取る波長は出したときの $a(t_0)/a(t_e)$ 倍に伸びている。\term{赤方偏移}{redshift} $z$ を $1+z=\lambda_{\mathrm{obs}}/\lambda_{\mathrm{emit}}$ で定義すると
+\begin{equation}
+\boxed{\;1+z=\frac{a_0}{a(t_e)}=\frac{1}{a(t_e)}\;}
+\label{eq:ch01:redshift}
+\end{equation}
+（最後は $a_0=1$）。光子のエネルギーは $E=2\pi/\lambda\propto a^{-1}$ で、これは \eqref{eq:ch01:p-decay} と一致する。赤方偏移は「光が飛んでいる間に空間がどれだけ伸びたか」を直接測る量であり、以降、時刻の代わりに $z$ で宇宙の時期を表すことが多い。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[->] (0,0) -- (4.6,0) node[right] {$\chi$};
+  \draw[->] (0,0) -- (0,5.2) node[above] {$\eta$};
+  \draw[thick,blue!70!black] (3.5,0) -- (3.5,5) node[above] {銀河 $\chi_e$};
+  \draw[thick,green!40!black] (0,0) -- (0,5);
+  \node[below] at (0,0) {観測者 $\chi=0$};
+  \draw[red!70!black,thick] (3.5,0.5) -- (0,4.0);
+  \draw[red!70!black,thick] (3.5,0.9) -- (0,4.4);
+  \foreach \p in {(3.5,0.5),(3.5,0.9),(0,4.0),(0,4.4)} \fill \p circle (1.5pt);
+  \node[right] at (3.55,0.45) {\small $\eta_e$};
+  \node[right] at (3.55,0.95) {\small $\eta_e+\delta\eta$};
+  \node[left] at (-0.05,3.95) {\small $\eta_0$};
+  \node[left] at (-0.05,4.45) {\small $\eta_0+\delta\eta$};
+  \node[red!70!black,rotate=-45] at (1.35,1.95) {\small 光（45°）};
+\end{tikzpicture}
+\caption{共形時間 $\eta$ と共動距離 $\chi$ の平面での光の伝播。光は 45 度の直線を進むので、共形時間で測った波の山の間隔 $\delta\eta=\delta t/a$ は放出時と観測時で等しい。物理的な時間間隔 $\delta t=a\,\delta\eta$ は $a$ に比例して伸びる。}
+\label{fig:ch01:redshift}
+\end{figure}
+
+\subsection{近い天体：ハッブルの法則との関係}
+$z\ll1$ の天体では、$a(t_e)\simeq1-H_0(t_0-t_e)$ より $z\simeq H_0(t_0-t_e)\simeq H_0d$（$d$ は距離）となり、赤方偏移をドップラー効果 $z\simeq v$ と読めば \eqref{eq:ch01:hubble} の $v=H_0d$ が再現される。ただし $z\gtrsim1$ では「速度」や「距離」の定義が一意でなくなり、赤方偏移は \eqref{eq:ch01:redshift} で理解すべきである。
+
+\begin{note}
+観測でよく使う\term{光度距離}{luminosity distance} $d_L$ は、光度 $L$ の天体からのエネルギー流束を $F=L/(4\pi d_L^2)$ と書いて定義する。光子が $4\pi S_k(\chi_e)^2$ の面積に広がること、1個ごとのエネルギーが $1/(1+z)$ になること、到着の頻度が $1/(1+z)$ になることから $d_L=(1+z)S_k(\chi_e)$、$\chi_e=\int_0^z\diff z'/H(z')$。Ia 型超新星の $d_L(z)$ から宇宙の加速膨張が発見された（\S\ref{sec:ch01:solutions}）。
+\end{note}
+
+%================================================
+\section{完全流体のエネルギー運動量テンソルとフリードマン方程式}\label{sec:ch01:friedmann}
+%================================================
+
+\subsection{重力と物質の仮定}
+\begin{myassm}{重力の理論}{gr}
+\begin{enumerate}[label=(G\arabic*)]
+  \item 時空の計量は、宇宙定数 $\Lambda$ を含むアインシュタイン方程式 \eqref{eq:appA:einstein} にしたがう。
+  \item 宇宙定数は右辺に移して、エネルギー運動量テンソル $T^{(\Lambda)}_{\mu\nu}=-\rho_\Lambda g_{\mu\nu}$、$\rho_\Lambda\equiv\Lambda/8\pi G$ をもつ成分として扱う：$G_{\mu\nu}=8\pi G\,T_{\mu\nu}$。
+\end{enumerate}
+\end{myassm}
+
+\begin{myassm}{物質の記述}{fluid}
+\begin{enumerate}[label=(F\arabic*)]
+  \item 宇宙の中身は、共動観測者の4元速度 $u^\mu$ と同じ速度で流れる\term{完全流体}{perfect fluid}の重ね合わせで表される。各成分 $I$（放射、物質、真空エネルギーなど）のエネルギー運動量テンソルは
+  \begin{equation}
+  T^{(I)}_{\mu\nu}=(\rho_I+p_I)\,u_\mu u_\nu+p_I\,g_{\mu\nu}.
+  \label{eq:ch01:Tmunu}
+  \end{equation}
+  \item 各成分の圧力はエネルギー密度に比例する：$p_I=w_I\rho_I$、$w_I$ は定数（\term{状態方程式パラメータ}{equation-of-state parameter}）。
+  \item 成分どうしのエネルギーのやりとりは無視できる（各成分が別々に保存する）。
+\end{enumerate}
+\end{myassm}
+
+(F1) は宇宙原理と整合する唯一の形である。共動観測者から見て $T^\mu{}_\nu$ は回転不変でなければならないので、静止系で $T^0{}_0=-\rho$, $T^0{}_i=0$, $T^i{}_j=p\,\delta^i{}_j$ の形しかとれず、これを共変に書いたものが \eqref{eq:ch01:Tmunu} である。ここで $\rho$ は共動観測者が測るエネルギー密度、$p$ は圧力。共動座標では $u^\mu=(1,0,0,0)$ なので
+\begin{equation}
+T^\mu{}_\nu=\mathrm{diag}(-\rho,\,p,\,p,\,p).
+\label{eq:ch01:Tdiag}
+\end{equation}
+(F2)(F3) は、後で熱史を扱うときに破れる（粒子の質量が温度と同程度になる時期、粒子の対消滅など）。そのときは個別に扱う（第\ref{ch:ch02}章、第\ref{ch:ch03}章）。
+
+\subsection{フリードマン方程式}
+付録\ref{app:B}で計算したアインシュタインテンソル \eqref{eq:appB:einstein-mixed} と \eqref{eq:ch01:Tdiag} を $G^\mu{}_\nu=8\pi GT^\mu{}_\nu$ に入れる。$(0,0)$ 成分と $(i,j)$ 成分から
+\begin{align}
+H^2&=\frac{8\pi G}{3}\rho-\frac{k}{a^2},\label{eq:ch01:friedmann1}\\
+2\frac{\ddot a}{a}+H^2&=-8\pi G\,p-\frac{k}{a^2}.\label{eq:ch01:friedmann2pre}
+\end{align}
+\eqref{eq:ch01:friedmann2pre} から \eqref{eq:ch01:friedmann1} を引いて
+\begin{equation}
+\frac{\ddot a}{a}=-\frac{4\pi G}{3}(\rho+3p)
+\label{eq:ch01:friedmann2}
+\end{equation}
+を得る。ここで $\rho,p$ は真空エネルギーを含むすべての成分の和である。\eqref{eq:ch01:friedmann1} を\term{フリードマン方程式}{Friedmann equation}、\eqref{eq:ch01:friedmann2} を\term{加速度方程式}{acceleration equation}（第2フリードマン方程式）と呼ぶ。
+
+\begin{myres}{フリードマン方程式}{friedmann}
+FLRW 宇宙で仮定\ref{asm:gr}・\ref{asm:fluid}(F1) のもと、
+\[
+H^2=\frac{8\pi G}{3}\rho-\frac{k}{a^2},\qquad
+\frac{\ddot a}{a}=-\frac{4\pi G}{3}(\rho+3p).
+\]
+\end{myres}
+
+\eqref{eq:ch01:friedmann2} から、普通の物質（$\rho+3p>0$）だけなら膨張は必ず減速する。宇宙が加速膨張するには $p<-\rho/3$ の成分が必要である。
+
+\begin{note}
+\textbf{ニュートン力学による解釈}：一様密度 $\rho$ の球の表面にある質量 $m$ の粒子を考える。球の半径を $R(t)=a(t)\chi$ とすると、球内の質量は $M=\frac{4\pi}{3}R^3\rho$。エネルギー保存
+$\frac12m\dot R^2-GMm/R=E$
+を $\frac12m\chi^2a^2$ で割ると $H^2=\frac{8\pi G}{3}\rho+2E/(m\chi^2a^2)$ となり、$k=-2E/(m\chi^2)$ と同定すれば \eqref{eq:ch01:friedmann1} に一致する。$k>0$ は「束縛されている」、$k<0$ は「脱出速度より速い」に対応する。ただしニュートン力学では圧力が重力源になる効果（\eqref{eq:ch01:friedmann2} の $3p$）は出てこない。これは一般相対論で $T_{\mu\nu}$ のすべての成分が重力源になることの帰結である。
+\end{note}
+
+\subsection{臨界密度と密度パラメータ}
+\eqref{eq:ch01:friedmann1} で $k=0$ となる密度を\term{臨界密度}{critical density}と呼ぶ：
+\begin{equation}
+\rho_c(t)\equiv\frac{3H^2}{8\pi G},\qquad
+\rho_{c,0}=1.878\times10^{-29}\,h^2\,\mathrm{g\,cm^{-3}}=1.054\times10^{-5}\,h^2\,\GeV\,\mathrm{cm^{-3}} .
+\label{eq:ch01:rhoc}
+\end{equation}
+$\rho_{c,0}$ は陽子に換算して $1\,\mathrm m^3$ あたり約 $5$ 個にすぎない。各成分の現在の密度を臨界密度で割った\term{密度パラメータ}{density parameter}
+\begin{equation}
+\Om_I\equiv\frac{\rho_{I,0}}{\rho_{c,0}},\qquad
+\Om_k\equiv-\frac{k}{H_0^2}
+\label{eq:ch01:Omega}
+\end{equation}
+を定義すると、\eqref{eq:ch01:friedmann1} の現在値は
+\begin{equation}
+\sum_I\Om_I+\Om_k=1
+\label{eq:ch01:sumrule}
+\end{equation}
+となる。$\sum_I\Om_I>1$ なら $k>0$（閉じた空間）、$<1$ なら $k<0$（開いた空間）。観測では $|\Om_k|\lesssim10^{-3}$ で、空間はほぼ平坦である。$\Om_I h^2$ は $\rho_{I,0}$ そのもの（$H_0$ の不定性によらない）に比例するので、素粒子物理の計算結果は $\Om h^2$ の形で表すことが多い（例：$\Om_bh^2$, $\Om_\chi h^2$）。
+
+%================================================
+\section{連続の式と状態方程式 ―― 放射・物質・真空エネルギー}\label{sec:ch01:eos}
+%================================================
+
+\subsection{連続の式}
+エネルギー運動量の保存 $\nabla_\mu T^\mu{}_\nu=0$ の $\nu=0$ 成分は、FLRW 時空で
+\begin{equation}
+\boxed{\;\dot\rho+3H(\rho+p)=0\;}
+\label{eq:ch01:continuity}
+\end{equation}
+となる。これを\term{連続の式}{continuity equation}と呼ぶ。（$\nu=i$ 成分は等方性から自明に成り立つ。）
+\begin{note}
+$\nabla_\mu T^\mu{}_0=\partial_\mu T^\mu{}_0+\Gamma^\mu{}_{\mu\lambda}T^\lambda{}_0-\Gamma^\lambda{}_{\mu0}T^\mu{}_\lambda$。\eqref{eq:ch01:Tdiag} と \eqref{eq:appB:gamma}\eqref{eq:appB:trace} を使うと、第1項は $-\dot\rho$、第2項は $\Gamma^\mu{}_{\mu0}T^0{}_0=-3H\rho$、第3項は $-\Gamma^i{}_{j0}T^j{}_i=-H\delta^i{}_j\,p\,\delta^j{}_i=-3Hp$。合計 $-\dot\rho-3H(\rho+p)=0$。
+\end{note}
+
+\eqref{eq:ch01:continuity} は熱力学の第1法則として読める。$\diff t$ の間に共動体積 $V\propto a^3$ の中のエネルギー $E=\rho V$ は
+\begin{equation}
+\diff(\rho a^3)=-p\,\diff(a^3)
+\label{eq:ch01:firstlaw}
+\end{equation}
+だけ変わる（$\diff E=-p\,\diff V$）。一様等方な宇宙では熱の出入りがない（どの方向にも区別がないので熱流がない）ので、膨張は断熱的である。第\ref{ch:ch02}章ではこれをエントロピーの保存として使う。
+
+\begin{note}
+\textbf{フリードマン方程式との関係}：\eqref{eq:ch01:friedmann1} を時間微分して \eqref{eq:ch01:friedmann2} を使うと \eqref{eq:ch01:continuity} が出る。すなわち3つの式のうち独立なのは2つである。これは付録\ref{app:B}の最後に示したビアンキ恒等式 $\nabla_\mu G^\mu{}_\nu=0$ の反映である。実際、\eqref{eq:ch01:friedmann1} の時間微分は $2H\dot H=\frac{8\pi G}{3}\dot\rho+2kH/a^2$。左辺に $\dot H=\ddot a/a-H^2=-\frac{4\pi G}{3}(\rho+3p)-\frac{8\pi G}{3}\rho+\frac{k}{a^2}$ を入れると $2H\dot H=-8\pi GH(\rho+p)+2kH/a^2$。比べて $\dot\rho=-3H(\rho+p)$。
+\end{note}
+
+\subsection{状態方程式と密度のスケーリング}
+仮定\ref{asm:fluid}(F2)(F3) のもと、各成分について $p_I=w_I\rho_I$ を \eqref{eq:ch01:continuity} に入れると $\diff\ln\rho_I/\diff\ln a=-3(1+w_I)$、すなわち
+\begin{equation}
+\boxed{\;\rho_I\propto a^{-3(1+w_I)}\;}
+\label{eq:ch01:scaling}
+\end{equation}
+宇宙論で重要な3つの成分は次のとおり。
+
+\paragraph{放射（$w=1/3$）。}光子や、温度に比べて質量が無視できる粒子（相対論的粒子）。電磁場のエネルギー運動量テンソルはトレースが $0$（$T^\mu{}_\mu=-\rho+3p=0$）なので $p=\rho/3$。一般に、粒子の運動量 $p\gg m$ の気体では、運動論から $p=\rho/3$ となる（第\ref{ch:ch02}章）。
+\begin{equation}
+\rho_r\propto a^{-4}.
+\label{eq:ch01:rad}
+\end{equation}
+数密度の希釈 $a^{-3}$ に、各粒子のエネルギーの赤方偏移 $a^{-1}$（\eqref{eq:ch01:p-decay}）が掛かったものと解釈できる。熱平衡の放射なら $\rho_r\propto T^4$ なので $T\propto a^{-1}$。
+
+\paragraph{物質（$w=0$）。}非相対論的な粒子（バリオン、冷たいダークマター）。運動エネルギーが静止エネルギーに比べて無視でき、圧力は $p\sim\rho\,\langle v^2\rangle\ll\rho$。
+\begin{equation}
+\rho_m\propto a^{-3}.
+\label{eq:ch01:mat}
+\end{equation}
+粒子数が保存し、各粒子のエネルギーが質量 $m$ のまま変わらないことに対応する。
+
+\paragraph{真空エネルギー（$w=-1$）。}仮定\ref{asm:gr}(G2) の宇宙定数。$T_{\mu\nu}=-\rho_\Lambda g_{\mu\nu}$ はローレンツ変換で不変な唯一の形（どの慣性系から見ても同じ）で、\eqref{eq:ch01:Tmunu} と比べて $p_\Lambda=-\rho_\Lambda$。
+\begin{equation}
+\rho_\Lambda=\text{一定}.
+\label{eq:ch01:vac}
+\end{equation}
+体積が増えても密度が変わらないのは、\eqref{eq:ch01:firstlaw} で負の圧力が膨張に対して仕事 $-p\,\diff V=+\rho_\Lambda\diff V$ を「される」からである。場の量子論の真空のゼロ点エネルギーや、ポテンシャルの極小にあるスカラー場のエネルギーはこの形をとる。
+
+\begin{table}[H]
+\centering
+\caption{宇宙の主な成分}\label{tab:ch01:components}
+\begin{tabular}{lcccc}
+\toprule
+成分 & $w$ & $\rho(a)$ & 優勢期の $a(t)$ & 優勢期の $H$ \\
+\midrule
+放射 & $1/3$ & $a^{-4}$ & $t^{1/2}$ & $1/(2t)$ \\
+物質 & $0$ & $a^{-3}$ & $t^{2/3}$ & $2/(3t)$ \\
+曲率（$-k/a^2$ を成分とみなす） & $-1/3$ & $a^{-2}$ & $t$ & $1/t$ \\
+真空エネルギー & $-1$ & 一定 & $\ee^{Ht}$ & 一定 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{$H(a)$ の一般形}
+\eqref{eq:ch01:scaling} と \eqref{eq:ch01:Omega} を \eqref{eq:ch01:friedmann1} に入れると、$a_0=1$ のもとで
+\begin{equation}
+\boxed{\;
+H(a)^2=H_0^2\left[\Om_r a^{-4}+\Om_m a^{-3}+\Om_k a^{-2}+\Om_\Lambda\right]\;}
+\label{eq:ch01:Ha}
+\end{equation}
+を得る。$a=1/(1+z)$ で $H(z)$ と書いてもよい。各成分の密度は $a$ の異なるべきで変わるので、過去にさかのぼるほど $w$ の大きい成分が効く（図\ref{fig:ch01:rho}）。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=11cm, height=7cm,
+  xmode=log, ymode=log,
+  xmin=1e-6, xmax=10, ymin=1e-2, ymax=1e17,
+  xlabel={$a$}, ylabel={$\rho/\rho_{c,0}$},
+  axis lines=left, tick label style={font=\small},
+  domain=1e-6:10, samples=60]
+  \addplot[red!70!black, thick] {9.1e-5*x^(-4)};
+  \addplot[blue!70!black, thick] {0.315*x^(-3)};
+  \addplot[green!40!black, thick] {0.685};
+  \draw[dashed,gray] (axis cs:2.9e-4,1e-2) -- (axis cs:2.9e-4,1e17);
+  \draw[dashed,gray] (axis cs:0.77,1e-2) -- (axis cs:0.77,1e17);
+  \node[red!70!black,font=\small,anchor=west] at (axis cs:4e-6,1e12) {放射 $a^{-4}$};
+  \node[blue!70!black,font=\small] at (axis cs:2e-5,3e8) {物質 $a^{-3}$};
+  \node[green!40!black,font=\small] at (axis cs:3e-4,2.5) {真空エネルギー};
+  \node[gray,font=\scriptsize,anchor=west] at (axis cs:3.2e-4,1e15) {$a_{\mathrm{eq}}\simeq2.9\times10^{-4}$};
+  \node[gray,font=\scriptsize,anchor=east] at (axis cs:0.7,1e12) {$a_{m\Lambda}\simeq0.77$};
+\end{axis}
+\end{tikzpicture}
+\caption{各成分のエネルギー密度のスケール因子依存性（$\Om_r=9.1\times10^{-5}$, $\Om_m=0.315$, $\Om_\Lambda=0.685$）。過去から順に、放射優勢期、物質優勢期、真空エネルギー優勢期が続く。}
+\label{fig:ch01:rho}
+\end{figure}
+
+\paragraph{物質・放射等価。}放射と物質の密度が等しくなる時期は
+\begin{equation}
+a_{\mathrm{eq}}=\frac{\Om_r}{\Om_m}=\frac{4.15\times10^{-5}}{0.143}\simeq2.9\times10^{-4},\qquad
+1+z_{\mathrm{eq}}\simeq3400
+\label{eq:ch01:aeq}
+\end{equation}
+（数値は表\ref{tab:appA:params}の $\Om h^2$ の比）。これより前が\term{放射優勢期}{radiation domination}で、第\ref{ch:ch02}章から第\ref{ch:ch06}章で扱う熱史（WIMP の凍結は $z\sim10^{13}$、元素合成は $z\sim10^9$）はすべてこの時期に起こる。
+
+\paragraph{物質・真空エネルギー等価。}$\rho_m=\rho_\Lambda$ となるのは $a_{m\Lambda}=(\Om_m/\Om_\Lambda)^{1/3}\simeq0.77$（$z\simeq0.30$）で、宇宙は「ごく最近」真空エネルギー優勢期に入った。
+
+%================================================
+\section{放射優勢期・物質優勢期の解とハッブル時間 $H^{-1}$}\label{sec:ch01:solutions}
+%================================================
+
+\subsection{1成分の平坦な宇宙}
+$k=0$ で $w$ の成分1つが優勢なとき、$H^2\propto a^{-3(1+w)}$ より $\dot a\propto a^{1-3(1+w)/2}$。$w>-1$ なら $a(0)=0$ として積分して
+\begin{equation}
+a(t)\propto t^{\frac{2}{3(1+w)}},\qquad H=\frac{2}{3(1+w)\,t}
+\label{eq:ch01:power}
+\end{equation}
+を得る。
+\begin{itemize}
+  \item 放射優勢期（$w=1/3$）：$a\propto t^{1/2}$, $H=1/(2t)$。
+  \item 物質優勢期（$w=0$）：$a\propto t^{2/3}$, $H=2/(3t)$（アインシュタイン・ド・ジッター宇宙）。
+  \item 真空エネルギー優勢期（$w=-1$）：$H=H_\Lambda=\sqrt{8\pi G\rho_\Lambda/3}$ が一定で、$a\propto\ee^{H_\Lambda t}$（ド・ジッター宇宙）。
+\end{itemize}
+\begin{note}
+$\dot a=Ca^{1-n/2}$, $n=3(1+w)$ とおく。$a^{n/2-1}\diff a=C\,\diff t$ を積分して $\frac2na^{n/2}=Ct$（積分定数は $a(0)=0$ で $0$）。よって $a\propto t^{2/n}$、$H=\dot a/a=\frac{2}{n}\frac1t$。
+\end{note}
+
+$w>-1/3$ の成分が優勢なら、時間をさかのぼると有限の過去 $t=0$ で $a\to0$、$\rho\to\infty$ となる。これが\term{ビッグバン特異点}{Big Bang singularity}である（実際には、ある高いエネルギーで古典的な一般相対論の適用限界を超える）。放射優勢期の時刻と温度の関係は第\ref{ch:ch02}章で $\rho_r(T)$ を求めてから導く（目安は $t\sim1\,\mathrm s\,(T/1\,\MeV)^{-2}$）。
+
+\subsection{放射＋物質の厳密解}
+物質・放射等価をまたぐ時期は、$k=0$, $\Om_\Lambda$ を無視して
+\begin{equation}
+H^2=H_0^2\left(\Om_ra^{-4}+\Om_ma^{-3}\right)
+\label{eq:ch01:H-rm}
+\end{equation}
+を解けばよい。共形時間 \eqref{eq:ch01:eta} を使うと $(\diff a/\diff\eta)^2=a^4H^2=H_0^2(\Om_r+\Om_ma)$ となり、
+\begin{equation}
+a(\eta)=H_0\sqrt{\Om_r}\,\eta+\frac{H_0^2\Om_m}{4}\eta^2
+=a_{\mathrm{eq}}\left[2\frac{\eta}{\eta_*}+\left(\frac{\eta}{\eta_*}\right)^2\right],\qquad
+\eta_*=\frac{2\sqrt{a_{\mathrm{eq}}}}{H_0\sqrt{\Om_m}}
+\label{eq:ch01:a-eta}
+\end{equation}
+と解ける。$\eta\ll\eta_*$ で $a\propto\eta\propto t^{1/2}$（放射優勢）、$\eta\gg\eta_*$ で $a\propto\eta^2\propto t^{2/3}$（物質優勢）に移り変わる。
+\begin{note}
+$a=A\eta+B\eta^2$ を代入すると $(\diff a/\diff\eta)^2=A^2+4AB\eta+4B^2\eta^2$。右辺は $H_0^2\Om_r+H_0^2\Om_m(A\eta+B\eta^2)$。係数を比べて $A^2=H_0^2\Om_r$, $4AB=H_0^2\Om_mA$（すなわち $B=H_0^2\Om_m/4$）、$\eta^2$ の係数 $4B^2=H_0^2\Om_mB$ も同じ条件。$a_{\mathrm{eq}}=\Om_r/\Om_m$ を使って $A=2a_{\mathrm{eq}}/\eta_*$, $B=a_{\mathrm{eq}}/\eta_*^2$ と書き直せる。また $\eta=\eta_*(\sqrt2-1)$ で $a=a_{\mathrm{eq}}$。
+\end{note}
+
+\subsection{ハッブル時間とハッブル半径}
+$H$ は質量次元 $1$ の量で、$H^{-1}$ は宇宙の膨張の典型的な時間スケール、すなわち $a$ が $\ee$ 倍程度に変わる時間である。これを\term{ハッブル時間}{Hubble time}と呼び、$cH^{-1}$ を\term{ハッブル半径}{Hubble radius}と呼ぶ。現在の値は
+\begin{equation}
+H_0^{-1}=9.78\,h^{-1}\,\Gyr\simeq14.5\,\Gyr,\qquad
+cH_0^{-1}=2998\,h^{-1}\,\Mpc\simeq4.4\,\mathrm{Gpc}
+\label{eq:ch01:hubbletime}
+\end{equation}
+（$h=0.674$）。\eqref{eq:ch01:power} より、$w>-1/3$ の成分が優勢な時期にはハッブル時間と宇宙の年齢は同程度（放射優勢期 $t=1/(2H)$、物質優勢期 $t=2/(3H)$）である。
+
+ハッブル時間が重要なのは、第\ref{ch:ch03}章で見るように、粒子の反応率 $\Gamma$ と $H$ を比べることで、その反応が熱平衡を保てるか（$\Gamma\gg H$）、膨張に取り残されるか（$\Gamma\ll H$）が決まるからである。また、ハッブル半径より大きいスケールの間では、ハッブル時間のうちに因果的な影響を及ぼし合えない。
+
+\subsection{宇宙の年齢}
+$\diff t=\diff a/(aH)$ を積分して、宇宙の年齢は
+\begin{equation}
+t_0=\int_0^1\frac{\diff a}{aH(a)}=\int_0^\infty\frac{\diff z}{(1+z)H(z)} .
+\label{eq:ch01:age}
+\end{equation}
+放射の寄与（$a<a_{\mathrm{eq}}$）は無視でき、平坦な物質＋真空エネルギーの宇宙では解析的に積分できて
+\begin{equation}
+t_0=\frac{2}{3H_0\sqrt{\Om_\Lambda}}\,\mathrm{arcsinh}\sqrt{\frac{\Om_\Lambda}{\Om_m}}
+\simeq13.8\,\Gyr
+\label{eq:ch01:age-lcdm}
+\end{equation}
+（$\Om_m=0.315$, $\Om_\Lambda=0.685$, $h=0.674$）。真空エネルギーがなければ（$\Om_m=1$）$t_0=2/(3H_0)\simeq9.7\,\Gyr$ で、最古の星の年齢（$\sim13\,\Gyr$）より短くなってしまう。
+\begin{note}
+$H=H_0\sqrt{\Om_ma^{-3}+\Om_\Lambda}$ のとき $t_0=\int_0^1\diff a\,a^{1/2}/(H_0\sqrt{\Om_m+\Om_\Lambda a^3})$。$u=\sqrt{\Om_\Lambda/\Om_m}\,a^{3/2}$ とおくと $\diff u=\frac32\sqrt{\Om_\Lambda/\Om_m}\,a^{1/2}\diff a$ なので
+$t_0=\frac{2}{3H_0\sqrt{\Om_\Lambda}}\int_0^{u_0}\frac{\diff u}{\sqrt{1+u^2}}$、$u_0=\sqrt{\Om_\Lambda/\Om_m}$。数値：$H_0^{-1}=14.51\,\Gyr$, $\sqrt{\Om_\Lambda}=0.828$, $\mathrm{arcsinh}(1.475)=1.181$ より $t_0=\frac23\times14.51/0.828\times1.181=13.8\,\Gyr$。
+$\Om_m\to1$ の極限では $\mathrm{arcsinh}\,u_0\simeq u_0$ となり $t_0\to2/(3H_0)$。
+\end{note}
+
+\subsection{減速パラメータと加速膨張}
+加速度方程式 \eqref{eq:ch01:friedmann2} を現在の値で無次元化した\term{減速パラメータ}{deceleration parameter}
+\begin{equation}
+q_0\equiv-\frac{\ddot a\,a}{\dot a^2}\bigg|_{t_0}=\frac12\sum_I\Om_I(1+3w_I)
+=\Om_r+\frac{\Om_m}{2}-\Om_\Lambda\simeq-0.53
+\label{eq:ch01:q0}
+\end{equation}
+は負で、現在の宇宙は加速膨張している。減速から加速に転じたのは $\ddot a=0$、すなわち $\Om_ma^{-3}=2\Om_\Lambda$ となる $a=(\Om_m/2\Om_\Lambda)^{1/3}\simeq0.61$（$z\simeq0.63$）である。
+
+\subsection{粒子ホライズン}
+時刻 $t$ までに光が進める共動距離は $\eta(t)=\int_0^t\diff t'/a(t')$ で、これより遠い領域とはそれまでに一度も因果的に接触していない。固有距離に直した
+\begin{equation}
+d_{\mathrm{hor}}(t)=a(t)\int_0^t\frac{\diff t'}{a(t')}
+\label{eq:ch01:horizon}
+\end{equation}
+を\term{粒子ホライズン}{particle horizon}と呼ぶ。\eqref{eq:ch01:power} を入れると、放射優勢期で $d_{\mathrm{hor}}=2t=H^{-1}$、物質優勢期で $d_{\mathrm{hor}}=3t=2H^{-1}$ となり、ホライズンとハッブル半径は同程度である。ただし両者は概念として異なる：粒子ホライズンは過去の全歴史で決まり、ハッブル半径はその時刻の膨張率だけで決まる。
+\begin{note}
+$a\propto t^{\alpha}$（$\alpha<1$）なら $\int_0^t\diff t'/t'^{\alpha}=t^{1-\alpha}/(1-\alpha)$ なので $d_{\mathrm{hor}}=t/(1-\alpha)$。$\alpha=1/2$ で $2t$、$\alpha=2/3$ で $3t$。$H=\alpha/t$ を使えば $d_{\mathrm{hor}}=\frac{\alpha}{1-\alpha}H^{-1}$。
+\end{note}
+
+%================================================
+\section*{この章のまとめ}
+%================================================
+\begin{itemize}
+  \item 宇宙原理（仮定\ref{asm:cosmo}）から、時空は FLRW 計量 \eqref{eq:ch01:flrw} に決まる。自由度はスケール因子 $a(t)$ と空間曲率 $k$ だけ。
+  \item 共動観測者は自由落下し、物理的な運動量は $p\propto1/a$ で赤方偏移する。光の赤方偏移は $1+z=1/a$。
+  \item アインシュタイン方程式と完全流体から、フリードマン方程式 $H^2=\frac{8\pi G}{3}\rho-k/a^2$ と連続の式 $\dot\rho+3H(\rho+p)=0$ を得る。
+  \item 状態方程式 $p=w\rho$ の成分は $\rho\propto a^{-3(1+w)}$：放射 $a^{-4}$、物質 $a^{-3}$、真空エネルギーは一定。$H(a)$ は \eqref{eq:ch01:Ha}。
+  \item 放射優勢期は $a\propto t^{1/2}$, $H=1/(2t)$。熱史（第\ref{ch:ch02}章以降）はこの時期に起こる。物質・放射等価は $z_{\mathrm{eq}}\simeq3400$。
+  \item ハッブル時間 $H^{-1}$ は膨張の時間スケールで、反応率と比べて熱平衡・脱結合を判定する基準になる（第\ref{ch:ch03}章）。
+\end{itemize}
+
+\section*{文献案内}
+FLRW 計量の導出は \cite{carroll} 第8章、\cite{weinberg-cosmo} 第1章が詳しい。フリードマン方程式と各時期の解、距離の定義は \cite{dodelson} 第2章、\cite{baumann} 第2章を参照。

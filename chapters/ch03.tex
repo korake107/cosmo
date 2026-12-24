@@ -1,0 +1,467 @@
+\chapter{素粒子反応と初期宇宙}\label{ch:ch03}
+
+\begin{prereq}
+第\ref{ch:ch02}章。\S\ref{sec:ch03:s2}は場の量子論の断面積・崩壊率の公式を使う。
+\end{prereq}
+
+第\ref{ch:ch02}章では、すべての粒子種が熱平衡にあると仮定した（仮定\ref{asm:thermal}）。この章では、その仮定が\textbf{いつ成り立ち、いつ破れるか}を、素粒子の反応率と宇宙の膨張率の比較で判定する。標準模型の相互作用の強さから反応率を見積もり（\S\ref{sec:ch03:s1}, \S\ref{sec:ch03:s2}）、$\Gamma/H$ の大小で平衡と脱結合を読む（\S\ref{sec:ch03:s3}）。平衡には運動量分布の平衡と粒子数の平衡の2段階があることを見たあと（\S\ref{sec:ch03:s4}）、両者を一般的に扱うボルツマン方程式を導く（\S\ref{sec:ch03:s5}）。最後に、ニュートリノの脱結合と $e^\pm$ 対消滅を計算し、第\ref{ch:ch02}章で先に使った $T_\nu/T_\gamma=(4/11)^{1/3}$ の前提を検証する（\S\ref{sec:ch03:s6}）。
+
+本章で新たに置く仮定は、衝突項の簡単化に使う仮定\ref{asm:boltz}だけである。
+
+%================================================
+\section{初期宇宙の粒子と相互作用 ―― 標準模型が熱史に入る場所}\label{sec:ch03:s1}
+%================================================
+
+\subsection{相互作用の強さと反応率の次元解析}
+初期宇宙のプラズマの中で、粒子種 $i$ の1個が単位時間に起こす反応の回数を\term{反応率}{interaction rate} $\Gamma_i$ と呼ぶ。標的となる粒子の数密度を $n$、反応の断面積を $\sigma$、相対速度を $v$ とすると
+\begin{equation}
+\Gamma=n\,\sigma\,v
+\label{eq:ch03:Gamma-def}
+\end{equation}
+である（熱平均の正確な定義は\S\ref{sec:ch03:s2}）。相対論的なプラズマでは $n\sim T^3$, $v\sim1$ で、$\sigma$ は相互作用の種類で決まる。温度 $T$ が唯一のエネルギースケールなら、次元解析で $\sigma$ の $T$ 依存性がわかる。
+
+\begin{itemize}
+  \item \textbf{質量 $0$ のゲージボソンを交換する反応}（電磁相互作用、強い相互作用、$T\gg m_W$ での弱い相互作用）：振幅は結合定数 $g$ の2乗に比例し、$\sigma\sim\alpha^2/T^2$（$\alpha=g^2/4\pi$）。よって
+  \begin{equation}
+  \Gamma\sim\alpha^2\,T .
+  \label{eq:ch03:Gamma-gauge}
+  \end{equation}
+  \item \textbf{重いゲージボソンを交換する反応}（$T\ll m_W$ の弱い相互作用）：$W,Z$ の伝播関数が $1/(q^2+m_W^2)\simeq1/m_W^2$ となり、4フェルミ相互作用で書ける。フェルミ定数 $G_F/\sqrt2=g^2/8m_W^2$、$G_F=1.166\times10^{-5}\,\GeV^{-2}$ は質量次元 $-2$ なので、$\sigma\sim G_F^2T^2$、
+  \begin{equation}
+  \Gamma\sim G_F^2\,T^5 .
+  \label{eq:ch03:Gamma-weak}
+  \end{equation}
+\end{itemize}
+代表的な反応のファインマン図を図\ref{fig:ch03:processes}に示す。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.85, transform shape]
+\begin{feynhand}
+  \vertex (a) at (-2.2, 1.1) {$e^-$};
+  \vertex (b) at (-2.2,-1.1) {$e^+$};
+  \vertex (c) at ( 2.2, 1.1) {$\mu^-$};
+  \vertex (d) at ( 2.2,-1.1) {$\mu^+$};
+  \vertex (v1) at (-0.8,0); \vertex (v2) at (0.8,0);
+  \propag [fer] (a) to (v1); \propag [fer] (v1) to (b);
+  \propag [pho] (v1) to [edge label=$\gamma$] (v2);
+  \propag [fer] (d) to (v2); \propag [fer] (v2) to (c);
+\end{feynhand}
+\node at (0,-1.8) {(a) 電磁相互作用 $\sigma\sim\alpha^2/T^2$};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[scale=0.85, transform shape]
+\begin{feynhand}
+  \vertex (a) at (-1.8, 1.1) {$\nu$};
+  \vertex (b) at (-1.8,-1.1) {$e^-$};
+  \vertex (c) at ( 1.8, 1.1) {$\nu$};
+  \vertex (d) at ( 1.8,-1.1) {$e^-$};
+  \vertex (v1) at (0,0.7); \vertex (v2) at (0,-0.7);
+  \propag [fer] (a) to (v1); \propag [fer] (v1) to (c);
+  \propag [fer] (b) to (v2); \propag [fer] (v2) to (d);
+  \propag [bos] (v1) to [edge label=$Z$] (v2);
+\end{feynhand}
+\node at (0,-1.8) {(b) 弱い中性カレント $\sigma\sim G_F^2T^2$};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[scale=0.85, transform shape]
+\begin{feynhand}
+  \vertex (a) at (-1.8, 0) {$n$};
+  \vertex (v1) at (0,0);
+  \vertex (c) at ( 1.6, 0.9) {$p$};
+  \vertex (v2) at (1.0,-0.8);
+  \vertex (e) at (2.2,-0.3) {$e^-$};
+  \vertex (f) at (2.2,-1.4) {$\bar\nu_e$};
+  \propag [fer] (a) to (v1); \propag [fer] (v1) to (c);
+  \propag [bos] (v1) to [edge label'=$W^-$] (v2);
+  \propag [fer] (v2) to (e); \propag [fer] (f) to (v2);
+\end{feynhand}
+\node at (0.3,-1.8) {(c) 中性子のベータ崩壊};
+\end{tikzpicture}
+\caption{熱史に効く標準模型の反応の例。(a) は $T\lesssim100\,\MeV$ まで $\mu^\pm$ を熱平衡に保つ。(b) はニュートリノを熱平衡に保つ反応で、$T\sim\MeV$ で止まる（\S\ref{sec:ch03:s6}）。(c) と同じ頂点で書ける $n\nu_e\leftrightarrow pe^-$ などが中性子・陽子比を決める（第\ref{ch:ch04}章）。}
+\label{fig:ch03:processes}
+\end{figure}
+
+\subsection{膨張率との比較：標準模型が熱平衡に入る温度}
+放射優勢期の膨張率は $H\simeq1.66\gs^{1/2}T^2/\Mpl$（\eqref{eq:ch02:HT}）で、$T^2$ に比例する。これを \eqref{eq:ch03:Gamma-gauge}\eqref{eq:ch03:Gamma-weak} と比べると、次のことがわかる。
+\begin{itemize}
+  \item \textbf{ゲージ相互作用}：$\Gamma/H\sim\alpha^2\Mpl/T$ は低温ほど大きい。$\alpha\sim1/40$ とすると、$T\lesssim\alpha^2\Mpl/(1.66\gs^{1/2})\sim10^{14}\,\GeV$ でゲージ相互作用は熱平衡を保つ。これより高温では、ゲージ相互作用ですら膨張に追いつかない。
+  \item \textbf{弱い相互作用（$T\ll m_W$）}：$\Gamma/H\sim G_F^2\Mpl T^3$ は低温ほど急激に小さくなり、$T\sim1\,\MeV$ で $1$ を切る（\S\ref{sec:ch03:s3}）。
+  \item \textbf{湯川相互作用}：電子の湯川結合 $y_e\simeq3\times10^{-6}$ のように小さい結合では、$\Gamma\sim y_e^2T$ が $H$ を超えるのは $T\lesssim10^{5}\,\GeV$ 程度になる。それより高温では右巻き電子のカイラリティを反転させる反応が平衡にない。
+\end{itemize}
+\begin{note}
+$\alpha^2T=1.66\gs^{1/2}T^2/\Mpl$ を解いて $T=\alpha^2\Mpl/(1.66\gs^{1/2})$。$\alpha=1/40$, $\gs=106.75$ で $6.25\times10^{-4}\times1.22\times10^{19}/17.1\,\GeV\simeq4\times10^{14}\,\GeV$。湯川の場合は $\alpha^2$ を $y_e^2$ に（係数は $\sim10^{-2}$ 程度）置き換えて $10^{19}\times10^{-11}\times10^{-2}/17\sim10^5\,\GeV$。いずれも係数は桁の目安。
+\end{note}
+
+このように、熱史で効くのは「強い相互作用は常に平衡」「電磁相互作用は電荷をもつ粒子が十分ある限り平衡」「弱い相互作用は $\MeV$ スケールで脱結合」という序列である。第\ref{ch:ch02}章の仮定\ref{asm:thermal}(T1) は、$10^{14}\,\GeV\gtrsim T\gtrsim1\,\MeV$ ではすべての標準模型粒子について成り立ち、それより低温ではニュートリノから順に破れていく。
+
+%================================================
+\section{散乱・対消滅・崩壊の反応率と熱平均 $\langle\sigma v\rangle$}\label{sec:ch03:s2}
+%================================================
+
+\subsection{断面積と反応率}
+粒子1と粒子2が衝突して終状態 $X$ になる反応 $1+2\to X$ を考える。重心系のエネルギーの2乗を $s=-(P_1+P_2)^2$ とすると、断面積は場の量子論の公式
+\begin{equation}
+\sigma(s)=\frac{1}{4F}\int|\mathcal M|^2\,\diff\Phi_X,\qquad
+F=\sqrt{(P_1\cdot P_2)^2-m_1^2m_2^2}
+\label{eq:ch03:sigma}
+\end{equation}
+で与えられる（$\diff\Phi_X$ は終状態のローレンツ不変な位相空間、$|\mathcal M|^2$ は始状態のスピンについて平均し終状態について和をとったもの）。たとえば $e^+e^-\to\mu^+\mu^-$（図\ref{fig:ch03:processes}(a)）は、質量を無視して $\sigma=4\pi\alpha^2/3s$。
+
+運動量 $\bm p_1,\bm p_2$ の2粒子の反応の頻度は、単位体積あたり $\sigma v_{\mathrm{M\o l}}\,\diff n_1\diff n_2$ である。ここで
+\begin{equation}
+v_{\mathrm{M\o l}}\equiv\frac{F}{E_1E_2}
+\label{eq:ch03:vmol}
+\end{equation}
+は\term{メラー速度}{M{\o}ller velocity}で、非相対論的極限では相対速度 $|\bm v_1-\bm v_2|$ に一致する。$\sigma v_{\mathrm{M\o l}}$ は $\sigma$ と同じくローレンツ不変な $F$ を使って書かれているので、反応の頻度は観測者によらずに定まる。
+
+\subsection{熱平均}
+熱平衡にある気体では、運動量について平均した
+\begin{equation}
+\langle\sigma v\rangle\equiv\frac{\displaystyle\int\diff^3p_1\diff^3p_2\,f_1f_2\,\sigma v_{\mathrm{M\o l}}}{\displaystyle\int\diff^3p_1\diff^3p_2\,f_1f_2}
+\label{eq:ch03:sigmav}
+\end{equation}
+を使う。粒子1の1個あたりの反応率と、単位体積・単位時間あたりの反応数は
+\begin{equation}
+\Gamma_1=n_2\langle\sigma v\rangle,\qquad
+\frac{\text{反応数}}{\text{体積}\cdot\text{時間}}=n_1n_2\langle\sigma v\rangle
+\label{eq:ch03:rate}
+\end{equation}
+である（1と2が同種粒子なら右の式に $1/2$ が付く）。
+
+\paragraph{非相対論的な粒子の対消滅。}質量 $m$ の粒子どうしの対消滅で、相対速度 $v$ が小さいときには $\sigma v$ を
+\begin{equation}
+\sigma v=a+b\,v^2+O(v^4)
+\label{eq:ch03:sv-expand}
+\end{equation}
+と展開できる。$a$ は軌道角運動量 $L=0$ の\term{$s$ 波}{$s$-wave}、$b$ は主に $L=1$ の\term{$p$ 波}{$p$-wave}の寄与である。マクスウェル・ボルツマン分布で平均すると $\langle v^2\rangle=6T/m$ なので
+\begin{equation}
+\boxed{\;\langle\sigma v\rangle\simeq a+6b\,\frac{T}{m}\;}
+\label{eq:ch03:sv-thermal}
+\end{equation}
+を得る。第\ref{ch:ch06}章で、凍結時（$T/m\sim1/20$）と現在の銀河（$v\sim10^{-3}$）でこの値がどう違うかが重要になる。
+\begin{note}
+2粒子の重心運動と相対運動に分けると、相対運動は換算質量 $m/2$ の粒子の運動で、そのマクスウェル分布の温度も $T$。等分配則より $\frac12\cdot\frac m2\langle v^2\rangle=\frac32T$、すなわち $\langle v^2\rangle=6T/m$。各粒子の $\langle v_i^2\rangle=3T/m$ の2倍である（$\langle\bm v_1\cdot\bm v_2\rangle=0$）。
+\end{note}
+
+\paragraph{一般の温度での熱平均。}$m\sim T$ の領域も含めて、同種粒子の対消滅でマクスウェル・ボルツマン分布を仮定すると、\eqref{eq:ch03:sigmav} の6重積分は $s$ についての1重積分にまとまる：
+\begin{equation}
+\langle\sigma v\rangle=\frac{1}{8m^4T\,K_2^2(m/T)}\int_{4m^2}^\infty\diff s\;\sigma(s)\,(s-4m^2)\sqrt s\,K_1\!\left(\frac{\sqrt s}{T}\right)
+\label{eq:ch03:gondolo}
+\end{equation}
+（$K_\nu$ は修正ベッセル関数）。これは共鳴（$s$ チャンネルの粒子の質量 $\simeq2m$）やしきい値の近くで \eqref{eq:ch03:sv-thermal} の展開が使えないときに必要になる（第\ref{ch:ch07}章のヒッグス共鳴）。導出は文献 \cite{gondolo-gelmini} を参照。
+
+\subsection{崩壊率}
+静止系での崩壊率（寿命の逆数）が $\Gamma_D$ の粒子は、エネルギー $E$ で動いていると時間の遅れで $\Gamma_Dm/E$ の率で崩壊する。熱平均すると
+\begin{equation}
+\langle\Gamma_D\rangle=\Gamma_D\left\langle\frac mE\right\rangle=\Gamma_D\,\frac{K_1(m/T)}{K_2(m/T)}
+\label{eq:ch03:decay}
+\end{equation}
+（マクスウェル・ボルツマン分布のとき）。$T\ll m$ で $\langle\Gamma_D\rangle\to\Gamma_D$、$T\gg m$ で $\langle\Gamma_D\rangle\simeq\Gamma_Dm/2T$。
+
+%================================================
+\section{反応率と膨張率の競争 ―― $\Gamma/H$ で読む熱平衡と脱結合}\label{sec:ch03:s3}
+%================================================
+
+\subsection{判定の基準}
+反応率 $\Gamma$ はその反応の時間スケール $\Gamma^{-1}$ を、膨張率 $H$ は温度や密度が変わる時間スケール $H^{-1}$ を与える。
+\begin{itemize}
+  \item $\Gamma\gg H$：膨張で条件が変わる間に反応が何度も起こるので、分布は各時刻の温度での平衡分布に追従する。
+  \item $\Gamma\ll H$：反応は事実上起こらず、粒子は自由に運動する（\eqref{eq:ch02:freestream}）。
+\end{itemize}
+平衡から外れる温度 $T_{\mathrm{dec}}$ は
+\begin{equation}
+\boxed{\;\Gamma(T_{\mathrm{dec}})\simeq H(T_{\mathrm{dec}})\;}
+\label{eq:ch03:criterion}
+\end{equation}
+で見積もる。これを\term{脱結合}{decoupling}（あるいは\term{凍結}{freeze-out}）の条件と呼ぶ。
+
+この基準の意味は、残りの反応回数を数えるとはっきりする。時刻 $t$ 以降に1個の粒子が起こす反応の回数は $N(t)=\int_t^\infty\Gamma\,\diff t'$。放射優勢期で $\gs$ が一定、$\Gamma\propto T^n$（$n>2$）とすると
+\begin{equation}
+N(T)=\frac{1}{n-2}\,\frac{\Gamma}{H}\bigg|_T
+\label{eq:ch03:Ncoll}
+\end{equation}
+となる。$\Gamma=H$ のときに残っている反応は高々1回程度で、それ以降は平衡を回復できない。
+\begin{note}
+$T\propto1/a$ より $\diff t=-\diff T/(HT)$。$\Gamma/H\propto T^{n-2}$ なので
+$N=\int_0^T\frac{\Gamma(T')}{H(T')}\frac{\diff T'}{T'}=\frac{\Gamma}{H}\Big|_T\int_0^T\left(\frac{T'}{T}\right)^{n-2}\frac{\diff T'}{T'}=\frac{1}{n-2}\frac{\Gamma}{H}\Big|_T$。
+弱い相互作用（$n=5$）なら $N=\Gamma/3H$。$n\le2$ だと積分が低温側で発散し、むしろ低温ほど平衡に近づく（ゲージ相互作用の場合）。
+\end{note}
+
+\subsection{ニュートリノ脱結合の概算}
+ニュートリノを電子・陽電子と結びつける反応（図\ref{fig:ch03:processes}(b) など）の反応率を $\Gamma_\nu\simeq G_F^2T^5$ と書くと、
+\begin{equation}
+\frac{\Gamma_\nu}{H}\simeq\frac{G_F^2T^5}{1.66\gs^{1/2}T^2/\Mpl}=\left(\frac{T}{T_{\mathrm{dec}}}\right)^3,\qquad
+T_{\mathrm{dec}}\simeq\left(\frac{1.66\gs^{1/2}}{G_F^2\Mpl}\right)^{1/3}\simeq1.5\,\MeV
+\label{eq:ch03:Tdec-nu}
+\end{equation}
+（$\gs=10.75$）。重力の弱さ（$\Mpl$）と弱い相互作用の弱さ（$G_F$）の組み合わせで、ちょうど $\MeV$ のスケールが現れる。これは電子の質量 $m_e=0.511\,\MeV$ や、中性子と陽子の質量差 $Q=1.293\,\MeV$ と同程度であり、この偶然が元素合成の結果を大きく左右する（第\ref{ch:ch04}章）。
+\begin{note}
+$G_F^2\Mpl=(1.166\times10^{-5})^2\times1.221\times10^{19}\,\GeV^{-3}=1.66\times10^{9}\,\GeV^{-3}$、$1.66\sqrt{10.75}=5.44$。よって $T_{\mathrm{dec}}^3=3.28\times10^{-9}\,\GeV^3$、$T_{\mathrm{dec}}=1.5\times10^{-3}\,\GeV$。$\Gamma_\nu$ の $O(1)$ の係数（\S\ref{sec:ch03:s6}）は $T_{\mathrm{dec}}$ に $1/3$ 乗でしか効かない。
+\end{note}
+
+%================================================
+\section{運動学的平衡と化学平衡 ―― 温度を保つ反応と粒子数を変える反応}\label{sec:ch03:s4}
+%================================================
+
+熱平衡の仮定\ref{asm:thermal}(T1) は、実は2つの条件に分けられる。
+
+\begin{mydef}{運動学的平衡と化学平衡}{kinchem}
+\begin{itemize}
+  \item \textbf{運動学的平衡}（kinetic equilibrium）：粒子種 $i$ の運動量分布が、プラズマと共通の温度 $T$ の平衡分布 \eqref{eq:ch02:f} の形をしている。化学ポテンシャル $\mu_i$ は任意でよい。弾性散乱 $i+X\to i+X$ のように、粒子数を変えずに運動量をやりとりする反応で保たれる。
+  \item \textbf{化学平衡}（chemical equilibrium）：粒子数を変える反応 $1+2\leftrightarrow3+4$ について、化学ポテンシャルが
+  \begin{equation}
+  \mu_1+\mu_2=\mu_3+\mu_4
+  \label{eq:ch03:chem}
+  \end{equation}
+  を満たす。対消滅・対生成や崩壊・逆崩壊で保たれる。
+\end{itemize}
+\end{mydef}
+
+\paragraph{化学ポテンシャルの決まり方。}光子は $e^-\to e^-\gamma$ の制動放射や $e\gamma\to e\gamma\gamma$ の2重コンプトン散乱でいくらでも生成・吸収されるので、化学平衡のもとで $\mu_\gamma=0$。すると $e^+e^-\leftrightarrow\gamma\gamma$ の化学平衡から $\mu_{e^+}=-\mu_{e^-}$。一般に、$\gamma\gamma$ や $\gamma$ に対消滅できる粒子・反粒子の対は $\mu_{\bar X}=-\mu_X$ を満たし、残る独立な化学ポテンシャルは保存量（電荷、バリオン数、レプトン数）の数だけになる。仮定\ref{asm:thermal}(T3) はこれらがすべて小さいという仮定である。
+
+\paragraph{サハの式。}化学平衡の条件は、数密度の関係として書き直すと便利である。マクスウェル・ボルツマン近似で、粒子種 $i$ の数密度を $\mu_i=0$ のときの値 $n_i^{(0)}$ を使って
+\begin{equation}
+n_i=\ee^{\mu_i/T}\,n_i^{(0)}
+\label{eq:ch03:n-mu}
+\end{equation}
+と書く（$n_i^{(0)}$ は \eqref{eq:ch02:rel} や \eqref{eq:ch02:NR} で $\mu=0$ としたもの）。\eqref{eq:ch03:chem} の両辺の指数をとると
+\begin{equation}
+\boxed{\;\frac{n_3n_4}{n_1n_2}=\frac{n_3^{(0)}n_4^{(0)}}{n_1^{(0)}n_2^{(0)}}\;}
+\label{eq:ch03:saha}
+\end{equation}
+を得る。右辺は温度と質量だけで決まる。これを\term{サハの式}{Saha equation}と呼ぶ（もともとは電離平衡 $e^-+p\leftrightarrow\mathrm H+\gamma$ に対して導かれた）。第\ref{ch:ch04}章では重水素の合成 $n+p\leftrightarrow\mathrm D+\gamma$ にこの式を使う。第\ref{ch:ch02}章で触れた再結合も同じ式で扱える。
+
+\paragraph{2つの平衡が別々に破れる例。}粒子数を変える反応と弾性散乱は一般に反応率が違うので、2つの平衡は別の時期に破れる。
+\begin{itemize}
+  \item \textbf{WIMP ダークマター}：対消滅 $\chi\chi\to f\bar f$ の率は非相対論的な $\chi$ の数密度 $n_\chi\propto\ee^{-m_\chi/T}$ に比例して急激に落ちるので、$T\sim m_\chi/20$ で化学平衡が破れる（第\ref{ch:ch06}章）。一方、弾性散乱 $\chi f\to\chi f$ の率は大量にある相対論的な $f$ の数密度 $n_f\sim T^3$ に比例するので、運動学的平衡はずっと後（典型的には $T\sim\MeV$--$\GeV$）まで保たれる。この間 $\chi$ は $\mu_\chi>0$ をもつ平衡分布にしたがう。
+  \item \textbf{CMB 光子}：再結合のあと、光子は電子との散乱をやめるが、それ以前に $z\sim10^6$ で光子数を変える反応（2重コンプトン散乱、制動放射）が止まっている。それ以後に光子にエネルギーが注入されると、CMB のスペクトルは $\mu\neq0$ の分布に歪む。観測ではこの歪みは $|\mu|\lesssim10^{-4}$ に制限されている。
+\end{itemize}
+
+%================================================
+\section{膨張宇宙のボルツマン方程式 ―― 希釈項と衝突項の物理}\label{sec:ch03:s5}
+%================================================
+
+\subsection{一般形}
+分布関数 $f(t,p)$ の時間発展は、ボルツマン方程式
+\begin{equation}
+\frac{\diff f}{\diff t}=C[f]
+\label{eq:ch03:boltz-abstract}
+\end{equation}
+で決まる。左辺は粒子の軌道に沿った $f$ の変化（反応がなければ $0$、リウヴィルの定理）、右辺の\term{衝突項}{collision term} $C[f]$ は反応による変化である。一様等方な FLRW 宇宙では、$f$ は $t$ と $p$ だけの関数で、自由粒子の運動量は $\dot p=-Hp$ にしたがう（\eqref{eq:ch01:p-decay}）。したがって
+\begin{equation}
+\pdv{f}{t}-Hp\,\pdv{f}{p}=C[f].
+\label{eq:ch03:boltz-f}
+\end{equation}
+両辺を $g\int\diff^3p/(2\pi)^3$ で積分すると、数密度についての式
+\begin{equation}
+\boxed{\;\frac{1}{a^3}\frac{\diff(na^3)}{\diff t}=\dot n+3Hn=g\int\frac{\diff^3p}{(2\pi)^3}\,C[f]\;}
+\label{eq:ch03:boltz-n}
+\end{equation}
+を得る。
+\begin{note}
+左辺第2項：$-Hg\int\frac{4\pi p^2\diff p}{(2\pi)^3}p\pdv{f}{p}$ を部分積分すると $+3Hg\int\frac{4\pi p^2\diff p}{(2\pi)^3}f=3Hn$（境界項は $p^3f\to0$）。
+\end{note}
+
+\eqref{eq:ch03:boltz-n} の左辺の $3Hn$ は\term{希釈項}{dilution term}で、膨張によって体積が増える分だけ数密度が下がることを表す。反応がなければ $na^3$ が一定になる。右辺は共動体積内の粒子数を実際に変える反応の効果である。
+
+\subsection{2体反応の衝突項}
+反応 $1+2\leftrightarrow3+4$ による粒子1の衝突項は
+\begin{multline}
+\frac{1}{a^3}\frac{\diff(n_1a^3)}{\diff t}
+=\int\diff\Pi_1\diff\Pi_2\diff\Pi_3\diff\Pi_4\,(2\pi)^4\delta^4(P_1+P_2-P_3-P_4)\,|\mathcal M|^2\\
+\times\Bigl[f_3f_4(1\pm f_1)(1\pm f_2)-f_1f_2(1\pm f_3)(1\pm f_4)\Bigr]
+\label{eq:ch03:collision}
+\end{multline}
+と書ける（図\ref{fig:ch03:collision}）。ここで $\diff\Pi_i=\diff^3p_i/[(2\pi)^32E_i]$ はローレンツ不変な位相空間の体積、$|\mathcal M|^2$ は始状態・終状態のすべての内部自由度（スピンなど）について和をとった振幅の2乗で、逆反応も同じ $|\mathcal M|^2$ をもつと仮定した。$(1\pm f)$ はボース粒子の誘導放出（$+$）とフェルミ粒子のパウリ阻止（$-$）の因子である。括弧の第1項は逆反応 $3+4\to1+2$ による増加、第2項は反応 $1+2\to3+4$ による減少を表す。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{feynhand}
+  \vertex (a) at (-2, 1) {$1$};
+  \vertex (b) at (-2,-1) {$2$};
+  \vertex (c) at ( 2, 1) {$3$};
+  \vertex (d) at ( 2,-1) {$4$};
+  \vertex [grayblob] (m) at (0,0) {$\mathcal M$};
+  \propag [plain] (a) to (m); \propag [plain] (b) to (m);
+  \propag [plain] (m) to (c); \propag [plain] (m) to (d);
+\end{feynhand}
+\end{tikzpicture}
+\caption{衝突項 \eqref{eq:ch03:collision} に入る2体反応 $1+2\leftrightarrow3+4$。灰色の円は、その反応に寄与するすべてのファインマン図の和を表す。}
+\label{fig:ch03:collision}
+\end{figure}
+
+衝突項はそのままでは扱いにくいので、多くの応用で次の仮定をおく。
+\begin{myassm}{衝突項の簡単化}{boltz}
+\begin{enumerate}[label=(B\arabic*)]
+  \item \textbf{運動学的平衡}：粒子種 $1,\dots,4$ はすべて共通の温度 $T$ の運動学的平衡にあり、分布は $f_i=\ee^{\mu_i/T}\ee^{-E_i/T}$ の形をとる。
+  \item \textbf{マクスウェル・ボルツマン近似}：$f_i\ll1$ として量子統計の因子 $(1\pm f)$ を $1$ とおく。
+\end{enumerate}
+\end{myassm}
+(B1) は\S\ref{sec:ch03:s4}で見たように、化学平衡が破れた後もしばらく成り立つことが多い。(B2) は $T\ll m$ や $\mu\ll0$ でよい近似で、相対論的な粒子でも誤差は $10\,\%$ 程度である。
+
+仮定\ref{asm:boltz}のもとで、衝突項は熱平均した断面積 \eqref{eq:ch03:sigmav} で書ける：
+\begin{equation}
+\boxed{\;
+\frac{1}{a^3}\frac{\diff(n_1a^3)}{\diff t}
+=-\langle\sigma v\rangle\left[n_1n_2-\frac{n_1^{(0)}n_2^{(0)}}{n_3^{(0)}n_4^{(0)}}\,n_3n_4\right]\;}
+\label{eq:ch03:boltz-sigmav}
+\end{equation}
+ここで $\langle\sigma v\rangle$ は $1+2\to3+4$ の熱平均断面積、$n_i^{(0)}$ は \eqref{eq:ch03:n-mu} の $\mu_i=0$ での数密度である。
+\begin{note}
+エネルギー保存 $E_1+E_2=E_3+E_4$ より、(B1)(B2) のもとで
+$f_3f_4=\ee^{(\mu_3+\mu_4)/T}\ee^{-(E_1+E_2)/T}$、$f_1f_2=\ee^{(\mu_1+\mu_2)/T}\ee^{-(E_1+E_2)/T}$。
+\eqref{eq:ch03:n-mu} より $\ee^{\mu_i/T}=n_i/n_i^{(0)}$ なので、\eqref{eq:ch03:collision} の括弧は
+$\ee^{-(E_1+E_2)/T}\left[\frac{n_3n_4}{n_3^{(0)}n_4^{(0)}}-\frac{n_1n_2}{n_1^{(0)}n_2^{(0)}}\right]$。
+括弧の中は運動量によらないので積分の外に出る。残りの積分 $\int\diff\Pi_1\cdots\diff\Pi_4(2\pi)^4\delta^4|\mathcal M|^2\ee^{-(E_1+E_2)/T}$ では、$\diff\Pi_3\diff\Pi_4$ の積分が $g_1g_2\cdot4F\sigma$ を与え（\eqref{eq:ch03:sigma} の $|\mathcal M|^2$ は始状態について平均したものなので $g_1g_2$ が出る）、$g_1g_2\cdot4F\,\diff\Pi_1\diff\Pi_2=g_1g_2\frac{\diff^3p_1\diff^3p_2}{(2\pi)^6}v_{\mathrm{M\o l}}$ なので、$\int\diff n_1^{(0)}\diff n_2^{(0)}\sigma v_{\mathrm{M\o l}}=n_1^{(0)}n_2^{(0)}\langle\sigma v\rangle$ になる。よって右辺は $-n_1^{(0)}n_2^{(0)}\langle\sigma v\rangle\bigl[\frac{n_1n_2}{n_1^{(0)}n_2^{(0)}}-\frac{n_3n_4}{n_3^{(0)}n_4^{(0)}}\bigr]$ で、\eqref{eq:ch03:boltz-sigmav} を得る。
+\end{note}
+
+\subsection{方程式の読み方}
+\eqref{eq:ch03:boltz-sigmav} の左辺と右辺の大きさを比べると、\S\ref{sec:ch03:s3}の基準がそのまま出てくる。左辺は $\sim Hn_1$、右辺は $\sim\Gamma_1n_1$（$\Gamma_1=n_2\langle\sigma v\rangle$）の大きさなので、
+\begin{itemize}
+  \item $\Gamma_1\gg H$ なら、右辺の括弧はほぼ $0$ でなければならない。すなわち $n_3n_4/n_1n_2=n_3^{(0)}n_4^{(0)}/n_1^{(0)}n_2^{(0)}$、化学平衡のサハの式 \eqref{eq:ch03:saha} が成り立つ。
+  \item $\Gamma_1\ll H$ なら右辺は無視でき、$n_1a^3=$ 一定。粒子数は凍結する。
+\end{itemize}
+両者のあいだの移り変わりを正しく追うには、\eqref{eq:ch03:boltz-sigmav} を解く必要がある。特に重要な特殊例は、粒子 $\chi$ が標準模型の粒子に対消滅する $\chi\chi\leftrightarrow\mathrm{SM\,SM}$ で、標準模型の粒子が熱平衡（$n_3=n_3^{(0)}$ など）にあれば
+\begin{equation}
+\dot n_\chi+3Hn_\chi=-\langle\sigma v\rangle\left(n_\chi^2-n_{\chi,\mathrm{eq}}^2\right)
+\label{eq:ch03:boltz-ann}
+\end{equation}
+となる（$n_{\chi,\mathrm{eq}}=n_\chi^{(0)}$）。これが第\ref{ch:ch06}章のダークマター残存量の計算の出発点である。
+
+%================================================
+\section{計算例：ニュートリノ脱結合、電子・陽電子対消滅、$T_\nu/T_\gamma$ の導出}\label{sec:ch03:s6}
+%================================================
+
+\subsection{ニュートリノ脱結合}
+$T\sim\MeV$ のプラズマには $\gamma$, $e^\pm$, 3世代の $\nu,\bar\nu$ がいる（核子は $10^{-9}$ の割合で無視できる）。ニュートリノを他の粒子と結びつける反応は
+\begin{equation}
+\nu\bar\nu\leftrightarrow e^+e^-,\qquad \nu e^\pm\leftrightarrow\nu e^\pm,\qquad(\nu\nu\leftrightarrow\nu\nu\text{ などニュートリノどうし})
+\label{eq:ch03:nu-processes}
+\end{equation}
+で、どれも $Z$ 交換の中性カレントで起こる。$\nu_e$ にはさらに $W$ 交換の荷電カレントが加わる（図\ref{fig:ch03:nue}）。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.85, transform shape]
+\begin{feynhand}
+  \vertex (a) at (-2.2, 1.1) {$e^-$};
+  \vertex (b) at (-2.2,-1.1) {$e^+$};
+  \vertex (c) at ( 2.2, 1.1) {$\nu$};
+  \vertex (d) at ( 2.2,-1.1) {$\bar\nu$};
+  \vertex (v1) at (-0.8,0); \vertex (v2) at (0.8,0);
+  \propag [fer] (a) to (v1); \propag [fer] (v1) to (b);
+  \propag [bos] (v1) to [edge label=$Z$] (v2);
+  \propag [fer] (d) to (v2); \propag [fer] (v2) to (c);
+\end{feynhand}
+\node at (0,-1.8) {(a) $e^+e^-\to\nu\bar\nu$（$Z$，全世代）};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[scale=0.85, transform shape]
+\begin{feynhand}
+  \vertex (a) at (-1.8, 1.1) {$e^-$};
+  \vertex (b) at (-1.8,-1.1) {$e^+$};
+  \vertex (c) at ( 1.8, 1.1) {$\nu_e$};
+  \vertex (d) at ( 1.8,-1.1) {$\bar\nu_e$};
+  \vertex (v1) at (0,0.7); \vertex (v2) at (0,-0.7);
+  \propag [fer] (a) to (v1); \propag [fer] (v1) to (c);
+  \propag [fer] (d) to (v2); \propag [fer] (v2) to (b);
+  \propag [bos] (v1) to [edge label=$W$] (v2);
+\end{feynhand}
+\node at (0,-1.8) {(b) $e^+e^-\to\nu_e\bar\nu_e$（$W$）};
+\end{tikzpicture}
+\caption{ニュートリノを $e^\pm$ と結びつける反応の例。$\nu e\to\nu e$ はこれらの図の交差（時間の向きの入れ替え）で得られる。$\nu_e$ は $W$ 交換の寄与が加わるので反応率が大きく、$\nu_\mu,\nu_\tau$ より遅く（低温で）脱結合する。}
+\label{fig:ch03:nue}
+\end{figure}
+
+これらの断面積はどれも $\sigma\sim G_F^2s$ の形で、$\langle s\rangle\sim10\,T^2$、標的の数密度 $\sim T^3$ なので、反応率は
+\begin{equation}
+\Gamma_\nu=c\,G_F^2T^5,\qquad c=O(1)
+\label{eq:ch03:Gamma-nu}
+\end{equation}
+になる。\eqref{eq:ch03:Tdec-nu} より $T_{\mathrm{dec}}\sim1.5\,\MeV\times c^{-1/3}$。ボルツマン方程式を数値的に解いた精密な計算では、$\nu_e$ で約 $2\,\MeV$、$\nu_\mu,\nu_\tau$ で約 $3\,\MeV$ となる。いずれにしても、ニュートリノは $e^\pm$ がまだ相対論的なうちに脱結合する。脱結合のあと、ニュートリノは\S\ref{sec:ch02:s1}の自由運動の結果どおり、温度 $T_\nu\propto1/a$ のフェルミ・ディラック分布を保つ。
+\begin{note}
+\textbf{脱結合後も $T_\nu=T_\gamma$ がしばらく続く理由}：$m_e\ll T$ の間は $\gss$ が変わらないので、光子の温度も $T_\gamma\propto1/a$ で下がる。ニュートリノが脱結合した瞬間は $T_\nu=T_\gamma$ で、両者は同じ $1/a$ で下がるので、$e^\pm$ が対消滅を始めるまで等しいままである。脱結合の時期が多少ずれても結果に影響しないのはこのためである。
+\end{note}
+
+\subsection{電子・陽電子対消滅}
+$e^+e^-\leftrightarrow\gamma\gamma$ は電磁相互作用で、$\Gamma\sim\alpha^2T\gg H$ なので、$T<m_e$ になっても $e^\pm$ と光子は化学平衡を保ち続ける。$e^\pm$ の数密度はボルツマン抑制 $\ee^{-m_e/T}$ で減り（\S\ref{sec:ch02:s2}）、そのエントロピーは光子に渡される。電荷の保存により、最後には陽子と同数の電子（光子の $10^{-9}$ 倍）だけが残る。
+
+このとき、熱平衡にある $\gamma+e^\pm$ の系だけでエントロピーが保存する（ニュートリノとはエネルギーをやりとりしない）。$x\equiv m_e/T_\gamma$ として、$e^\pm$ のエントロピーを相対論的な値の $S(x)$ 倍（$S(0)=1$, $S(\infty)=0$）と書くと
+\begin{equation}
+\left[2+\frac78\times4\times S(x)\right](aT_\gamma)^3=\frac{11}{2}\,(aT_\gamma)^3\Big|_{x\to0}
+\label{eq:ch03:ee-entropy}
+\end{equation}
+である。一方、ニュートリノの温度は $aT_\nu=(aT_\gamma)|_{x\to0}$ のまま変わらない。したがって
+\begin{equation}
+\frac{T_\gamma}{T_\nu}=\left[\frac{11/2}{2+\frac72S(m_e/T_\gamma)}\right]^{1/3}
+\;\xrightarrow{\;T_\gamma\ll m_e\;}\;
+\left(\frac{11}{4}\right)^{1/3}=1.401 .
+\label{eq:ch03:TgTnu}
+\end{equation}
+$S(x)$ を \eqref{eq:ch02:rho}\eqref{eq:ch02:p}\eqref{eq:ch02:s} から数値積分して $T_\gamma/T_\nu$ を描くと図\ref{fig:ch03:TgTnu}のようになる。加熱は $T_\gamma\simeq m_e$ から始まり、$T_\gamma\simeq m_e/10\simeq50\,\keV$ でほぼ終わる。
+\begin{note}
+$S(x)=\dfrac{\int_0^\infty u^2\bigl[\varepsilon+u^2/3\varepsilon\bigr](\ee^{\varepsilon}+1)^{-1}\diff u}{\int_0^\infty u^2\bigl[u+u/3\bigr](\ee^{u}+1)^{-1}\diff u}$、$\varepsilon=\sqrt{u^2+x^2}$。$s=(\rho+p)/T$ の被積分関数 $E+p^2/3E$ を $T$ で無次元化したもの。図の点は $T_\gamma/m_e=10^{1.5}$ から $10^{-2}$ まで $0.2$ 刻み程度で計算した。
+\end{note}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.5cm, height=6cm,
+  xmode=log, x dir=reverse, xmin=0.01, xmax=30, ymin=0.95, ymax=1.45,
+  xlabel={$T_\gamma/m_e$}, ylabel={$T_\gamma/T_\nu$},
+  axis lines=left, tick label style={font=\small},
+  ytick={1,1.1,1.2,1.3,1.401}, yticklabels={1,1.1,1.2,1.3,$(11/4)^{1/3}$},
+  ymajorgrids, grid style={gray!20}]
+  \addplot[blue!70!black, thick, smooth] coordinates {
+   (31.62,1.0000) (15.85,1.0001) (10,1.0002) (6.31,1.0006) (3.981,1.0015) (2.512,1.0036)
+   (1.585,1.0091) (1,1.0224) (0.631,1.0538) (0.3981,1.1217) (0.2512,1.2393) (0.1585,1.3574)
+   (0.1,1.3981) (0.05012,1.4010) (0.02512,1.4010) (0.01,1.4010)};
+  \draw[dashed,gray] (axis cs:1,0.95) -- (axis cs:1,1.45);
+  \node[gray,font=\scriptsize,anchor=south west] at (axis cs:0.95,0.96) {$T_\gamma=m_e$};
+\end{axis}
+\end{tikzpicture}
+\caption{$e^\pm$ 対消滅による光子の加熱。横軸は右へ行くほど時間が進む（温度が下がる）。ニュートリノが完全に脱結合していると仮定し、\eqref{eq:ch03:TgTnu} を数値積分で評価した。}
+\label{fig:ch03:TgTnu}
+\end{figure}
+
+\subsection{$T_\nu/T_\gamma$ と放射のエネルギー密度}
+以上から、$e^\pm$ 対消滅の後は
+\begin{equation}
+\boxed{\;\frac{T_\nu}{T_\gamma}=\left(\frac{4}{11}\right)^{1/3},\qquad T_{\nu,0}=1.945\,\mathrm K\;}
+\label{eq:ch03:TnuTg}
+\end{equation}
+となり、第\ref{ch:ch02}章の例\ref{ex:eeheat}が正当化される。前提は次の2つだった：
+\begin{enumerate}
+  \item ニュートリノは $e^\pm$ 対消滅の前に脱結合している（$T_{\mathrm{dec}}\sim2\text{--}3\,\MeV>m_e$）。
+  \item 脱結合は瞬間的で、その後ニュートリノはエネルギーを受け取らない。
+\end{enumerate}
+実際には、$T\sim m_e$ でも $\Gamma_\nu/H\sim(m_e/T_{\mathrm{dec}})^3\sim10^{-2}$ だけ反応が残っていて、対消滅のエネルギーのごく一部がニュートリノに漏れる。これと QED による補正を合わせると、有効ニュートリノ数は $N_{\mathrm{eff}}=3$ ではなく $3.044$ になる \cite{pdg}。
+
+現在のニュートリノの数密度と、質量が $0$ だったときのエネルギー密度は
+\begin{equation}
+n_{\nu,0}=\frac34\cdot\frac4{11}\,n_{\gamma,0}=112\,\mathrm{cm^{-3}}\ \ (\text{1世代の }\nu+\bar\nu),\qquad
+\Om_rh^2=\Om_\gamma h^2\left[1+\frac78\left(\frac4{11}\right)^{4/3}N_{\mathrm{eff}}\right]=4.15\times10^{-5}
+\label{eq:ch03:nnu}
+\end{equation}
+（$N_{\mathrm{eff}}=3$）。これが付録\ref{app:A}の表\ref{tab:appA:params}の $\Om_r$ である。
+\begin{note}
+$\frac78(\frac4{11})^{4/3}=0.2271$ なので、$N_{\mathrm{eff}}=3$ で括弧は $1.681$、$\Om_rh^2=2.47\times10^{-5}\times1.681=4.15\times10^{-5}$。\\
+\textbf{質量をもつニュートリノ}：ニュートリノ振動の観測から少なくとも1つは $m_\nu\gtrsim0.05\,\eV\gg T_{\nu,0}=1.7\times10^{-4}\,\eV$ なので、現在は非相対論的である。そのエネルギー密度は $\rho_\nu=\sum m_\nu\,n_{\nu,0}$ で、$\Om_\nu h^2=\sum m_\nu/94\,\eV$。もしニュートリノがダークマターのすべてなら $\sum m_\nu\simeq11\,\eV$ が必要だが、ニュートリノは脱結合時に相対論的だった「熱い」ダークマターで、構造形成を妨げる（\S\ref{sec:ch05:s3}）。
+\end{note}
+
+%================================================
+\section*{この章のまとめ}
+%================================================
+\begin{itemize}
+  \item 反応率は $\Gamma=n\langle\sigma v\rangle$。ゲージ相互作用は $\Gamma\sim\alpha^2T$、低エネルギーの弱い相互作用は $\Gamma\sim G_F^2T^5$。
+  \item $\Gamma\gg H$ なら平衡、$\Gamma\ll H$ なら脱結合。脱結合温度は $\Gamma(T_{\mathrm{dec}})\simeq H(T_{\mathrm{dec}})$ で見積もる。このとき残りの反応回数は $O(1)$。
+  \item 平衡には、運動量分布の運動学的平衡と粒子数の化学平衡（$\mu_1+\mu_2=\mu_3+\mu_4$、サハの式）があり、別々に破れる。
+  \item 数密度のボルツマン方程式は $a^{-3}\diff(na^3)/\diff t=$ 衝突項。運動学的平衡とマクスウェル・ボルツマン近似のもとで \eqref{eq:ch03:boltz-sigmav}。対消滅の場合は $\dot n+3Hn=-\langle\sigma v\rangle(n^2-n_{\mathrm{eq}}^2)$。
+  \item ニュートリノは $T\sim2$--$3\,\MeV$ で脱結合し、その後の $e^\pm$ 対消滅で光子だけが加熱されて $T_\nu/T_\gamma=(4/11)^{1/3}$ になる。
+\end{itemize}
+
+\section*{文献案内}
+反応率と脱結合の議論は \cite{kolb-turner} 第5章、\cite{baumann} 第3章、ボルツマン方程式の導出は \cite{dodelson} 第3章を参照。熱平均の1重積分の公式 \eqref{eq:ch03:gondolo} は \cite{gondolo-gelmini} による。

@@ -1,0 +1,529 @@
+\chapter{熱的フリーズアウトとWIMP残存量の計算}\label{ch:ch06}
+
+\begin{prereq}
+\S\ref{sec:ch02:s4}（エントロピー保存と $Y=n/s$）、\S\ref{sec:ch02:s5}（$H(T)$）、\S\ref{sec:ch03:s2}・\S\ref{sec:ch03:s5}（$\langle\sigma v\rangle$ と対消滅のボルツマン方程式）、\S\ref{sec:ch05:s5}（仮定\ref{asm:wimp}）。
+\end{prereq}
+
+この章では、熱平衡にあった WIMP $\chi$ が対消滅をやめて「凍結」し、現在のダークマターとして残る過程を、ボルツマン方程式から定量的に計算する。仮定はすべて第\ref{ch:ch05}章の仮定\ref{asm:wimp}(W1)--(W5) で、新しい仮定は置かない。
+
+この章で特に区別して扱うのは、次の2つの段階である。
+\begin{itemize}
+  \item \textbf{平衡から外れる時期}（\S\ref{sec:ch06:s4}）：粒子数が平衡値を追えなくなる $x_f=m_\chi/T_f$。$\Gamma\simeq H$ のような見積もりでわかるのはこれである。
+  \item \textbf{最終的な存在量}（\S\ref{sec:ch06:s5}）：平衡から外れた後も WIMP どうしの対消滅は続き、存在量は $x_f$ のときの値からさらに数十分の1に減る。現在の密度を予言するには、この分までボルツマン方程式を積分して $Y_\infty$ を求める必要がある。
+\end{itemize}
+数値例はすべて $m_\chi=100\,\GeV$, $g_\chi=2$, $\gs=\gss=86.25$ の $s$ 波の対消滅で、残存量が観測値 $\Om_ch^2=0.12$ になるように断面積を選んだもの（\S\ref{sec:ch06:s8}）を使う。
+
+%================================================
+\section{熱平衡にあった重い粒子は、なぜすべて対消滅してしまわないのか}\label{sec:ch06:s1}
+%================================================
+
+$T\gg m_\chi$ では、WIMP は光子などと同じ相対論的な粒子として、対生成 $\mathrm{SM\,SM}\to\chi\chi$ と対消滅 $\chi\chi\to\mathrm{SM\,SM}$ がつり合った化学平衡にある。温度が $m_\chi$ より下がると、対生成に必要なエネルギー $2m_\chi$ をもつ標準模型の粒子の組が、熱分布の裾にしかいなくなる。対消滅はそのまま続くので、平衡の数密度はボルツマン抑制
+\begin{equation}
+n_{\chi,\mathrm{eq}}=g_\chi\left(\frac{m_\chi T}{2\pi}\right)^{3/2}\ee^{-m_\chi/T}
+\label{eq:ch06:neq}
+\end{equation}
+にしたがって指数関数的に減る（\S\ref{sec:ch02:s2}）。もし化学平衡がいつまでも保たれれば、WIMP は事実上すべて消えてしまう。
+
+そうならないのは、対消滅には\textbf{相手が必要}だからである。WIMP 1個が単位時間に対消滅する率は
+\begin{equation}
+\Gamma_{\mathrm{ann}}=n_\chi\langle\sigma v\rangle
+\label{eq:ch06:Gann}
+\end{equation}
+で、相手の WIMP の数密度 $n_\chi$ に比例する。$n_\chi$ が指数関数的に減ると $\Gamma_{\mathrm{ann}}$ も指数関数的に減り、やがて $T^2$ でしか減らない膨張率 $H$ を下回る。そうなると、WIMP は膨張する宇宙の中で互いに出会えなくなり、共動体積あたりの数がそれ以上減らなくなる。これが\term{凍結}{freeze-out}である。
+
+この議論から、2つの定性的な結論が出る。
+\begin{itemize}
+  \item 対消滅の断面積が大きいほど、$n_\chi$ がより小さくなるまで対消滅が続くので、\textbf{残存量は少なくなる}（$\Om_\chi\propto1/\langle\sigma v\rangle$）。「最も弱く相互作用する粒子が最も多く残る」。
+  \item 凍結は $\ee^{-m_\chi/T}$ の急激な変化で起こるので、凍結温度は $m_\chi$ の数十分の1という狭い範囲に決まり、他のパラメータにはほとんどよらない。
+\end{itemize}
+以下、これを定量化する。
+
+%================================================
+\section{反応 $\chi\chi\leftrightarrow \mathrm{SM}\,\mathrm{SM}$ と粒子数のボルツマン方程式}\label{sec:ch06:s2}
+%================================================
+
+WIMP の数を変える反応は、仮定\ref{asm:wimp}(W1) より対消滅とその逆反応だけである。標準模型の粒子への対消滅は、媒介粒子の $s$ チャンネル交換や、$\mathbb Z_2$ 奇の重い仲間の $t$ チャンネル交換などで起こる（図\ref{fig:ch06:ann}）。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.85, transform shape]
+\begin{feynhand}
+  \vertex (a) at (-2.2, 1.1) {$\chi$};
+  \vertex (b) at (-2.2,-1.1) {$\chi$};
+  \vertex (c) at ( 2.2, 1.1) {$f$};
+  \vertex (d) at ( 2.2,-1.1) {$\bar f$};
+  \vertex (v1) at (-0.8,0); \vertex (v2) at (0.8,0);
+  \propag [plain] (a) to (v1); \propag [plain] (b) to (v1);
+  \propag [sca] (v1) to [edge label=$\phi$] (v2);
+  \propag [fer] (d) to (v2); \propag [fer] (v2) to (c);
+\end{feynhand}
+\node at (0,-1.8) {(a) $s$ チャンネル（媒介粒子 $\phi$）};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[scale=0.85, transform shape]
+\begin{feynhand}
+  \vertex (a) at (-1.8, 1.1) {$\chi$};
+  \vertex (b) at (-1.8,-1.1) {$\chi$};
+  \vertex (c) at ( 1.8, 1.1) {$f$};
+  \vertex (d) at ( 1.8,-1.1) {$\bar f$};
+  \vertex (v1) at (0,0.7); \vertex (v2) at (0,-0.7);
+  \propag [plain] (a) to (v1); \propag [fer] (v1) to (c);
+  \propag [plain] (b) to (v2); \propag [fer] (d) to (v2);
+  \propag [sca] (v1) to [edge label=$\tilde f$] (v2);
+\end{feynhand}
+\node at (0,-1.8) {(b) $t$ チャンネル（$\mathbb Z_2$ 奇の $\tilde f$）};
+\end{tikzpicture}
+\caption{WIMP の対消滅 $\chi\chi\to f\bar f$ の例。(a) は第\ref{ch:ch07}章のヒッグスポータル模型（$\phi=h$）、(b) は超対称模型のスフェルミオン交換に対応する。$\chi$ の線は模型によってスカラーまたはフェルミオン。}
+\label{fig:ch06:ann}
+\end{figure}
+
+\S\ref{sec:ch03:s5}の \eqref{eq:ch03:boltz-ann} がそのまま使える。仮定\ref{asm:wimp}(W3)（運動学的平衡）と、終状態の標準模型の粒子が熱平衡にあることから、
+\begin{equation}
+\boxed{\;\dot n_\chi+3Hn_\chi=-\langle\sigma v\rangle\left(n_\chi^2-n_{\chi,\mathrm{eq}}^2\right)\;}
+\label{eq:ch06:boltz}
+\end{equation}
+各項の意味は次のとおり。
+\begin{itemize}
+  \item $3Hn_\chi$：膨張による希釈。粒子数が変わらなくても数密度は $a^{-3}$ で減る。
+  \item $-\langle\sigma v\rangle n_\chi^2$：対消滅による減少。2個が出会う頻度なので $n_\chi^2$ に比例する。
+  \item $+\langle\sigma v\rangle n_{\chi,\mathrm{eq}}^2$：逆反応（対生成）による増加。標準模型の粒子は熱平衡にあるので、その率は $n_\chi=n_{\chi,\mathrm{eq}}$ のとき対消滅とつり合う値で決まる（詳細つり合い）。
+\end{itemize}
+\begin{note}
+\textbf{同種粒子の数え方}：$\chi$ が自分自身の反粒子（マヨラナ・フェルミオンや実スカラー）のとき、1回の対消滅で $\chi$ は2個減るが、反応の数は同種粒子の対の数 $n_\chi^2/2$ に比例するので、係数はちょうど $1$ になり \eqref{eq:ch06:boltz} の形になる（$\langle\sigma v\rangle$ は通常の定義のまま）。\\
+\textbf{粒子・反粒子が別のとき}：ディラック・フェルミオンのように $\chi\neq\bar\chi$ で $n_\chi=n_{\bar\chi}$ なら、$n_\chi$ の方程式は $\dot n_\chi+3Hn_\chi=-\langle\sigma v\rangle_{\chi\bar\chi}(n_\chi^2-n_{\chi,\mathrm{eq}}^2)$ で、ダークマターの密度は $2n_\chi$。全体を $n_{\mathrm{DM}}=2n_\chi$ で書くと、有効的な断面積が $\langle\sigma v\rangle_{\chi\bar\chi}/2$ のマヨラナ粒子と同じになる。必要な断面積が $2$ 倍になるので注意する。
+\end{note}
+
+%================================================
+\section{$x=m_\chi/T$ と $Y=n_\chi/s$ への変数変換 ―― 膨張による希釈を取り除く}\label{sec:ch06:s3}
+%================================================
+
+\subsection{共動存在量 $Y$}
+\eqref{eq:ch06:boltz} の希釈項を取り除くため、エントロピー密度 $s$ との比
+\begin{equation}
+Y\equiv\frac{n_\chi}{s},\qquad Y_{\mathrm{eq}}\equiv\frac{n_{\chi,\mathrm{eq}}}{s}
+\label{eq:ch06:Y}
+\end{equation}
+を使う。仮定\ref{asm:wimp}(W5) より $sa^3$ は一定、すなわち $\dot s=-3Hs$ なので、
+\begin{equation}
+\dot Y=\frac{\dot n_\chi+3Hn_\chi}{s}=-s\langle\sigma v\rangle\left(Y^2-Y_{\mathrm{eq}}^2\right).
+\label{eq:ch06:Ydot}
+\end{equation}
+$Y$ は共動体積内の粒子数をエントロピーで規格化したもので、反応がなければ一定である。凍結した後の $Y_\infty$ を求めれば、現在の数密度は $n_{\chi,0}=s_0Y_\infty$ でただちにわかる（\S\ref{sec:ch06:s6}）。
+
+\subsection{時間変数 $x$}
+ボルツマン抑制は $m_\chi/T$ の関数なので、時間の代わりに
+\begin{equation}
+x\equiv\frac{m_\chi}{T}
+\label{eq:ch06:x}
+\end{equation}
+を使う。仮定\ref{asm:wimp}(W4) の放射優勢期で $\gss$ が一定なら $T\propto1/a$ なので、$\diff x/\diff t=Hx$。\eqref{eq:ch06:Ydot} を書き直すと
+\begin{equation}
+\boxed{\;\frac{\diff Y}{\diff x}=-\frac{\lambda(x)}{x^2}\left(Y^2-Y_{\mathrm{eq}}^2\right),\qquad
+\lambda(x)\equiv\frac{x\,s\langle\sigma v\rangle}{H}=\sqrt{\frac{\pi}{45}}\,\frac{\gss}{\gs^{1/2}}\,m_\chi\Mpl\langle\sigma v\rangle\;}
+\label{eq:ch06:Yx}
+\end{equation}
+を得る。$\lambda$ は無次元で、$s$ 波の対消滅（$\langle\sigma v\rangle$ が一定）なら $x$ によらない定数である。数値例では
+\begin{equation}
+\lambda\simeq5.1\times10^{12}\left(\frac{m_\chi}{100\,\GeV}\right)\left(\frac{\langle\sigma v\rangle}{1.7\times10^{-9}\,\GeV^{-2}}\right)
+\label{eq:ch06:lambda-num}
+\end{equation}
+で、非常に大きい。これが、凍結まで平衡がよく保たれる理由である。
+\begin{note}
+$s=\frac{2\pi^2}{45}\gss\frac{m_\chi^3}{x^3}$（\eqref{eq:ch02:gstars}）、$H=\sqrt{\frac{8\pi^3}{90}}\gs^{1/2}\frac{m_\chi^2}{x^2\Mpl}$（\eqref{eq:ch02:HT}）より
+$\frac{s\langle\sigma v\rangle}{Hx}=\frac{2\pi^2/45}{\sqrt{8\pi^3/90}}\frac{\gss}{\gs^{1/2}}\frac{m_\chi\Mpl\langle\sigma v\rangle}{x^2}$。係数は $\frac{0.4386}{1.660}=0.2642=\sqrt{\pi/45}$。\\
+\textbf{$\gss$ が変化するとき}：$\diff x/\diff t=Hx\bigl(1+\frac13\frac{\diff\ln\gss}{\diff\ln T}\bigr)^{-1}$ となるので、$\lambda$ に因子 $\bigl(1+\frac13\frac{\diff\ln\gss}{\diff\ln T}\bigr)$ が掛かる。精密な計算ではこれと $\gs(T)$, $\gss(T)$ の温度変化を含める（凍結が QCD 転移の付近にくる $m_\chi\sim$ 数 $\GeV$ では特に重要）。
+\end{note}
+
+\subsection{平衡存在量}
+\eqref{eq:ch06:neq} を $s$ で割ると、$x\gg1$ で
+\begin{equation}
+Y_{\mathrm{eq}}(x)=\frac{45}{2\pi^4}\sqrt{\frac\pi8}\,\frac{g_\chi}{\gss}\,x^{3/2}\ee^{-x}\equiv A\,x^{3/2}\ee^{-x},\qquad
+A=0.145\,\frac{g_\chi}{\gss}
+\label{eq:ch06:Yeq}
+\end{equation}
+数値例では $A=3.4\times10^{-3}$。$Y_{\mathrm{eq}}$ は $x\sim20$ で $10^{-9}$ 程度まで落ち、その後も $\ee^{-x}$ で落ち続ける。
+\begin{note}
+$n_{\mathrm{eq}}/s=g_\chi m_\chi^3(2\pi x)^{-3/2}\ee^{-x}\cdot\frac{45x^3}{2\pi^2\gss m_\chi^3}=\frac{45g_\chi}{2\pi^2(2\pi)^{3/2}\gss}x^{3/2}\ee^{-x}$。$\frac{45}{2\pi^2(2\pi)^{3/2}}=0.145$。
+\end{note}
+
+%================================================
+\section{平衡からのずれと凍結温度 $x_f$ の決定 ―― $\Gamma\simeq H$ が与える概算の精度}\label{sec:ch06:s4}
+%================================================
+
+\subsection{平衡からのずれ}
+$Y$ と $Y_{\mathrm{eq}}$ の差を
+\begin{equation}
+\Delta\equiv Y-Y_{\mathrm{eq}}
+\label{eq:ch06:Delta}
+\end{equation}
+とおくと、\eqref{eq:ch06:Yx} は
+\begin{equation}
+\frac{\diff\Delta}{\diff x}=-\frac{\diff Y_{\mathrm{eq}}}{\diff x}-\frac{\lambda}{x^2}\Delta\,(2Y_{\mathrm{eq}}+\Delta)
+\label{eq:ch06:Deltaeq}
+\end{equation}
+となる。右辺第1項は「平衡値が動くことによるずれの発生」、第2項は「対消滅による平衡への引き戻し」である。$x\gg1$ では $\diff Y_{\mathrm{eq}}/\diff x\simeq-Y_{\mathrm{eq}}$。
+
+\paragraph{凍結の前（$x\lesssim x_f$）。}$\lambda$ が大きいので引き戻しが強く、$\Delta$ は小さい準定常値にとどまる（$|\diff\Delta/\diff x|\ll Y_{\mathrm{eq}}$）。\eqref{eq:ch06:Deltaeq} の左辺を無視し、$\Delta\ll Y_{\mathrm{eq}}$ として
+\begin{equation}
+\Delta\simeq\frac{x^2}{2\lambda},\qquad
+\frac{\Delta}{Y_{\mathrm{eq}}}\simeq\frac{x^2}{2\lambda Y_{\mathrm{eq}}(x)}
+\label{eq:ch06:Delta-early}
+\end{equation}
+を得る。$Y_{\mathrm{eq}}$ が指数関数的に減るので、相対的なずれ $\Delta/Y_{\mathrm{eq}}$ は急激に大きくなる。
+
+\subsection{凍結温度の定義}
+相対的なずれが $O(1)$ になる点を凍結の時期 $x_f$ と定める。$\Delta(x_f)=c\,Y_{\mathrm{eq}}(x_f)$ とおき、\eqref{eq:ch06:Deltaeq} の左辺を無視したまま $\Delta(2Y_{\mathrm{eq}}+\Delta)=c(c+2)Y_{\mathrm{eq}}^2$ を使うと
+\begin{equation}
+Y_{\mathrm{eq}}(x_f)=\frac{x_f^2}{c(c+2)\,\lambda}
+\label{eq:ch06:xf-cond}
+\end{equation}
+となる。\eqref{eq:ch06:Yeq} を入れて対数をとると
+\begin{equation}
+\boxed{\;x_f=\ln\bigl[c(c+2)\,A\,\lambda\bigr]-\frac12\ln x_f
+=\ln\left[0.038\,c(c+2)\frac{g_\chi}{\gs^{1/2}}m_\chi\Mpl\langle\sigma v\rangle\right]-\frac12\ln x_f\;}
+\label{eq:ch06:xf}
+\end{equation}
+（$\gs=\gss$ とした）。$c(c+2)=1$（$c\simeq0.41$）とすると、数値例では
+\begin{equation}
+x_f\simeq22.0,\qquad T_f=\frac{m_\chi}{x_f}\simeq4.5\,\GeV,\qquad t_f\sim10^{-8}\,\mathrm s .
+\label{eq:ch06:xf-num}
+\end{equation}
+\eqref{eq:ch06:boltz} を数値的に解いて $Y=(1+c)Y_{\mathrm{eq}}$ となる点を探すと $x=22.1$ で、\eqref{eq:ch06:xf} はよく合う。
+\begin{note}
+対数の中の数値：$0.038\times2/\sqrt{86.25}\times100\,\GeV\times1.221\times10^{19}\,\GeV\times1.71\times10^{-9}\,\GeV^{-2}=1.71\times10^{10}$、$\ln=23.6$。$x_f=23.6-\frac12\ln22=22.0$。\\
+\textbf{$c$ の選び方への依存性}：$c(c+2)$ を $1$ から $2$ に変えても $x_f$ は $\ln2=0.7$ しか変わらない。凍結の時期が $c$ の任意性にほとんどよらないのは、$Y_{\mathrm{eq}}$ が $\ee^{-x}$ で急変するからである。\\
+\textbf{$m_\chi$ への依存性}：$\lambda\propto m_\chi$ なので、$x_f\simeq22+\ln(m_\chi/100\,\GeV)$。$m_\chi$ が $10\,\GeV$ から $1\,\TeV$ まで変わっても、$x_f$ は $20$--$25$ にとどまる。
+\end{note}
+
+\subsection{$\Gamma\simeq H$ による見積もりとの比較}
+凍結の時期は、「平衡の対消滅率 $\Gamma_{\mathrm{eq}}\equiv n_{\chi,\mathrm{eq}}\langle\sigma v\rangle$ が膨張率に等しくなる時」として見積もられることも多い（\S\ref{sec:ch03:s3}）。$\Gamma_{\mathrm{eq}}/H=s Y_{\mathrm{eq}}\langle\sigma v\rangle/H=\lambda Y_{\mathrm{eq}}/x$ なので、
+\begin{equation}
+\Gamma_{\mathrm{eq}}=H\quad\Longleftrightarrow\quad Y_{\mathrm{eq}}(x)=\frac{x}{\lambda}
+\label{eq:ch06:GammaH}
+\end{equation}
+で、数値例では $x\simeq25.2$ となる。\eqref{eq:ch06:xf-cond} と比べると、条件が $x$ 倍（約20倍）違い、
+\begin{equation}
+x_{\Gamma=H}\simeq x_f+\ln x_f\simeq x_f+3
+\label{eq:ch06:xGH}
+\end{equation}
+とずれる。
+
+\paragraph{なぜずれるのか。}平衡を保つには、対消滅が平衡値の\textbf{変化}に追いつかなければならない。$Y_{\mathrm{eq}}\propto\ee^{-x}$ なので、平衡値が変わる速さは
+\begin{equation}
+\left|\frac{\diff\ln Y_{\mathrm{eq}}}{\diff t}\right|\simeq Hx
+\label{eq:ch06:Yeq-rate}
+\end{equation}
+で、膨張率 $H$ の $x$ 倍速い。したがって平衡から外れはじめるのは $\Gamma_{\mathrm{eq}}\simeq xH$ のときで、$\Gamma_{\mathrm{eq}}\simeq H$ より早い。\S\ref{sec:ch03:s3}の $\Gamma\simeq H$ の基準は、分布が $H^{-1}$ の時間スケールで変わる場合（ニュートリノの脱結合など）の基準であり、指数関数的に変わる平衡値を追う場合には $\ln x$ 程度の誤差が出る。
+
+\paragraph{精度のまとめ。}
+\begin{itemize}
+  \item $x_f$ については、$\Gamma\simeq H$ でも $15\,\%$ 程度（$\ln x_f\simeq3$）の精度で求まる。\S\ref{sec:ch06:s5}で見るように最終的な存在量は $x_f$ に比例するだけなので、桁の見積もりには十分である。
+  \item しかし、$x_f$ の時点の存在量は\textbf{最終的な存在量ではない}。数値例では $Y(x_f)\simeq1.3\times10^{-10}$ だが、最終的な値は $Y_\infty\simeq4.4\times10^{-12}$ で、30分の1である。この差を生むのが、次節の凍結後の対消滅である。
+\end{itemize}
+
+%================================================
+\section{凍結後も続く対消滅 ―― ボルツマン方程式を積分して最終存在量 $Y_\infty$ を求める}\label{sec:ch06:s5}
+%================================================
+
+\subsection{凍結後の方程式}
+$x>x_f$ では $Y_{\mathrm{eq}}$ は $\ee^{-x}$ で急速に $0$ に向かい、すぐに $Y\gg Y_{\mathrm{eq}}$ となる。逆反応（対生成）は無視できるが、\textbf{対消滅の項 $-\lambda Y^2/x^2$ は残る}。\eqref{eq:ch06:Yx} は
+\begin{equation}
+\frac{\diff Y}{\diff x}\simeq-\frac{\lambda}{x^2}Y^2
+\label{eq:ch06:late}
+\end{equation}
+となり、$1/Y$ について積分できる：
+\begin{equation}
+\frac{1}{Y(x)}-\frac{1}{Y(x_f)}=\lambda\left(\frac{1}{x_f}-\frac1x\right).
+\label{eq:ch06:late-sol}
+\end{equation}
+
+\subsection{最終存在量}
+$x\to\infty$ として
+\begin{equation}
+\frac{1}{Y_\infty}=\frac{1}{Y(x_f)}+\frac{\lambda}{x_f}.
+\label{eq:ch06:Yinf-full}
+\end{equation}
+ここで $Y(x_f)\simeq(1+c)Y_{\mathrm{eq}}(x_f)$ と \eqref{eq:ch06:xf-cond} より $\lambda Y(x_f)/x_f\simeq x_f(1+c)/c(c+2)\sim x_f\gg1$ なので、右辺の第1項は第2項の約 $1/x_f$ で無視できる。よって
+\begin{equation}
+\boxed{\;Y_\infty\simeq\frac{x_f}{\lambda}=\frac{x_f}{\sqrt{\pi/45}\,(\gss/\gs^{1/2})\,m_\chi\Mpl\langle\sigma v\rangle}\;}
+\label{eq:ch06:Yinf}
+\end{equation}
+を得る。数値例では $x_f/\lambda=4.3\times10^{-12}$ で、数値解の $Y_\infty=4.38\times10^{-12}$ と $2\,\%$ で一致する。
+
+\eqref{eq:ch06:Yinf} の重要な性質は、\textbf{$Y_\infty$ が凍結時の存在量 $Y(x_f)$ によらない}ことである。$Y(x_f)$ がどんな値でも、凍結後の対消滅が $Y\sim x_f/\lambda$ まで削り、それ以下にはほとんど減らない。凍結時の値の細部（$c$ の選び方など）が答えに効かないのはこのためである。
+
+\subsection{対消滅はいつまで続くか}
+\eqref{eq:ch06:late-sol} で $1/Y(x_f)$ を無視すると
+\begin{equation}
+\frac{Y(x)}{Y_\infty}\simeq\frac{1}{1-x_f/x}
+\label{eq:ch06:approach}
+\end{equation}
+となる。実際の存在量 $Y$ で計算した対消滅率と膨張率の比は
+\begin{equation}
+\frac{\Gamma_{\mathrm{ann}}}{H}=\frac{\lambda Y}{x}\simeq\frac{1}{x/x_f-1}
+\label{eq:ch06:Gann-H}
+\end{equation}
+で、これが $1$ になるのは $x=2x_f\simeq44$、そのとき $Y=2Y_\infty$ である。数値解でも、$\Gamma_{\mathrm{ann}}=H$ となるのは $x=43.8$ で、$Y=1.96\,Y_\infty$ になっている。つまり、
+\begin{enumerate}
+  \item $x\simeq x_f=22$ で $Y$ が平衡値から離れる（この時点で $Y\simeq30\,Y_\infty$）。
+  \item その後も対消滅は $H$ より速く続き、$x\simeq2x_f$ で $Y\simeq2Y_\infty$ まで減る（ここで実際に $\Gamma_{\mathrm{ann}}=H$）。
+  \item それ以後は1ハッブル時間あたりの対消滅の回数が $x_f/x$ に減り、$Y$ はべき的にゆっくり $Y_\infty$ に近づく（$x=100$ でも $Y_\infty$ より $25\,\%$ 多い）。
+\end{enumerate}
+この様子を図\ref{fig:ch06:zoom}に示す。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.5cm, height=7.5cm,
+  xmode=log, ymode=log,
+  xmin=10, xmax=300, ymin=1e-12, ymax=1e-8,
+  xlabel={$x=m_\chi/T$}, ylabel={$Y=n_\chi/s$},
+  xtick={10,20,30,50,100,200,300}, xticklabels={10,20,30,50,100,200,300},
+  axis lines=left, tick label style={font=\small}]
+  \addplot[red!70!black, thick, dashed, smooth] coordinates {
+   (14,1.4611e-07) (16,2.4231e-08) (18,3.9146e-09) (20,6.1694e-10) (22,9.6946e-11) (24,1.4946e-11) (26,2.2765e-12) (27,8.9e-13)};
+  \addplot[green!60!black, line width=4pt, opacity=0.35, domain=25:300, samples=60] {1/(5.114e12*(1/22.02-1/x))};
+  \addplot[blue!70!black, thick, smooth] coordinates {
+   (14,1.4613e-07) (16,2.4253e-08) (18,3.9436e-09) (20,6.5208e-10) (22,1.3435e-10) (24,4.7208e-11) (26,2.7082e-11) (28,1.9629e-11) (30,1.5859e-11) (35,1.1439e-11) (39.99,9.4659e-12) (49.99,7.6222e-12) (59.99,6.7459e-12) (79.99,5.8983e-12) (99.99,5.4849e-12) (150,5.0160e-12) (200,4.8104e-12) (300,4.6210e-12)};
+  \addplot[gray, thick, dashdotted, domain=10:300] {4.379e-12};
+  \draw[dashed,gray] (axis cs:22,1e-12) -- (axis cs:22,1e-8);
+  \draw[dashed,gray] (axis cs:44,1e-12) -- (axis cs:44,1e-8);
+  \node[gray,font=\scriptsize,anchor=south west] at (axis cs:22.3,4e-9) {$x_f$};
+  \node[gray,font=\scriptsize,anchor=south west] at (axis cs:44.5,4e-9) {$2x_f$：$\Gamma_{\mathrm{ann}}=H$};
+  \node[red!70!black,font=\small,anchor=east] at (axis cs:19,1.5e-9) {$Y_{\mathrm{eq}}$};
+  \node[blue!70!black,font=\small,anchor=south west] at (axis cs:28,2.2e-11) {$Y$（数値解）};
+  \node[green!40!black,font=\small,anchor=south west] at (axis cs:120,6.2e-12) {\eqref{eq:ch06:approach}};
+  \node[gray,font=\small,anchor=north east] at (axis cs:290,4.2e-12) {$Y_\infty$};
+\end{axis}
+\end{tikzpicture}
+\caption{凍結の前後の拡大図（数値例）。$x_f\simeq22$ で数値解（実線）は平衡値（破線）から離れるが、その時点の $Y$ は最終値 $Y_\infty$（一点鎖線）の約30倍ある。その後の対消滅で $Y$ は減り続け、凍結後の解析解 \eqref{eq:ch06:approach}（太い薄緑の線）にしたがって $Y_\infty$ に近づく。}
+\label{fig:ch06:zoom}
+\end{figure}
+
+\paragraph{まとめ：2つの段階の役割分担。}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+ & 平衡から外れる（\S\ref{sec:ch06:s4}） & 最終存在量（\S\ref{sec:ch06:s5}） \\
+\midrule
+決める量 & $x_f\simeq20$--$25$ & $Y_\infty\simeq x_f/\lambda$ \\
+方法 & $\Delta\simeq cY_{\mathrm{eq}}$（または $\Gamma\simeq H$） & $x_f$ から $\infty$ までの積分 \\
+答えへの効き方 & $Y_\infty\propto x_f$（対数的） & $Y_\infty\propto1/\langle\sigma v\rangle$ \\
+よくある誤り & --- & $Y_\infty=Y_{\mathrm{eq}}(x_f)$ とおく（$x_f$ 倍の過大評価） \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{note}
+\textbf{$\Gamma\simeq H$ による「偶然の一致」}：\eqref{eq:ch06:GammaH} より、$\Gamma_{\mathrm{eq}}=H$ の点での平衡存在量は $Y_{\mathrm{eq}}=x_{\Gamma=H}/\lambda$ で、\eqref{eq:ch06:Yinf} の $Y_\infty=x_f/\lambda$ と $x_{\Gamma=H}/x_f\simeq1.15$ 倍しか違わない（数値例で $4.9\times10^{-12}$ と $4.4\times10^{-12}$）。そのため「$\Gamma_{\mathrm{eq}}=H$ の時点の平衡値が残る」という素朴な見積もりは、結果としてかなり良い答えを与える。しかしこれは、凍結後の対消滅による減少（約 $x_f$ 分の1）と、$\Gamma=H$ の点が $\ln x_f$ だけ遅れることによる $Y_{\mathrm{eq}}$ の減少（約 $\ee^{-\ln x_f}=1/x_f$）がたまたま打ち消し合った結果である。平衡から外れる時期の存在量は、あくまで $Y(x_f)\sim x_fY_\infty$ である。
+\end{note}
+
+%================================================
+\section{$Y_\infty$ から現在の密度 $\Om_\chi h^2$ へ ―― 「WIMPミラクル」の導出とその仮定}\label{sec:ch06:s6}
+%================================================
+
+\subsection{現在の密度}
+仮定\ref{asm:wimp}(W5) より凍結後は $Y$ が一定なので、現在の WIMP の数密度は $n_{\chi,0}=s_0Y_\infty$、エネルギー密度は $\rho_{\chi,0}=m_\chi s_0Y_\infty$。$s_0=2891\,\mathrm{cm^{-3}}$（\eqref{eq:ch02:s0}）、$\rho_{c,0}/h^2=1.054\times10^{-5}\,\GeV\,\mathrm{cm^{-3}}$（\eqref{eq:appA:rhoc}）より
+\begin{equation}
+\Om_\chi h^2=\frac{m_\chi s_0Y_\infty}{\rho_{c,0}/h^2}=2.74\times10^8\left(\frac{m_\chi}{\GeV}\right)Y_\infty .
+\label{eq:ch06:Omega-Y}
+\end{equation}
+観測値 $\Om_ch^2=0.120$ には、$m_\chi=100\,\GeV$ なら $Y_\infty=4.4\times10^{-12}$ が必要である。
+
+\subsection{WIMP ミラクル}
+\eqref{eq:ch06:Yinf} を \eqref{eq:ch06:Omega-Y} に入れると、$m_\chi$ が打ち消し合い
+\begin{equation}
+\boxed{\;
+\Om_\chi h^2\simeq\frac{1.04\times10^9\,\GeV^{-1}}{\Mpl}\,\frac{x_f}{\gs^{1/2}}\,\frac{1}{\langle\sigma v\rangle}
+\simeq0.12\left(\frac{x_f}{22}\right)\left(\frac{86.25}{\gs}\right)^{1/2}\left(\frac{1.7\times10^{-9}\,\GeV^{-2}}{\langle\sigma v\rangle}\right)\;}
+\label{eq:ch06:Omega}
+\end{equation}
+（$\gss=\gs$）を得る。$1.7\times10^{-9}\,\GeV^{-2}=2.0\times10^{-26}\,\mathrm{cm^3\,s^{-1}}$ である。
+\begin{note}
+$2.74\times10^8\,\GeV^{-1}/\sqrt{\pi/45}=1.04\times10^9\,\GeV^{-1}$。数値：$1.04\times10^9\times22/(1.221\times10^{19}\times9.29\times1.7\times10^{-9})=0.119$。\\
+数値解（\S\ref{sec:ch06:s8}）で $\Om h^2=0.12$ を与えるのは $\langle\sigma v\rangle=1.71\times10^{-9}\,\GeV^{-2}=2.0\times10^{-26}\,\mathrm{cm^3/s}$。$\gs(T)$ の温度変化まで含めた精密な計算では、$m_\chi\gtrsim10\,\GeV$ のマヨラナ粒子で $2.2\times10^{-26}\,\mathrm{cm^3/s}$ 程度とされる。
+\end{note}
+
+\eqref{eq:ch06:Omega} の特徴は次のとおりである。
+\begin{itemize}
+  \item 残存量は対消滅の断面積にほぼ反比例し、\textbf{質量には $x_f$ を通じて対数的にしかよらない}。
+  \item 必要な断面積 $\langle\sigma v\rangle\simeq2\times10^{-26}\,\mathrm{cm^3/s}$ は、宇宙論的な量（$\Mpl$, $s_0$, $\rho_c$）だけで決まる。これが結合定数 $\alpha\sim1/30$、質量 $\sim\TeV$ の粒子の $\sigma v\sim\pi\alpha^2/m_\chi^2$ と同じ大きさになることが「WIMP ミラクル」である（\S\ref{sec:ch05:s4}）。
+\end{itemize}
+
+\subsection{質量の上限と下限}
+\S\ref{sec:ch05:s4}で予告した2つの限界を、\eqref{eq:ch06:Omega} を使って確かめる。
+\begin{itemize}
+  \item \textbf{ユニタリティ限界}：$s$ 波の $\sigma v\le4\pi/(m_\chi^2v)$。凍結時の相対速度 $v\sim(6/x_f)^{1/2}\simeq0.5$ で、$\langle\sigma v\rangle\ge1.7\times10^{-9}\,\GeV^{-2}$ を満たすには $m_\chi\lesssim1\times10^5\,\GeV=100\,\TeV$。
+  \item \textbf{リー・ワインバーグ限界}：フェルミ相互作用で $\sigma v\sim G_F^2m_\chi^2/2\pi$ なら、$\langle\sigma v\rangle\ge1.7\times10^{-9}\,\GeV^{-2}$ には $m_\chi\gtrsim9\,\GeV$（係数まで正確に計算すると数 $\GeV$）。
+\end{itemize}
+\begin{note}
+ユニタリティ：$4\pi/(0.55\,m_\chi^2)\ge1.7\times10^{-9}\,\GeV^{-2}$ より $m_\chi^2\le1.3\times10^{10}\,\GeV^2$。リー・ワインバーグ：$m_\chi^2\ge2\pi\times1.7\times10^{-9}/(1.36\times10^{-10})\,\GeV^2=79\,\GeV^2$。
+\end{note}
+
+\subsection{導出で使った仮定の確認}
+\eqref{eq:ch06:Omega} の導出で、仮定\ref{asm:wimp}の各項目は次のように使われた。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+仮定 & 使った場所 & 破れたときの変化 \\
+\midrule
+(W1) 安定な1成分 & \eqref{eq:ch06:boltz} の形 & 共対消滅・非対称で別の式 \\
+(W2) 初期の化学平衡 & 初期条件 $Y=Y_{\mathrm{eq}}$ & $T_{\mathrm{RH}}<T_f$ なら別の機構 \\
+(W3) 運動学的平衡 & $\langle\sigma v\rangle$ を温度 $T$ で熱平均 & 早期の運動学的脱結合で補正 \\
+(W4) 放射優勢 & $H(T)$、$\diff x/\diff t=Hx$ & $H$ が変わり $x_f$ と $\lambda$ が変化 \\
+(W5) エントロピー保存 & $Y$ の定義、$Y_\infty$ の保存 & 注入の比だけ $\Om_\chi$ が薄まる \\
+\bottomrule
+\end{tabular}
+\end{center}
+(W2) の初期条件は、\S\ref{sec:ch06:s5}で見たように答えにほとんど効かない（$Y_\infty$ は $Y(x_f)$ によらない）。したがって、$T\gtrsim T_f$ で一度でも平衡にあれば十分である。
+
+%================================================
+\section{速度依存性の効果 ―― $s$ 波・$p$ 波対消滅で残存量はどう変わるか}\label{sec:ch06:s7}
+%================================================
+
+\subsection{一般のべき}
+\eqref{eq:ch03:sv-thermal} より、非相対論的な対消滅は $\langle\sigma v\rangle\simeq a+6b/x$。より一般に $\langle\sigma v\rangle=\sigma_0x^{-n}$（$n=0$ が $s$ 波、$n=1$ が $p$ 波）とすると、$\lambda(x)=\lambda_0x^{-n}$ で、\S\ref{sec:ch06:s4}・\S\ref{sec:ch06:s5}の計算は次のように変わる。
+\begin{align}
+x_f&=\ln\bigl[c(c+2)\,A\,\lambda_0\bigr]-\left(n+\frac12\right)\ln x_f,\label{eq:ch06:xf-n}\\
+Y_\infty&\simeq\frac{(n+1)\,x_f^{n+1}}{\lambda_0}.\label{eq:ch06:Yinf-n}
+\end{align}
+\begin{note}
+\eqref{eq:ch06:xf-cond} の $\lambda$ を $\lambda_0x_f^{-n}$ に置き換えると $Ax_f^{3/2}\ee^{-x_f}=x_f^{2+n}/(c(c+2)\lambda_0)$、対数をとって \eqref{eq:ch06:xf-n}。凍結後は $\diff(1/Y)/\diff x=\lambda_0x^{-n-2}$ を $x_f$ から $\infty$ まで積分して $\lambda_0/((n+1)x_f^{n+1})$、よって \eqref{eq:ch06:Yinf-n}。
+\end{note}
+\eqref{eq:ch06:Yinf-n} は、凍結後の対消滅を積分した\textbf{有効的な断面積}
+\begin{equation}
+\langle\sigma v\rangle_{\mathrm{eff}}\equiv x_f\int_{x_f}^\infty\frac{\langle\sigma v\rangle}{x^2}\,\diff x
+=a+\frac{3b}{x_f}
+\label{eq:ch06:sv-eff}
+\end{equation}
+を使って、$s$ 波の式 \eqref{eq:ch06:Omega} で $\langle\sigma v\rangle\to\langle\sigma v\rangle_{\mathrm{eff}}$ と置き換えたものに等しい。$p$ 波の項は、凍結時の値 $6b/x_f$ の半分しか効かない。凍結後に温度が下がると速度が落ち、$p$ 波の対消滅は弱まるからである。
+
+\subsection{$p$ 波の場合に必要な断面積}
+$p$ 波だけなら、$\Om h^2=0.12$ に必要な凍結時の熱平均断面積は
+\begin{equation}
+\langle\sigma v\rangle(x_f)=\frac{6b}{x_f}\simeq2\times\langle\sigma v\rangle_{s\text{波}}\simeq4\times10^{-26}\,\mathrm{cm^3/s}
+\label{eq:ch06:pwave}
+\end{equation}
+となる。数値解でも、凍結時の値で比べて $s$ 波の $2.3$ 倍が必要になる（\eqref{eq:ch06:xf-n} で $x_f$ が少し小さくなる分も含む）。
+
+\subsection{現在の銀河での対消滅（間接検出への含意）}
+現在の銀河のダークマターの速度は $v\sim10^{-3}$ で、凍結時（$v\sim(6/x_f)^{1/2}\simeq0.5$）よりはるかに遅い。そのため
+\begin{itemize}
+  \item \textbf{$s$ 波}：$\sigma v=a$ は速度によらないので、\textbf{現在の銀河でも凍結時と同じ} $\sim2\times10^{-26}\,\mathrm{cm^3/s}$ で対消滅する。間接検出で観測にかかりうる値で、「熱的断面積」として探索の基準になる。
+  \item \textbf{$p$ 波}：$\sigma v=bv^2$ は $(10^{-3}/0.5)^2\sim10^{-5}$ に抑制され、間接検出はほぼ不可能になる。
+\end{itemize}
+したがって、間接検出の感度は対消滅の部分波（すなわち模型の詳細）に強くよる。第\ref{ch:ch07}章のヒッグスポータル模型で、どちらになるかを確かめる。
+\begin{note}
+\textbf{ゾンマーフェルト効果}：WIMP の間に軽い媒介粒子による長距離力がはたらくと、遅い粒子どうしほど引き寄せられて対消滅率が $\sim\alpha/v$ 倍に増える。凍結時より現在の銀河で効果が大きいので、間接検出の信号が増強されうる（TeV 程度のウィーノなど）。本書では扱わない。
+\end{note}
+
+%================================================
+\section{数値演習 ―― $Y(x)$ と $Y_{\rm eq}(x)$ を同じ図に描き、解析近似と比較する}\label{sec:ch06:s8}
+%================================================
+
+\subsection{数値解法}
+\eqref{eq:ch06:Yx} は $x\ll x_f$ で非常に硬い（stiff な）方程式である。$\lambda\sim10^{12}$ のため、$Y$ が $Y_{\mathrm{eq}}$ からわずかにずれただけで右辺が巨大になる。陽的な解法（オイラー法など）では刻み幅を極端に小さくしなければならないので、陰的なオイラー法を使う。$x_n\to x_{n+1}=x_n+h$ で
+\begin{equation}
+Y_{n+1}=Y_n-\frac{h\lambda(x_{n+1})}{x_{n+1}^2}\left(Y_{n+1}^2-Y_{\mathrm{eq}}(x_{n+1})^2\right)
+\label{eq:ch06:implicit}
+\end{equation}
+は $Y_{n+1}$ の2次方程式なので、正の根をとればよい：$k\equiv h\lambda/x_{n+1}^2$ として
+\begin{equation}
+Y_{n+1}=\frac{-1+\sqrt{1+4k\,(Y_n+kY_{\mathrm{eq}}^2)}}{2k}.
+\label{eq:ch06:implicit-sol}
+\end{equation}
+初期条件は $x=1$ で $Y=Y_{\mathrm{eq}}$ とし、$x=1$ から $1000$ まで対数等間隔に $2\times10^4$ 点で積分した。（$x\lesssim3$ では \eqref{eq:ch06:Yeq} の非相対論的近似は正確でないが、(W2) と\S\ref{sec:ch06:s5}の議論より最終結果には効かない。）
+\begin{note}
+Python での実装例（主要部分）：
+{\scriptsize
+\begin{verbatim}
+import math
+MPl, gs, g, m = 1.221e19, 86.25, 2, 100.0            # GeV 単位
+A   = 45/(2*math.pi**4)*math.sqrt(math.pi/8)*g/gs
+Yeq = lambda x: A*x**1.5*math.exp(-x)
+def solve(sv, x0=1.0, x1=1e3, N=20000):
+    lam = math.sqrt(math.pi/45)*math.sqrt(gs)*m*MPl*sv
+    Y, lx = Yeq(x0), math.log(x0)
+    dl = (math.log(x1)-lx)/N
+    for i in range(N):
+        x, xn = math.exp(lx+i*dl), math.exp(lx+(i+1)*dl)
+        k = (xn-x)*lam/xn**2
+        Y = (-1+math.sqrt(1+4*k*(Y+k*Yeq(xn)**2)))/(2*k)
+    return Y                                   # = Y_infinity
+print(2.74e8*m*solve(1.71e-9))                 # Omega h^2 -> 0.12
+\end{verbatim}
+}
+\end{note}
+
+\subsection{結果}
+断面積を3通りに変えた数値解を図\ref{fig:ch06:Yx}に示す。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm, height=8cm,
+  xmode=log, ymode=log,
+  xmin=1, xmax=1000, ymin=1e-14, ymax=1e-2,
+  xlabel={$x=m_\chi/T$}, ylabel={$Y=n_\chi/s$},
+  axis lines=left, tick label style={font=\small}]
+  \addplot[red!70!black, thick, dashed, smooth] coordinates {
+   (1,1.2350e-03) (2,1.2848e-03) (3,8.6824e-04) (4,4.9170e-04) (5,2.5279e-04) (6.001,1.2221e-04) (8.001,2.5455e-05) (10,4.8141e-06) (12,8.5585e-07) (14,1.4611e-07) (16,2.4231e-08) (18,3.9146e-09) (20,6.1694e-10) (22,9.6946e-11) (24,1.4946e-11) (26,2.2765e-12) (28,3.4298e-13) (30,5.1852e-14) (31.5,1.2e-14)};
+  \addplot[blue!70!black, very thick, smooth] coordinates {
+   (1,1.2350e-03) (2,1.2848e-03) (4,4.9170e-04) (6.001,1.2221e-04) (8.001,2.5455e-05) (10,4.8141e-06) (12,8.5587e-07) (14,1.4613e-07) (16,2.4253e-08) (18,3.9436e-09) (20,6.5208e-10) (22,1.3435e-10) (24,4.7208e-11) (26,2.7082e-11) (28,1.9629e-11) (30,1.5859e-11) (35,1.1439e-11) (39.99,9.4659e-12) (49.99,7.6222e-12) (59.99,6.7459e-12) (79.99,5.8983e-12) (99.99,5.4849e-12) (150,5.0160e-12) (200,4.8104e-12) (300,4.6210e-12) (500,4.4799e-12) (1000,4.3796e-12)};
+  \addplot[orange!80!black, thick, smooth] coordinates {
+   (12,8.5598e-07) (14,1.4628e-07) (16,2.4457e-08) (18,4.1940e-09) (20,9.1366e-10) (22,3.5095e-10) (24,2.1150e-10) (26,1.5714e-10) (28,1.2870e-10) (30,1.1134e-10) (35,8.7577e-11) (39.99,7.5525e-11) (49.99,6.3306e-11) (59.99,5.7141e-11) (79.99,5.0940e-11) (99.99,4.7827e-11) (150,4.4222e-11) (200,4.2616e-11) (300,4.1123e-11) (500,4.0002e-11) (1000,3.9200e-11)};
+  \addplot[green!40!black, thick, smooth] coordinates {
+   (12,8.5586e-07) (14,1.4611e-07) (16,2.4233e-08) (18,3.9175e-09) (20,6.2056e-10) (22,1.0126e-10) (24,1.9557e-11) (26,6.3001e-12) (28,3.4259e-12) (30,2.4239e-12) (35,1.5241e-12) (39.99,1.1929e-12) (49.99,9.1424e-13) (59.99,7.9100e-13) (79.99,6.7694e-13) (99.99,6.2304e-13) (150,5.6324e-13) (200,5.3744e-13) (300,5.1391e-13) (500,4.9652e-13) (1000,4.8422e-13)};
+  \node[red!70!black,font=\small,anchor=west] at (axis cs:32,3e-14) {$Y_{\mathrm{eq}}$};
+  \node[orange!80!black,font=\small,anchor=south east] at (axis cs:900,4.2e-11) {$0.1\,\langle\sigma v\rangle_0$};
+  \node[blue!70!black,font=\small,anchor=south east] at (axis cs:900,4.7e-12) {$\langle\sigma v\rangle_0$（$\Om h^2=0.12$）};
+  \node[green!40!black,font=\small,anchor=south east] at (axis cs:900,5.2e-13) {$10\,\langle\sigma v\rangle_0$};
+\end{axis}
+\end{tikzpicture}
+\caption{ボルツマン方程式 \eqref{eq:ch06:Yx} の数値解（$m_\chi=100\,\GeV$, $g_\chi=2$, $\gs=86.25$, $s$ 波）。$\langle\sigma v\rangle_0=1.71\times10^{-9}\,\GeV^{-2}$。断面積が大きいほど遅くまで平衡に沿い、残存量が少なくなる。}
+\label{fig:ch06:Yx}
+\end{figure}
+
+解析近似と数値解の比較を表\ref{tab:ch06:compare}にまとめる。
+\begin{table}[H]
+\centering
+\caption{解析近似と数値解の比較（$s$ 波、$m_\chi=100\,\GeV$）}\label{tab:ch06:compare}
+\begin{tabular}{llll}
+\toprule
+量 & 解析近似 & 数値解 & 備考 \\
+\midrule
+$x_f$ & $22.0$（\eqref{eq:ch06:xf}, $c(c+2)=1$） & $22.1$（$Y=1.41Y_{\mathrm{eq}}$） & \\
+$x_{\Gamma=H}$ & $25.2$（\eqref{eq:ch06:GammaH}） & --- & $x_f+\ln x_f$ \\
+$Y(x_f)$ & --- & $1.3\times10^{-10}$ & $Y_\infty$ の30倍 \\
+$Y_\infty$ & $4.31\times10^{-12}$（\eqref{eq:ch06:Yinf}） & $4.38\times10^{-12}$ & 誤差 $2\,\%$ \\
+$\Gamma_{\mathrm{ann}}=H$ の点 & $x=2x_f=44$, $Y=2Y_\infty$ & $x=43.8$, $Y=1.96Y_\infty$ & \eqref{eq:ch06:Gann-H} \\
+$Y_\infty$（$10\langle\sigma v\rangle_0$） & $\times1/9.0$ & $\times1/9.04$ & $x_f$ が $\ln10$ 増える \\
+$Y_\infty$（$0.1\langle\sigma v\rangle_0$） & $\times8.9$ & $\times8.95$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+断面積を10倍にしても残存量はちょうど $1/10$ にはならず、$1/9$ 程度である。断面積が大きいと凍結が遅れて $x_f$ が $\ln10\simeq2.3$ だけ大きくなり、\eqref{eq:ch06:Yinf} の分子が増えるからである。
+
+\subsection{演習}
+\begin{enumerate}
+  \item 上のコードで $m_\chi$ を $10\,\GeV$, $1\,\TeV$ に変え、$\Om h^2=0.12$ を与える $\langle\sigma v\rangle$ がほとんど変わらないこと、$x_f$ が $\ln(m_\chi/100\,\GeV)$ だけずれることを確かめよ（$\gs$ の値も凍結温度に合わせて変えること）。
+  \item $\langle\sigma v\rangle=6b/x$（$p$ 波）として同じ計算を行い、$\Om h^2=0.12$ を与える $b$ を求めよ。\eqref{eq:ch06:sv-eff} の有効断面積と比べよ。
+  \item 初期条件を $x=1$ で $Y=10\,Y_{\mathrm{eq}}$ や $Y=0.1\,Y_{\mathrm{eq}}$ に変えても $Y_\infty$ が変わらないことを確かめ、その理由を\S\ref{sec:ch06:s5}の議論で説明せよ。
+  \item 凍結の直後（$x\simeq x_f$）に計算を打ち切って $Y(x_f)$ から $\Om h^2$ を出すと、どれだけ過大評価になるか。
+\end{enumerate}
+
+%================================================
+\section*{この章のまとめ}
+%================================================
+\begin{itemize}
+  \item 重い粒子がすべて対消滅しないのは、対消滅率 $n_\chi\langle\sigma v\rangle$ が相手の数密度に比例して指数関数的に減り、やがて膨張率を下回るからである。
+  \item $Y=n_\chi/s$, $x=m_\chi/T$ を使うと、ボルツマン方程式は $\diff Y/\diff x=-(\lambda/x^2)(Y^2-Y_{\mathrm{eq}}^2)$、$\lambda=\sqrt{\pi/45}\,\gs^{1/2}m_\chi\Mpl\langle\sigma v\rangle\sim10^{12}$。
+  \item 平衡から外れるのは $x_f=\ln[0.038\,g_\chi\gs^{-1/2}m_\chi\Mpl\langle\sigma v\rangle]-\frac12\ln x_f\simeq20$--$25$。$\Gamma\simeq H$ の見積もりは $x_f$ を $\ln x_f$ 程度ずらすが、桁の見積もりには十分。
+  \item ただし $x_f$ の時点の $Y$ は最終値の約 $x_f$ 倍ある。凍結後も対消滅は続き（実際に $\Gamma_{\mathrm{ann}}=H$ となるのは $x\simeq2x_f$）、積分すると $Y_\infty\simeq x_f/\lambda$。これは $Y(x_f)$ によらない。
+  \item $\Om_\chi h^2\simeq0.12\,(x_f/22)(86.25/\gs)^{1/2}(2\times10^{-26}\,\mathrm{cm^3s^{-1}}/\langle\sigma v\rangle)$（WIMP ミラクル）。
+  \item $p$ 波では凍結時に $s$ 波の約2倍の断面積が必要で、現在の銀河での対消滅は $v^2\sim10^{-5}$ に抑制される。
+\end{itemize}
+
+\section*{文献案内}
+熱的残存量の解析近似は \cite{kolb-turner} 第5章が標準で、\eqref{eq:ch06:xf}\eqref{eq:ch06:Yinf-n} はその形にしたがった。熱平均の扱いと特殊な場合（共鳴・しきい値・共対消滅）は \cite{gondolo-gelmini,griest-seckel}、$\gs(T)$ の温度変化を含めた精密な断面積の値は \cite{steigman2012} を参照。
